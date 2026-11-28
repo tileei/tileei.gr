@@ -303,6 +303,7 @@
     if (model === 'alpha') out.push(flow('Πόντοι Alpha Bonus (κάρτα)', 't-alpha', `${fmt(alRes.points)} <small>πόντοι</small> → ${fmt(alMiles.miles)} <small>μίλια μετά τη μετατροπή</small>`,
       `<div class="formula">Πόντοι: <code>${esc(alRes.formula)}</code> (ποσό × πόντοι ανά €)${alRes.lowerBoundOnly ? '<br><b>Κατώτατο όριο</b>: η κατηγορία του συνεργάτη (4, 2 ή 1 πόντος/€) δεν έχει επιβεβαιωθεί, οπότε μετρά 1 πόντος/€.' : ''}</div>` +
       `<div class="formula">Μετατροπή: <code>${esc(alMiles.formula)}</code> (πολλαπλάσια των ${card.convert.multipleOf} πόντων)${alMiles.leftoverPoints ? ` · υπόλοιπο ${fmt(alMiles.leftoverPoints)} πόντοι` : ''}</div>`,
+      (card.notes ? `<div class="formula">${esc(card.notes)}</div>` : '') +
       (alRes.dropped ? `<div class="formula">Οι πόντοι Alpha μετράνε μόνο για ακέραια € και για αγορές πάνω από 1 €: μετράνε ${fmt(alRes.wholeEuros, 0)} €.</div>` : '') +
       (alRes.monthlyCapHit ? `<div class="notice">Οι όροι της Alpha δίνουν έως ${fmt(D.alphaRules.monthlyCapPoints, 0)} πόντους τον μήνα ανά κάρτα. Πάνω από αυτό δεν πιστώνονται.</div>` : '') +
       (partnerRec && partnerRec.alphaCond ? `<div class="formula">Όροι Alpha: ${esc(partnerRec.alphaCond)}${partnerRec.alphaSrc ? ' · ' + srcLinks([partnerRec.alphaSrc]) : ''}</div>` : '') +

@@ -87,6 +87,7 @@
     'ae-search-2026-10-23': { t: 'Αναζήτηση εξαργύρωσης στην εφαρμογή AEGEAN (στιγμιότυπα 23/10/2026)', url: 'https://el.aegeanair.com/', pub: 'AEGEAN' },
     'ae-united-award': { t: 'Miles+Bonus – Εξαργύρωση σε πτήσεις United Airlines', url: AE + 'airlines/united_airlines/', pub: 'AEGEAN' },
     'ae-aegean-award': { t: 'Miles+Bonus – Εξαργύρωση σε πτήσεις AEGEAN', url: AE + 'airlines/aegean/', pub: 'AEGEAN' },
+    'ae-baggage': { t: 'AEGEAN – Αποσκευές: Light/Flex 0 βαλίτσες, Comfort Flex 1 × 23 kg (έλεγχος 28/11/2026)', url: 'https://en.aegeanair.com/travel-information/baggage/baggage-info', pub: 'AEGEAN' },
     'ae-overview':   { t: 'Miles+Bonus – Επισκόπηση προγράμματος', url: 'https://en.aegeanair.com/milesandbonus/', pub: 'AEGEAN' },
     'ae-enroll':     { t: 'Miles+Bonus – Εγγραφή μέλους', url: 'https://en.aegeanair.com/milesandbonus/member/enroll/', pub: 'AEGEAN' },
     'ae-miles':      { t: 'Miles+Bonus – Τα μίλια με μια ματιά', url: 'https://en.aegeanair.com/milesandbonus/about-the-program/miles/', pub: 'AEGEAN' },
@@ -140,7 +141,7 @@
       pointsPerEuro: { 4: 4, 2: 2, 1: 1 },
       convert: { points: 4, miles: 5, multipleOf: 4 },
       annualCapPoints: 200000, capPeriod: '1 Νοε – 31 Οκτ',
-      notes: 'Οι πόντοι πρέπει να μετατραπούν εντός 12 μηνών από τη συγκέντρωση.',
+      notes: 'Οι πόντοι πρέπει να μετατραπούν εντός 12 μηνών από τη συγκέντρωση. Συνδρομή κύριας κάρτας 80 €/χρόνο (έως 2 πρόσθετες δωρεάν). Κουπόνια AEGEAN κάθε 12 μήνες (κύρια κάρτα): εισιτήριο 1+1 για συνοδό, έκπτωση 25 € για 1 πτήση, 2 βαλίτσες έως 23 kg, 2 Fast Track, 2 θέσεις Upfront. 8.000 μίλια καλωσορίσματος με την πρώτη ενεργοποίηση. 20 μίλια εξαργύρωσης = 1 μίλι αναβάθμισης (έλεγχος 28/11/2026).',
       sources: ['alpha-premium']
     },
     {
@@ -148,7 +149,7 @@
       pointsPerEuro: { 4: 4, 2: 2, 1: 1 },
       convert: { points: 4, miles: 4, multipleOf: 4 },
       annualCapPoints: 100000, capPeriod: '1 Νοε – 31 Οκτ',
-      notes: 'Οι πόντοι μετατρέπονται μόνο σε πολλαπλάσια των 4 και μόνο όσοι συγκεντρώθηκαν τους τελευταίους 12 μήνες.',
+      notes: 'Οι πόντοι μετατρέπονται μόνο σε πολλαπλάσια των 4 και μόνο όσοι συγκεντρώθηκαν τους τελευταίους 12 μήνες. Συνδρομή κύριας κάρτας 40 €/χρόνο (έως 2 πρόσθετες δωρεάν). Κουπόνια AEGEAN κάθε 12 μήνες (κύρια κάρτα): έκπτωση 20 € για 1 πτήση, 2 βαλίτσες έως 23 kg (εσωτερικό), 2 Fast Track. 5.000 μίλια καλωσορίσματος με την πρώτη ενεργοποίηση (έλεγχος 28/11/2026).',
       sources: ['alpha-credit']
     },
     {
@@ -156,7 +157,7 @@
       pointsPerEuro: { 4: 4, 2: 2, 1: 0.5 },
       convert: { points: 4, miles: 2, multipleOf: 4 },
       annualCapPoints: 50000, capPeriod: '1/11/2026 – 31/10/2027',
-      notes: 'Στις υπόλοιπες αγορές δίνει 1 πόντο ανά 2 €. Όσοι είχαν το παλιό όριο των 15.000 πόντων το κρατούν έως 31/10/2026.',
+      notes: 'Στις υπόλοιπες αγορές δίνει 1 πόντο ανά 2 €. Όσοι είχαν το παλιό όριο των 15.000 πόντων το κρατούν έως 31/10/2026. Συνδρομή 20 €/χρόνο, 0% προμήθεια σε ξένο νόμισμα. 3.000 μίλια καλωσορίσματος με την πρώτη ενεργοποίηση. Η σελίδα της Alpha δεν αναφέρει κουπόνια AEGEAN για τη χρεωστική (έλεγχος 28/11/2026).',
       sources: ['alpha-debit-gr', 'alpha-debit', 'alpha-mp-aegean']
     },
     /* model 'direct': η κάρτα δίνει απευθείας μίλια ανά € σε ένα πρόγραμμα (earn.program). */
@@ -486,7 +487,7 @@
     notes: [
       'Κατά διαστήματα η Alpha βγάζει εξαργύρωση με τους ΜΙΣΟΥΣ πόντους (π.χ. έως 31/05/2026 σε 14 συνεργάτες μαζί με AEGEAN· 1–15/04/2022 σε εισιτήρια εσωτερικού). Τότε π.χ. το εσωτερικό Economy θέλει 5.000 αντί για 10.000. Δεν ισχύει για κουπόνια του Bonus app. Όταν τρέχει, θα τη δεις στις Προσφορές.',
       'Οι πόντοι αφορούν απλή μετάβαση· για μετ’ επιστροφής ισχύει διπλάσιος αριθμός.',
-      'Περιλαμβάνεται αποσκευή έως 23 kg ανά επιβάτη.',
+      'Περιλαμβάνεται αποσκευή έως 23 kg ανά επιβάτη. Σύγκριση: με μίλια, η πτήση εσωτερικού των 5.000 μιλίων είναι Flex ΧΩΡΙΣ βαλίτσα· με βαλίτσα (Comfort Flex) θέλει 7.500 μίλια.',
       'Φόροι, τέλη αεροδρομίων και επιβαρύνσεις ΔΕΝ περιλαμβάνονται· χρεώνονται στην κάρτα της εξαργύρωσης.',
       'Οι θέσεις Bonus είναι περιορισμένες ανά πτήση· γενική διαθεσιμότητα δεν σημαίνει θέση Bonus.',
       'Για απευθείας εισιτήρια Bonus μετρούν όλοι οι διαθέσιμοι πόντοι του ενιαίου λογαριασμού myBonus, από οποιαδήποτε κάρτα Bonus.',
@@ -494,8 +495,8 @@
     ]
   };
   const awardChart = {
-    sources: ['ae-aegean-award', 'ae-terms'], status: 'confirmed', check: 'reread', checked: '2026-10-23',
-    cabins: [['eco', 'Economy (Flex / Comfort)'], ['comfort', 'Economy (Comfort Flex / Comfort Plus)'], ['business', 'Business']],
+    sources: ['ae-aegean-award', 'ae-terms', 'ae-baggage'], status: 'confirmed', check: 'reread', checked: '2026-11-28',
+    cabins: [['eco', 'Economy (Flex / Comfort), χωρίς βαλίτσα'], ['comfort', 'Economy (Comfort Flex / Comfort Plus), με βαλίτσα 23 kg'], ['business', 'Business']],
     domestic: { eco: 5000, comfort: 7500, business: 10000 },
     international: { eco: { mult: 8, min: 7000 }, comfort: { mult: 10, min: 9000 }, business: { mult: 15, min: 15000 } },
     taxesNote: 'Τα μίλια καλύπτουν μόνο τον ναύλο. Φόροι, τέλη αεροδρομίου και επιβαρύνσεις πληρώνονται με χρήματα στην έκδοση· η AEGEAN δεν δημοσιεύει ποσά, φαίνονται στην κράτηση.',
