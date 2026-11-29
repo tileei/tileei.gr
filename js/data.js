@@ -48,7 +48,7 @@
     'alpha-fysiko-diplasioi': { t: 'Alpha Bank – Διπλάσιοι Bonus πόντοι στο Φυσικό Αέριο Ελληνική Εταιρεία Ενέργειας', url: 'https://www.alpha.gr/el/idiotes/bonus/bonus-news/diplasioi-bonus-pontoi-sto-fusiko-aerio-elliniki-etaireia-energeias', pub: 'Alpha Bank' },
     'ae-abv-online-25': { t: 'AEGEAN – Μετατροπή πόντων Bonus online: +25% επιπλέον μίλια (16–25/11/2026)', url: 'https://en.aegeanair.com/milesandbonus/news/2026/abv_online_points_conversion_26/', pub: 'AEGEAN' },
     'alpha-samsung-kotsovolos': { t: 'Alpha Bank – Έως 100.000 Bonus πόντοι με τηλεόραση Samsung στον Κωτσόβολο', url: 'https://www.alpha.gr/el/idiotes/bonus/bonus-news/eos-ekato-xiliades-bonus-pontoi-me-samsung-ston-kotsovolo', pub: 'Alpha Bank' },
-    'kotsovolos-cyber-26': { t: 'Κωτσόβολος – banner αρχικής σελίδας kotsovolos.gr: Cyber Monday 1€=100 Bonus πόντους έως 30/11 12:00 (στιγμιότυπο 29/11/2026, 21:03)', url: 'https://www.kotsovolos.gr/', pub: 'Κωτσόβολος' },
+    'kotsovolos-cyber-26': { t: 'Κωτσόβολος – σελίδα Alpha Bonus: όροι Cyber Monday 1€=100 Bonus πόντοι, 29/11 21:00 – 30/11 12:00 (στιγμιότυπο 29/11/2026, 21:08)', url: 'https://www.kotsovolos.gr/pages/alpha-bonus', pub: 'Κωτσόβολος' },
     'alpha-kotsovolos-laptop-80': { t: 'Alpha Bank – 1€=80 Bonus πόντοι σε όλα τα laptop στον Κωτσόβολο (σελίδα alpha.gr και εφαρμογή Bonus, έλεγχος 26/11/2026)', url: 'https://www.alpha.gr/el/idiotes/bonus/bonus-news/ena-euro-ison-ogdonta-bonus-pontoi-se-ola-ta-laptop-ston-kotsovolo', pub: 'Alpha Bank' },
     'alpha-hondos-10': { t: 'Alpha Bank – 1€ ίσον 10 Bonus πόντοι με αγορές στα Hondos Center', url: 'https://www.alpha.gr/el/idiotes/bonus/bonus-news/ena-euro-ison-deka-bonus-pontoi-me-agores-sta-hondos-center', pub: 'Alpha Bank' },
     'alpha-vodafone-bf': { t: 'Alpha Bank – 1€ ίσον 20 Bonus πόντοι με αγορές στη Vodafone', url: 'https://www.alpha.gr/el/idiotes/bonus/bonus-news/ena-euro-ison-eikosi-bonus-pontoi-me-agores-sti-vodafone', pub: 'Alpha Bank' },
@@ -705,13 +705,13 @@
       limits: 'Δεν συνδυάζεται με άλλες ενέργειες συλλογής πόντων Bonus. Η σελίδα δεν αναφέρει ανώτατο όριο ούτε πότε πιστώνονται οι πόντοι.',
       status: 'confirmed', check: 'reread', checked: '2026-11-24', sources: ['alpha-hondos-10'] },
     /* Προστέθηκε 26/11/2026 από την εφαρμογή Bonus (screenshot Νίκου). 14:34: κανάλια επιβεβαιωμένα από screenshot της σελίδας alpha.gr (το εργαλείο ανάγνωσης παίρνει σφάλμα). ΟΚ Νίκου. */
-    /* Προστέθηκε 29/11/2026 21:05 από το banner του kotsovolos.gr (ΟΚ Νίκου). Πλήρεις όροι Alpha: προς έλεγχο. */
+    /* Προστέθηκε 29/11/2026 21:05 από το kotsovolos.gr (ΟΚ Νίκου)· όροι από kotsovolos.gr/pages/alpha-bonus 21:08. */
     { id: 'kotsovolos-cyber-100-nov26', title: 'Κωτσόβολος Cyber Monday: 100 πόντοι Bonus ανά € (μόνο online και τηλεφωνικά)', partner: 'Κωτσόβολος · Alpha Bank Bonus', kind: 'alpha_points', alphaPartner: 'kotsovolos', pointsPerEuro: 100,
-      short: 'Μόνο στο kotsovolos.gr και στο 210 289 9999, με όλες τις κάρτες Bonus, έως Δευτέρα 30/11/2026 στις 12:00 το μεσημέρι.',
-      desc: 'Cyber Monday στον Κωτσόβολο: με οποιαδήποτε κάρτα Bonus της Alpha, 1 € δίνει 100 πόντους Bonus. Ισχύει ΜΟΝΟ στο kotsovolos.gr και τηλεφωνικά (210 289 9999), όχι στα φυσικά καταστήματα. Είναι πόντοι Alpha Bonus, όχι μίλια Miles+Bonus· ο Κωτσόβολος δεν είναι συνεργάτης Miles+Bonus. Με κάρτα Aegean Bonus, οι πόντοι μετατρέπονται σε μίλια με τον κανόνα της κάρτας και μέσα στο ετήσιο όριο μετατροπής.',
+      short: 'Μόνο online (kotsovolos.gr, b2b.kotsovolos.gr) και τηλεφωνικά, με όλες τις κάρτες Bonus, 29/11 21:00 – Δευτέρα 30/11/2026 12:00. Οι πόντοι πιστώνονται αμέσως.',
+      desc: 'Cyber Monday στον Κωτσόβολο: με οποιαδήποτε κάρτα Bonus της Alpha, 1 € δίνει 100 πόντους Bonus. Ισχύει ΜΟΝΟ στο kotsovolos.gr, στο b2b.kotsovolos.gr και τηλεφωνικά (210 289 9999, B2B 210 289 9800), όχι στα φυσικά καταστήματα. Οι επιπλέον πόντοι αποδίδονται τη στιγμή της συναλλαγής. Είναι πόντοι Alpha Bonus, όχι μίλια Miles+Bonus· ο Κωτσόβολος δεν είναι συνεργάτης Miles+Bonus. Με κάρτα Aegean Bonus, οι πόντοι μετατρέπονται σε μίλια με τον κανόνα της κάρτας και μέσα στο ετήσιο όριο μετατροπής.',
       start: '2026-11-29', end: '2026-11-30', endNote: 'έως 30/11/2026, 12:00',
-      action: 'Αγορά στο kotsovolos.gr ή τηλεφωνικά στο 210 289 9999 με κάρτα Bonus της Alpha Bank, έως 30/11 στις 12:00.',
-      limits: 'Το banner γράφει «ισχύουν όροι & προϋποθέσεις». Ανώτατο όριο πόντων, ημερομηνία πίστωσης και τυχόν εξαιρέσεις προϊόντων: προς έλεγχο (δεν έχει ανέβει ακόμα σελίδα της Alpha).',
+      action: 'Αγορά και πληρωμή με χρεωστική, πιστωτική ή προπληρωμένη κάρτα Bonus της Alpha Bank στο kotsovolos.gr ή τηλεφωνικά στο 210 289 9999, από 29/11 21:00 έως 30/11 12:00 (η χρέωση της κάρτας πρέπει να γίνει μέσα σε αυτό το διάστημα).',
+      limits: 'Δεν ισχύει σε επιστροφή ή ακύρωση. Οι πόντοι (1€ = 100) δεν πολλαπλασιάζονται περαιτέρω. Παραγγελίες από το site που πληρώνονται στο κατάστημα δεν συμμετέχουν. Πληρωμές μέσω Klarna ή PayPal δεν συμμετέχουν. Οι όροι δεν αναφέρουν ανώτατο όριο πόντων ούτε εξαιρέσεις προϊόντων.',
       status: 'confirmed', check: 'partner', checked: '2026-11-29', sources: ['kotsovolos-cyber-26'] },
     { id: 'kotsovolos-laptop-80-nov26', title: 'Κωτσόβολος: 80 πόντοι Bonus ανά € σε όλα τα laptop', partner: 'Κωτσόβολος · Alpha Bank Bonus', kind: 'alpha_points', alphaPartner: 'kotsovolos', pointsPerEuro: 80,
       short: 'Όλα τα laptop στον Κωτσόβολο (καταστήματα, kotsovolos.gr, τηλέφωνο), με όλες τις κάρτες Bonus, 26/11–27/11/2026.',
