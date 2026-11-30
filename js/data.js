@@ -89,6 +89,7 @@
     'ae-united-award': { t: 'Miles+Bonus – Εξαργύρωση σε πτήσεις United Airlines', url: AE + 'airlines/united_airlines/', pub: 'AEGEAN' },
     'ae-aegean-award': { t: 'Miles+Bonus – Εξαργύρωση σε πτήσεις AEGEAN', url: AE + 'airlines/aegean/', pub: 'AEGEAN' },
     'ae-aegean-award-el': { t: 'Miles+Bonus – Εξαργύρωση σε πτήσεις AEGEAN (ελληνική σελίδα· πίνακας από 15.09.2020, έλεγχος 30/11/2026)', url: 'https://el.aegeanair.com/milesandbonus/partners/airlines/aegean/', pub: 'AEGEAN' },
+    'ae-together': { t: 'AEGEAN – Together ForFamilies: 50% λιγότερα μίλια εξαργύρωσης για παιδιά 2–11 ετών, από 17.05.2023 (έλεγχος 30/11/2026)', url: 'https://en.aegeanair.com/milesandbonus/together/', pub: 'AEGEAN' },
     'ae-baggage': { t: 'AEGEAN – Αποσκευές: Light/Flex 0 βαλίτσες, Comfort Flex 1 × 23 kg (έλεγχος 28/11/2026)', url: 'https://en.aegeanair.com/travel-information/baggage/baggage-info', pub: 'AEGEAN' },
     'ae-overview':   { t: 'Miles+Bonus – Επισκόπηση προγράμματος', url: 'https://en.aegeanair.com/milesandbonus/', pub: 'AEGEAN' },
     'ae-enroll':     { t: 'Miles+Bonus – Εγγραφή μέλους', url: 'https://en.aegeanair.com/milesandbonus/member/enroll/', pub: 'AEGEAN' },
@@ -475,7 +476,7 @@
   /* Εξαργύρωση πόντων Alpha Bonus ΑΠΕΥΘΕΙΑΣ σε πτήσεις AEGEAN, χωρίς μετατροπή σε μίλια (σελίδα «μεγάλος συνεργάτης AEGEAN» της Alpha, έλεγχος 28/11/2026, ΟΚ Νίκου).
      Χρήσιμο για πόντους που δεν γίνονται μίλια (π.χ. χωρίς κάρτα Aegean Bonus Visa). Οι πόντοι αφορούν απλή μετάβαση· μετ' επιστροφής διπλάσιοι. */
   const alphaAegeanRedeem = {
-    sources: ['alpha-major-aegean-el', 'alpha-half-may26', 'alpha-half-apr22', 'alpha-ecoupons'], status: 'confirmed', check: 'reread', checked: '2026-11-28',
+    sources: ['alpha-major-aegean-el', 'alpha-half-may26', 'alpha-half-apr22', 'alpha-ecoupons', 'ae-aegean-award-el', 'ae-together'], status: 'confirmed', check: 'reread', checked: '2026-11-30',
     tickets: [
       { pts: 10000, t: 'Εσωτερικού, Economy (όλο το δίκτυο)' },
       { pts: 16000, t: 'Εξωτερικού, Economy, κοντινές αποστάσεις' },
@@ -491,6 +492,7 @@
       'Οι πόντοι αφορούν απλή μετάβαση· για μετ’ επιστροφής ισχύει διπλάσιος αριθμός.',
       'Περιλαμβάνεται αποσκευή έως 23 kg ανά επιβάτη. Σύγκριση: με μίλια, η πτήση εσωτερικού των 5.000 μιλίων είναι Flex ΧΩΡΙΣ βαλίτσα· με βαλίτσα (Comfort Flex) θέλει 7.500 μίλια.',
       'Φόροι, τέλη αεροδρομίων και επιβαρύνσεις ΔΕΝ περιλαμβάνονται· χρεώνονται στην κάρτα της εξαργύρωσης.',
+      'Ταξιδεύεις με παιδιά; Με μίλια Miles+Bonus, τα μέλη Together ForFamilies εξαργυρώνουν 50% λιγότερα μίλια για εισιτήρια παιδιών 2–11 ετών, σε όλους τους ναύλους, αν στην κράτηση υπάρχει ενήλικας (από 17.05.2023, AEGEAN). Π.χ. εσωτερικό: 2.500 μίλια αντί 5.000 (Flex) ή 3.750 αντί 7.500 (Comfort Flex). Λογαριασμό Together ανοίγει μέλος άνω των 18 με τουλάχιστον 1 πτήση ή με κάρτα Aegean Bonus Visa· γίνεται ForFamilies με παιδί 2–18 ετών που έχει τουλάχιστον 1 πτήση.',
       'Οι θέσεις Bonus είναι περιορισμένες ανά πτήση· γενική διαθεσιμότητα δεν σημαίνει θέση Bonus.',
       'Για απευθείας εισιτήρια Bonus μετρούν όλοι οι διαθέσιμοι πόντοι του ενιαίου λογαριασμού myBonus, από οποιαδήποτε κάρτα Bonus.',
       'Εξαργύρωση: el.aegeanair.com, alphabankbonusredemptionel.aegeanair.com (μόνο από Ελλάδα) ή τηλεφωνικά 801 11 20000 / 210 62 61 000 (το δεύτερο με επιπλέον χρέωση 23 €).'
@@ -501,6 +503,7 @@
     cabins: [['eco', 'Economy (Flex / Comfort), χωρίς βαλίτσα'], ['comfort', 'Economy (Comfort Flex / Comfort Plus), με βαλίτσα 23 kg'], ['business', 'Business']],
     domestic: { eco: 5000, comfort: 7500, business: 10000 },
     international: { eco: { mult: 8, min: 7000 }, comfort: { mult: 10, min: 9000 }, business: { mult: 15, min: 15000 } },
+    familyNote: 'Together ForFamilies: 50% λιγότερα μίλια για εισιτήρια παιδιών 2–11 ετών (από 17.05.2023).',
     taxesNote: 'Τα μίλια καλύπτουν μόνο τον ναύλο. Φόροι, τέλη αεροδρομίου και επιβαρύνσεις πληρώνονται με χρήματα στην έκδοση· η AEGEAN δεν δημοσιεύει ποσά, φαίνονται στην κράτηση.',
     fees: { callCenter: 23, change: 23, noShow: 30 },
     distanceNote: 'Η απόσταση είναι υπολογισμός μας (μεγάλος κύκλος μεταξύ αεροδρομίων, σε αγγλικά μίλια). Η AEGEAN μπορεί να χρησιμοποιεί ελαφρώς διαφορετική απόσταση.'
