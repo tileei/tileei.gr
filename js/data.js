@@ -88,6 +88,7 @@
     'ae-search-2026-10-23': { t: 'Αναζήτηση εξαργύρωσης στην εφαρμογή AEGEAN (στιγμιότυπα 23/10/2026)', url: 'https://el.aegeanair.com/', pub: 'AEGEAN' },
     'ae-united-award': { t: 'Miles+Bonus – Εξαργύρωση σε πτήσεις United Airlines', url: AE + 'airlines/united_airlines/', pub: 'AEGEAN' },
     'ae-aegean-award': { t: 'Miles+Bonus – Εξαργύρωση σε πτήσεις AEGEAN', url: AE + 'airlines/aegean/', pub: 'AEGEAN' },
+    'ae-aegean-award-el': { t: 'Miles+Bonus – Εξαργύρωση σε πτήσεις AEGEAN (ελληνική σελίδα· πίνακας από 15.09.2020, έλεγχος 30/11/2026)', url: 'https://el.aegeanair.com/milesandbonus/partners/airlines/aegean/', pub: 'AEGEAN' },
     'ae-baggage': { t: 'AEGEAN – Αποσκευές: Light/Flex 0 βαλίτσες, Comfort Flex 1 × 23 kg (έλεγχος 28/11/2026)', url: 'https://en.aegeanair.com/travel-information/baggage/baggage-info', pub: 'AEGEAN' },
     'ae-overview':   { t: 'Miles+Bonus – Επισκόπηση προγράμματος', url: 'https://en.aegeanair.com/milesandbonus/', pub: 'AEGEAN' },
     'ae-enroll':     { t: 'Miles+Bonus – Εγγραφή μέλους', url: 'https://en.aegeanair.com/milesandbonus/member/enroll/', pub: 'AEGEAN' },
@@ -496,7 +497,7 @@
     ]
   };
   const awardChart = {
-    sources: ['ae-aegean-award', 'ae-terms', 'ae-baggage'], status: 'confirmed', check: 'reread', checked: '2026-11-28',
+    sources: ['ae-aegean-award-el', 'ae-aegean-award', 'ae-terms', 'ae-baggage'], status: 'confirmed', check: 'reread', checked: '2026-11-30',
     cabins: [['eco', 'Economy (Flex / Comfort), χωρίς βαλίτσα'], ['comfort', 'Economy (Comfort Flex / Comfort Plus), με βαλίτσα 23 kg'], ['business', 'Business']],
     domestic: { eco: 5000, comfort: 7500, business: 10000 },
     international: { eco: { mult: 8, min: 7000 }, comfort: { mult: 10, min: 9000 }, business: { mult: 15, min: 15000 } },
