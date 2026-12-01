@@ -92,6 +92,8 @@
     'ae-aegean-award': { t: 'Miles+Bonus – Εξαργύρωση σε πτήσεις AEGEAN', url: AE + 'airlines/aegean/', pub: 'AEGEAN' },
     'ae-aegean-award-el': { t: 'Miles+Bonus – Εξαργύρωση σε πτήσεις AEGEAN (ελληνική σελίδα· πίνακας από 15.09.2020, έλεγχος 30/11/2026)', url: 'https://el.aegeanair.com/milesandbonus/partners/airlines/aegean/', pub: 'AEGEAN' },
     'ae-together': { t: 'AEGEAN – Together ForFamilies: 50% λιγότερα μίλια εξαργύρωσης για παιδιά 2–11 ετών, από 17.05.2023 (έλεγχος 30/11/2026)', url: 'https://en.aegeanair.com/milesandbonus/together/', pub: 'AEGEAN' },
+    'bp-heating-oil': { t: 'bp – Πετρέλαιο θέρμανσης: 0,5 BPme πόντοι/λίτρο (έως 1.000 λίτρα την περίοδο), 4 Bonus πόντοι/€ με κάρτα Bonus (έλεγχος 01/12/2026)', url: 'https://www.bp.com/el_gr/greece/retail/products-and-services/heating-oil.html', pub: 'bp' },
+    'heating-avg-2911': { t: 'Μέση πανελλαδική τιμή πετρελαίου θέρμανσης 1,361 €/λτ, δελτίο Παρατηρητηρίου Τιμών 29/11/2026 (όπως το μεταφέρει το insider.gr· το δελτίο δεν διαβάστηκε απευθείας)', url: 'https://www.insider.gr/oikonomia/434866/kaysima-me-epidotisi-kai-fthinotero-petrelaio-thermansis-paradeigmata-kostoys', pub: 'insider.gr' },
     'ae-baggage': { t: 'AEGEAN – Αποσκευές: Light/Flex 0 βαλίτσες, Comfort Flex 1 × 23 kg (έλεγχος 28/11/2026)', url: 'https://en.aegeanair.com/travel-information/baggage/baggage-info', pub: 'AEGEAN' },
     'ae-overview':   { t: 'Miles+Bonus – Επισκόπηση προγράμματος', url: 'https://en.aegeanair.com/milesandbonus/', pub: 'AEGEAN' },
     'ae-enroll':     { t: 'Miles+Bonus – Εγγραφή μέλους', url: 'https://en.aegeanair.com/milesandbonus/member/enroll/', pub: 'AEGEAN' },
@@ -442,19 +444,19 @@
   /* Ροή 3: καύσιμα με πόντους εξωτερικού προγράμματος. */
   const fuel = {
     id: 'bp', name: 'bp (συμμετέχοντα πρατήρια)', program: 'bpme', conv: 'bpme',
-    grades: [['95', 'Unleaded 95'], ['diesel', 'Diesel'], ['lpg', 'LPG Autogas'], ['98', 'Super Unleaded 98'], ['udiesel', 'Ultimate Diesel'], ['100', 'Ultimate Unleaded 100']], defGrade: '95',
-    pointsPerLitre: { '95': 1, diesel: 1, lpg: 1, '98': 2, udiesel: 2, '100': 3 },
-    priceKey: { '95': 'u95', diesel: 'diesel', lpg: 'lpg', '100': 'u100', '98': 'u98', udiesel: 'pdiesel' },
+    grades: [['95', 'Unleaded 95'], ['diesel', 'Diesel'], ['lpg', 'LPG Autogas'], ['98', 'Super Unleaded 98'], ['udiesel', 'Ultimate Diesel'], ['100', 'Ultimate Unleaded 100'], ['heating', 'Πετρέλαιο θέρμανσης']], defGrade: '95',
+    pointsPerLitre: { '95': 1, diesel: 1, lpg: 1, '98': 2, udiesel: 2, '100': 3, heating: 0.5 },
+    priceKey: { '95': 'u95', diesel: 'diesel', lpg: 'lpg', '100': 'u100', '98': 'u98', udiesel: 'pdiesel', heating: 'heating' },
     shop: { pointsPerEuro: 2, status: 'confirmed', source: 'bp-terms',
             cond: 'Μόνο σε ειδικά προσδιορισμένα προϊόντα, σε πρατήρια με σχετική σήμανση. Οι όροι δεν απαριθμούν τα προϊόντα· ρώτα στο ταμείο.' },
     wholeLitresOnly: true,
     pointsStatus: 'confirmed', pointsSource: 'bp-terms',
     promo: { pointsPerLitre: 8, applies: ['98', '100'], days: 'Παρασκευή, Σάββατο, Κυριακή', start: '2026-10-16', end: '2026-12-27', status: 'confirmed', sources: ['bp-promo-98-100-terms', 'bp-promo-98-100'], checked: '2026-11-26',
              note: 'Προσφορά bp: 8 πόντοι BPme ανά λίτρο σε Super Unleaded 98 και Ultimate Unleaded 100, κάθε Παρασκευή, Σάββατο και Κυριακή, από 16/10/2026 έως 27/12/2026, με την κάρτα BPme. Οι 8 πόντοι είναι αντί για τους κανονικούς 2 ή 3. Δεν συνδυάζεται με άλλες προσφορές πόντων στο ίδιο προϊόν. Επιβεβαιώθηκε στους όρους της bp (PDF, V3) στις 26/11/2026· η λήξη άλλαξε από 31/12 σε 27/12/2026. Η bp μπορεί να την αλλάξει ή να την διακόψει νωρίτερα.' },
-    limits: 'Έως 2 συναλλαγές την ημέρα και 8 τον μήνα (όροι BPme).',
+    limits: 'Έως 2 συναλλαγές την ημέρα και 8 τον μήνα (όροι BPme). Πετρέλαιο θέρμανσης: 0,5 πόντος ανά λίτρο, έως 1.000 λίτρα για όλη την περίοδο διανομής.',
     alphaTier: 4, alphaTierStatus: 'confirmed', alphaShop: true, alphaSource: 'alpha-bp',
     alphaNote: 'Alpha: 4 πόντοι/€ σε «όλες τις αγορές μέσα στο πρατήριο» (καύσιμα και κατάστημα), μόνο στα πρατήρια bp με σήμα Bonus. Στους αυτόματους πωλητές 1 πόντος/€.',
-    sources: ['ae-bp', 'bp-terms', 'alpha-premium'], check: 'reread', checked: '2026-10-22'
+    sources: ['ae-bp', 'bp-terms', 'bp-heating-oil', 'alpha-premium'], check: 'reread', checked: '2026-12-01'
   };
 
   const eko = {
@@ -567,7 +569,9 @@
        98: μέσος όρος 95 και 100. Ενισχυμένο diesel: diesel + η μισή διαφορά 95→100. Πάντα «εκτίμηση», ο χρήστης τη διορθώνει. */
     estimates: {
       u98: { label: 'Αμόλυβδη 98', rule: 'avg', of: ['u95', 'u100'], text: 'μέσος όρος της 95 και της 100' },
-      pdiesel: { label: 'ενισχυμένο Diesel', rule: 'plusHalfGap', base: 'diesel', gap: ['u95', 'u100'], text: 'τιμή Diesel + η μισή διαφορά 95 → 100' }
+      pdiesel: { label: 'ενισχυμένο Diesel', rule: 'plusHalfGap', base: 'diesel', gap: ['u95', 'u100'], text: 'τιμή Diesel + η μισή διαφορά 95 → 100' },
+      /* Πετρέλαιο θέρμανσης: σταθερή τιμή, ΔΕΝ ενημερώνεται αυτόματα από τον πρωινό έλεγχο (01/12/2026). */
+      heating: { label: 'Πετρέλαιο θέρμανσης', rule: 'fixed', price: 1.361, date: '2026-11-29', text: 'μέση πανελλαδική τιμή κατ’ οίκον, δελτίο 29/11/2026', sources: ['heating-avg-2911'] }
     }
   };
 
@@ -744,13 +748,13 @@
       limits: 'Οι επιπλέον πόντοι πιστώνονται στις 08/01/2027, αρκεί να έχεις παραλάβει το προϊόν έως 03/01/2027. Δεν ισχύει σε επιστροφή ή ακύρωση. Το στιγμιότυπο δεν αναφέρει ανώτατο όριο ούτε αν συνδυάζεται με άλλες προσφορές.',
       status: 'confirmed', check: 'reread', checked: '2026-12-01', sources: ['alpha-bonus-app-kotsovolos-samsung-80'] },
     /* Προστέθηκε 01/12/2026 από την εφαρμογή Bonus (screenshot Νίκου 08:55). Σταθεροί πόντοι Alpha Bonus, μία φορά· όχι πόντοι BPme, όχι μίλια. */
-    { id: 'bp-heating-10000-dec26', title: 'bp πετρέλαιο θέρμανσης: επιπλέον 10.000 πόντοι Bonus', partner: 'bp · Alpha Bank Bonus', kind: 'alpha_points', fixedPoints: 10000,
-      short: 'Αγορά bp πετρελαίου θέρμανσης σε επιλεγμένα πρατήρια bp, 01/12–14/12/2026. Μία φορά.',
-      desc: 'Αγορά bp πετρελαίου θέρμανσης σε επιλεγμένα πρατήρια bp με οποιαδήποτε κάρτα Bonus της Alpha: επιπλέον 10.000 πόντοι Bonus, μόνο μία φορά. Είναι πόντοι Alpha Bonus, όχι πόντοι BPme και όχι μίλια Miles+Bonus. Με κάρτα Aegean Bonus, οι πόντοι μετατρέπονται σε μίλια με τον κανόνα της κάρτας και μέσα στο ετήσιο όριο μετατροπής.',
+    { id: 'bp-heating-10000-dec26', title: 'bp πετρέλαιο θέρμανσης: επιπλέον 10.000 πόντοι Bonus', partner: 'bp · Alpha Bank Bonus', kind: 'alpha_points', fixedPoints: 10000, plusNormal: true, alphaPartner: 'bp', fuelGrade: 'heating',
+      short: 'Επιλεγμένα πρατήρια bp, 01/12–14/12/2026: +10.000 πόντοι μία φορά, μαζί με τους κανονικούς 4 πόντους/€ και 0,5 BPme/λίτρο. Π.χ. 1.000 λίτρα × 1,361 € = 15.444 πόντοι Bonus + 500 BPme.',
+      desc: 'Αγορά bp πετρελαίου θέρμανσης σε επιλεγμένα πρατήρια bp με οποιαδήποτε κάρτα Bonus της Alpha: επιπλέον 10.000 πόντοι Bonus, μόνο μία φορά. Επιπλέον, η bp δίνει πάντα 4 πόντους Bonus για κάθε 1 € στο πετρέλαιο θέρμανσης με κάρτα Bonus, και 0,5 πόντους BPme ανά λίτρο με κάρτα BPme (έως 1.000 λίτρα για όλη την περίοδο διανομής). Παράδειγμα: 1.000 λίτρα × 1,361 € (μέση τιμή, δελτίο 29/11/2026) = 1.361 € → 10.000 + 5.444 = 15.444 πόντοι Bonus, και 500 BPme. Σε μίλια με Aegean Bonus Visa: πιστωτική 15.444, Premium 19.305, χρεωστική 7.722. Οι 500 BPme γίνονται μίλια μόνο μαζί με άλλους, σε πακέτα από 2.000. Οι πόντοι Alpha Bonus και BPme είναι χωριστές ροές.',
       start: '2026-12-01', end: '2026-12-14', endNote: '01/12–14/12/2026',
       action: 'Παραγγελία στο 18199, στο 210 688 7555 ή σε επιλεγμένο πρατήριο bp που συμμετέχει, πληρωμή με κάρτα Bonus.',
       limits: 'Μόνο σε επιλεγμένα πρατήρια bp· οι πόντοι δίνονται μόνο 1 φορά. Το στιγμιότυπο δεν αναφέρει ελάχιστη ποσότητα ή ποσό, ούτε πότε πιστώνονται οι πόντοι. Οι 12 άτοκες δόσεις (έως 30/04/2027) και η έκπτωση 100€ με 50.000 πόντους είναι πληρωμή/εξαργύρωση, όχι συλλογή.',
-      status: 'confirmed', check: 'reread', checked: '2026-12-01', sources: ['alpha-bonus-app-bp-heating-10000'] },
+      status: 'confirmed', check: 'reread', checked: '2026-12-01', sources: ['alpha-bonus-app-bp-heating-10000', 'bp-heating-oil', 'heating-avg-2911'] },
     { id: 'fysiko-diplasioi-dec26', title: 'Φυσικό Αέριο: διπλάσιοι πόντοι Bonus στην εξόφληση λογαριασμού', partner: 'Φυσικό Αέριο Ελληνική Εταιρεία Ενέργειας · Alpha Bank Bonus', kind: 'alpha_points',
       short: 'Εξόφληση λογαριασμού ρεύματος ή/και φυσικού αερίου, 10/11–10/12/2026. Διπλάσιοι πόντοι Bonus, ποσό ανά € δεν αναφέρεται.',
       desc: 'Με όλες τις κάρτες Bonus της Alpha Bank, η εξόφληση λογαριασμού ρεύματος ή/και φυσικού αερίου (online ή σε κατάστημα εξυπηρέτησης πελατών) δίνει διπλάσιους πόντους Bonus. Είναι πόντοι Alpha Bonus, όχι μίλια Miles+Bonus.',

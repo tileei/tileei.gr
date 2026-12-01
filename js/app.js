@@ -180,7 +180,7 @@
   }
   $('c_koffer').addEventListener('change', renderCalc);
   $('c_otype').addEventListener('input', () => { const t = val('c_otype'); $('c_oval_box').hidden = !t; $('c_oval_lbl').textContent = t === 'ppe' ? 'Πόντοι ανά 1 € (π.χ. 100)' : 'Πολλαπλασιαστής (π.χ. 2 για διπλά)'; });
-  $('c_grade').addEventListener('input', () => { const f = fuelOf(); if (f) setOfficialPrice(f); });
+  $('c_grade').addEventListener('input', () => { const f = fuelOf(); if (f) setOfficialPrice(f); renderCalc(); });
   /* Λειτουργία ξενοδοχείων: ρωτά νύχτες και το ποσό γίνεται κόστος διαμονής. */
   function hotelMode(prefix, on) {
     $(prefix + '_nights_box').hidden = !on;
@@ -287,7 +287,7 @@
     }
 
     /* Προσφορά πόντων Alpha Bonus (γνωστή από τη λίστα προσφορών ή δική σου). */
-    const kList = key.startsWith('a:') ? D.offers.filter((o) => o.kind === 'alpha_points' && 'a:' + o.alphaPartner === key && ['active', 'recurring', 'upcoming'].includes(C.offerStatus(o, today()))) : [];
+    const kList = (key.startsWith('a:') || key.startsWith('fuel:')) ? D.offers.filter((o) => o.kind === 'alpha_points' && (('a:' + o.alphaPartner === key) || ('fuel:' + o.alphaPartner === key && (!o.fuelGrade || o.fuelGrade === val('c_grade')))) && ['active', 'recurring', 'upcoming'].includes(C.offerStatus(o, today()))) : [];
     const kSel = $('c_koffer').querySelector('input:checked'), kWas = kSel ? kSel.value : '';
     $('c_koffer').innerHTML = kList.length ? `<div class="koffers"><b>🔥 Προσφορές ${kList.length > 1 ? '(διάλεξε όποια ισχύει για την αγορά σου)' : ''}</b>` +
       kList.map((o) => `<label class="koffer"><input type="${kList.length > 1 ? 'radio' : 'checkbox'}" name="c_kof" value="${esc(o.id)}"${kWas === o.id ? ' checked' : ''}> <span>${esc(o.title)}<small>${esc(o.recurring ? 'Ισχύει μόνο τις ώρες που την ανακοινώνει η Alpha. Τσέκαρέ το αν αγοράζεις τότε.' : (o.short || o.endNote || ''))}</small></span></label>`).join('') +
@@ -316,11 +316,11 @@
     if (ppePromo) {
       if (model !== 'alpha') out.push('<div class="notice">Η προσφορά δίνει πόντους Alpha Bonus. Για να γίνουν μίλια χρειάζεται κάρτα Aegean Bonus της Alpha Bank.</div>');
       else {
-        const pr = C.alphaPromoPoints({ amount, pointsPerEuro: ppePromo, fixedPoints: fixedPromo, normalPerEuro: alRes.pointsPerEuro, card });
+        const pr = C.alphaPromoPoints({ amount, pointsPerEuro: ppePromo, fixedPoints: fixedPromo, normalPerEuro: alRes.pointsPerEuro, card, plusNormal: !!(kOffer && kOffer.plusNormal) });
         if (pr.ok) {
           const pm = C.alphaToMiles({ points: pr.overCap ? pr.cap : pr.points, card });
           out.push(`<div class="card promo"><span class="flow-tag t-offer">Με την προσφορά</span><div class="big">${fmt(pr.points)} <small>πόντοι</small> → ${fmt(pm.miles)} <small>μίλια</small></div>` +
-            `<div class="formula">Πόντοι: <code>${esc(pr.formula)}</code> ${pr.fixed ? '. Η σελίδα δεν λέει αν παίρνεις <b>και</b> τους κανονικούς πόντους, οπότε μετράμε μόνο τους σταθερούς.' : ` (ποσό × ${fmt(ppePromo)} πόντοι ανά €). Είναι <b>αντί</b> για τους κανονικούς ${fmt(alRes.points)}, όχι επιπλέον: κερδίζεις ${fmt(pr.extra)} πόντους παραπάνω.`}</div>` +
+            `<div class="formula">Πόντοι: <code>${esc(pr.formula)}</code> ${pr.plusNormal ? ` (σταθεροί πόντοι προσφοράς + ποσό × ${fmt(alRes.pointsPerEuro)} κανονικοί). Οι ${fmt(pr.extra)} της προσφοράς είναι <b>επιπλέον</b> των κανονικών.` : pr.fixed ? '. Η σελίδα δεν λέει αν παίρνεις <b>και</b> τους κανονικούς πόντους, οπότε μετράμε μόνο τους σταθερούς.' : ` (ποσό × ${fmt(ppePromo)} πόντοι ανά €). Είναι <b>αντί</b> για τους κανονικούς ${fmt(alRes.points)}, όχι επιπλέον: κερδίζεις ${fmt(pr.extra)} πόντους παραπάνω.`}</div>` +
             `<div class="formula">Μετατροπή: <code>${esc(pm.formula)}</code></div>` +
             (pr.monthlyCapHit ? `<div class="notice">${esc(D.alphaRules.capNote)} Αν μετράνε, θα πάρεις το πολύ ${fmt(D.alphaRules.monthlyCapPoints, 0)} πόντους αυτόν τον μήνα.</div>` : '') +
             (pr.overCap ? `<div class="notice">Ξεπερνά το ετήσιο όριο μετατροπής της κάρτας (${fmt(pr.cap, 0)} πόντοι). Τα μίλια υπολογίστηκαν μόνο για το όριο· οι υπόλοιποι πόντοι μένουν πόντοι.</div>` : '') +
@@ -346,7 +346,7 @@
         const fp = C.fuelPoints({ litres: val('c_litres'), grade: val('c_grade'), fuel: fuelRec, promo: $('c_promo').checked });
         const lr = val('c_ppl') !== '' ? C.litresFromAmount({ amount, price: val('c_ppl') }) : null;
         const off = $('c_ppl').dataset.official;
-        const priceLine = lr && lr.ok ? `<div class="formula">Λίτρα: <code>${esc(lr.formula)}</code> · ${off && val('c_ppl') === off ? `${officialPrice(fuelRec, val('c_grade')).estimated ? 'εκτίμηση από το δελτίο' : 'μέση τιμή δελτίου'} ${dmy(D.fuelPrices.date)} (<span>${srcLinks(D.fuelPrices.sources)}</span>)` : 'τιμή που έβαλες'}</div>` : '';
+        const priceLine = lr && lr.ok ? `<div class="formula">Λίτρα: <code>${esc(lr.formula)}</code> · ${off && val('c_ppl') === off ? (() => { const op = officialPrice(fuelRec, val('c_grade')); return op.date ? `${esc(op.text || 'μέση τιμή')} (<span>${srcLinks(op.sources || [])}</span>)` : `${op.estimated ? 'εκτίμηση από το δελτίο' : 'μέση τιμή δελτίου'} ${dmy(D.fuelPrices.date)} (<span>${srcLinks(D.fuelPrices.sources)}</span>)`; })() : 'τιμή που έβαλες'}</div>` : '';
         if (fp.ok) {
           extLine = `<p>+ ${fmt(fp.points)} ${esc(prog.unit)} (χωριστά· γίνονται μίλια όταν μαζέψεις ${fmt(pk.packages[0], 0)} και τους μετατρέψεις).</p>`;
           out.push(flow(`Πόντοι ${esc(prog.name)} (εκτός συνόλου)`, 't-ext', `${fmt(fp.points)} <small>${esc(prog.unit)}</small>`,
