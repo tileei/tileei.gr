@@ -228,10 +228,14 @@
 
   /* Προσφορά πόντων Alpha Bonus ανά € (π.χ. 1€ = 100): ΑΝΤΙΚΑΘΙΣΤΑ τους κανονικούς πόντους, δεν προστίθεται.
      Μέχρι να βεβαιωθεί ότι ισχύει για τη συγκεκριμένη αγορά, μένει εκτός επιβεβαιωμένου συνόλου (provisional). */
-  function alphaPromoPoints({ amount, pointsPerEuro, fixedPoints, normalPerEuro, card, plusNormal = false }) {
+  function alphaPromoPoints({ amount, pointsPerEuro, fixedPoints, normalPerEuro, card, plusNormal = false, minAmount = null }) {
     const raw = num(amount), ppe = num(pointsPerEuro), fx = num(fixedPoints);
     if (bad(raw)) return fail('Συμπλήρωσε ποσό.');
     const a = wholeEur(raw);
+    if (minAmount != null && raw < minAmount) { // κάτω από το ελάχιστο της προσφοράς: μόνο οι κανονικοί πόντοι
+      const n0 = normalPerEuro || 0, pts0 = r2(a * n0), cap2 = card && card.annualCapPoints ? card.annualCapPoints : null;
+      return { ok: true, belowMin: true, minAmount, points: pts0, extra: 0, overCap: cap2 != null && pts0 > cap2, cap: cap2, monthlyCapHit: pts0 > 20000, confidence: 'provisional', formula: `${g(a)} × ${g(n0)} = ${g(pts0)} (κάτω από το ελάχιστο ${g(minAmount)} €, χωρίς πόντους προσφοράς)` };
+    }
     if (fx > 0 && plusNormal) { // σταθεροί πόντοι ΕΠΙΠΛΕΟΝ των κανονικών (επιβεβαιωμένο από την πηγή της προσφοράς)
       const n = normalPerEuro || 0, total = r2(fx + a * n), cap1 = card && card.annualCapPoints ? card.annualCapPoints : null;
       return { ok: true, points: total, extra: fx, fixed: true, plusNormal: true, overCap: cap1 != null && total > cap1, cap: cap1, monthlyCapHit: total > 20000, confidence: 'provisional', formula: `${g(fx)} + ${g(a)} × ${g(n)} = ${g(total)}` };

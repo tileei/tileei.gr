@@ -316,11 +316,11 @@
     if (ppePromo) {
       if (model !== 'alpha') out.push('<div class="notice">Η προσφορά δίνει πόντους Alpha Bonus. Για να γίνουν μίλια χρειάζεται κάρτα Aegean Bonus της Alpha Bank.</div>');
       else {
-        const pr = C.alphaPromoPoints({ amount, pointsPerEuro: ppePromo, fixedPoints: fixedPromo, normalPerEuro: alRes.pointsPerEuro, card, plusNormal: !!(kOffer && kOffer.plusNormal) });
+        const pr = C.alphaPromoPoints({ amount, pointsPerEuro: ppePromo, fixedPoints: fixedPromo, normalPerEuro: alRes.pointsPerEuro, card, plusNormal: !!(kOffer && kOffer.plusNormal), minAmount: kOffer && kOffer.minAmount != null ? kOffer.minAmount : null });
         if (pr.ok) {
           const pm = C.alphaToMiles({ points: pr.overCap ? pr.cap : pr.points, card });
           out.push(`<div class="card promo"><span class="flow-tag t-offer">Με την προσφορά</span><div class="big">${fmt(pr.points)} <small>πόντοι</small> → ${fmt(pm.miles)} <small>μίλια</small></div>` +
-            `<div class="formula">Πόντοι: <code>${esc(pr.formula)}</code> ${pr.plusNormal ? ` (σταθεροί πόντοι προσφοράς + ποσό × ${fmt(alRes.pointsPerEuro)} κανονικοί). Οι ${fmt(pr.extra)} της προσφοράς είναι <b>επιπλέον</b> των κανονικών.` : pr.fixed ? '. Η σελίδα δεν λέει αν παίρνεις <b>και</b> τους κανονικούς πόντους, οπότε μετράμε μόνο τους σταθερούς.' : ` (ποσό × ${fmt(ppePromo)} πόντοι ανά €). Είναι <b>αντί</b> για τους κανονικούς ${fmt(alRes.points)}, όχι επιπλέον: κερδίζεις ${fmt(pr.extra)} πόντους παραπάνω.`}</div>` +
+            `${pr.belowMin ? `<div class="notice">Δεν φτάνει το ελάχιστο των ${fmt(pr.minAmount, 0)} € της προσφοράς: παίρνεις μόνο τους κανονικούς πόντους.</div>` : ''}<div class="formula">Πόντοι: <code>${esc(pr.formula)}</code> ${pr.belowMin ? '' : pr.plusNormal ? ` (σταθεροί πόντοι προσφοράς + ποσό × ${fmt(alRes.pointsPerEuro)} κανονικοί). Οι ${fmt(pr.extra)} της προσφοράς είναι <b>επιπλέον</b> των κανονικών.` : pr.fixed ? '. Η σελίδα δεν λέει αν παίρνεις <b>και</b> τους κανονικούς πόντους, οπότε μετράμε μόνο τους σταθερούς.' : ` (ποσό × ${fmt(ppePromo)} πόντοι ανά €). Είναι <b>αντί</b> για τους κανονικούς ${fmt(alRes.points)}, όχι επιπλέον: κερδίζεις ${fmt(pr.extra)} πόντους παραπάνω.`}</div>` +
             `<div class="formula">Μετατροπή: <code>${esc(pm.formula)}</code></div>` +
             (pr.monthlyCapHit ? `<div class="notice">${esc(D.alphaRules.capNote)} Αν μετράνε, θα πάρεις το πολύ ${fmt(D.alphaRules.monthlyCapPoints, 0)} πόντους αυτόν τον μήνα.</div>` : '') +
             (pr.overCap ? `<div class="notice">Ξεπερνά το ετήσιο όριο μετατροπής της κάρτας (${fmt(pr.cap, 0)} πόντοι). Τα μίλια υπολογίστηκαν μόνο για το όριο· οι υπόλοιποι πόντοι μένουν πόντοι.</div>` : '') +
