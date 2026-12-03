@@ -20,7 +20,17 @@ h1, h2, h3, .big { font-weight:500; letter-spacing:0; }
 .sub { color:#a9b7cc; text-shadow:none; max-width:44ch; }
 .cta { background:#e08a3c; color:#1a1005; border-radius:10px; font-family:system-ui,sans-serif; }
 .cta:hover { background:#f0a357; }
-.stage, .miles-hero { display:none !important; }
+/* Γη πίσω από το αεροπλάνο (03/12/2026, ΟΚ Νίκου) */
+.hero-band { position:relative; overflow:hidden; }
+.hero-in { position:static; }
+.hero-txt { position:relative; z-index:2; }
+.stage { position:absolute; z-index:0; top:-70px; right:-110px; width:320px; aspect-ratio:1; margin:0; pointer-events:none; opacity:.92; }
+.stage .gpin { display:none; }
+.stage .globe-wrap { left:0; top:0; width:100%; }
+.stage .globe-wrap::before { inset:-4%; background:radial-gradient(closest-side, rgba(120,190,255,.35) 88%, rgba(90,160,255,.12) 95%, rgba(90,160,255,0) 100%); }
+@media (min-width: 860px) {
+  .stage { top:-110px; right:max(-120px, calc((100vw - 1120px)/2 - 180px)); width:560px; opacity:.85; }
+}
 .hero-trust { display:flex; flex-wrap:wrap; gap:8px 16px; margin:18px 0 0; padding:0; list-style:none; font-size:.85rem; color:#a9b7cc; }
 .hero-trust li::before { content:"✓ "; color:#e08a3c; }
 .qcard { background:#12253f; border:1px solid #243a5b; box-shadow:0 14px 34px rgba(0,0,0,.35); border-radius:16px; margin-top:-34px; }
@@ -90,3 +100,14 @@ a.linkbtn.go { color: var(--brand); font-weight: 700; }
 /* 26/11/2026: οι προσφορές πριν τον υπολογιστή */
 .sec.sec-top { margin-top:-34px; position:relative; z-index:2; }
 .hoffers + .qcard { margin-top:14px; }
+
+/* Αεροπλάνο μπροστά από τη Γη (03/12/2026, ΟΚ Νίκου) */
+.aplane { z-index:3; }
+@media (max-width: 859px) {
+  .aplane { left:6px; right:auto; top:14px; width:min(66%, 290px); }
+  .aplane-trail { left:-40%; }
+  .hero-h, .hero-txt .sub { text-shadow:0 2px 8px rgba(6,16,34,.95), 0 0 2px rgba(6,16,34,.9); }
+}
+@media (min-width: 860px) {
+  .aplane { right:max(150px, calc((100vw - 1120px)/2 + 110px)); }
+}
