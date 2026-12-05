@@ -638,3 +638,9 @@ th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line
 .gamecard:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
 
 .foot .foot-warn{margin:0 0 6px}.foot .foot-warn summary{cursor:pointer;list-style:none}.foot .foot-warn summary::-webkit-details-marker{display:none}.foot .foot-warn .fw-more{color:#ff9a14;text-decoration:underline;white-space:nowrap}.foot .foot-warn[open] .fw-more{display:none}.foot .foot-warn p{margin:6px 0 0}
+/* Ερώτηση για ειδοποιήσεις πριν την εγγραφή: δύο ισότιμα κουμπιά (03/12→05/12/2026) */
+.su-ask { border: 1px solid var(--line, rgba(127,127,127,.35)); border-radius: 12px; padding: 12px; display: grid; gap: 10px; }
+.su-ask p { margin: 0; line-height: 1.4; }
+.su-ask-b { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.su-ask-b button { min-height: 46px; border-radius: 10px; font: inherit; font-weight: 700; cursor: pointer; border: 1px solid currentColor; background: transparent; color: inherit; padding: 8px; }
+#lvl + .signup { margin-top: 12px; }
