@@ -974,6 +974,8 @@
       form.querySelector('button[type=submit]').disabled = true;
       sibPost('nl', v);
       if (al) setTimeout(() => sibPost('al', v), 400);
+      /* Umami: μετράμε μόνο ότι έγινε εγγραφή, σε ποια φόρμα και αν ζήτησε ειδοποιήσεις. Ποτέ το email. */
+      try { if (window.umami && typeof window.umami.track === 'function') window.umami.track('egrafi', { forma: ctx, eidopoiiseis: al ? 'nai' : 'oxi' }); } catch (e) { /* η εγγραφή συνεχίζει κανονικά */ }
       setTimeout(() => {
         form.hidden = true;
         ok.textContent = 'Σχεδόν έτοιμο! Σου στείλαμε ' + (al ? 'δύο email (ένα για το newsletter και ένα για τις ειδοποιήσεις)' : 'email') + ' για να επιβεβαιώσεις την εγγραφή. Δες και στα ανεπιθύμητα. Αν είσαι ήδη γραμμένος, δεν χρειάζεται να κάνεις τίποτα.';
