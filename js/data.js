@@ -22,6 +22,8 @@
 
   const sources = {
     'ae-partners':   { t: 'AEGEAN Miles+Bonus – Συνεργάτες', url: AE, pub: 'AEGEAN' },
+    'ae-airchina':   { t: 'Miles+Bonus – Air China: συγκέντρωση μιλίων ανά κατηγορία ναύλου (ισχύει από 12/10/2026)', url: 'https://en.aegeanair.com/milesandbonus/partners/airlines/air_china/', pub: 'AEGEAN' },
+    'ae-aircanada':  { t: 'Miles+Bonus – Air Canada: συγκέντρωση μιλίων ανά κατηγορία ναύλου (ισχύει από 01/12/2026)', url: 'https://en.aegeanair.com/milesandbonus/partners/airlines/air_canada/', pub: 'AEGEAN' },
     'ae-asiana':     { t: 'AEGEAN – Η Asiana φεύγει από τη Star Alliance (ανακοίνωση 9/10/2026)', url: 'https://en.aegeanair.com/milesandbonus/news/2026/asiana_airlines_exit/', pub: 'AEGEAN' },
     'alpha-bonus-terms': { t: 'Alpha Bank – Όροι προγράμματος Bonus (PDF)', url: 'https://www.alpha.gr/-/media/AlphaGr/pdf-files/bonus/Bonus_TC_GR.pdf', pub: 'Alpha Bank' },
     'alpha-bp': { t: 'Alpha Bank Bonus – bp (μεγάλος συνεργάτης)', url: 'https://www.alpha.gr/en/retail/Bonus/MajorPartners/bp', pub: 'Alpha Bank' },
@@ -88,6 +90,7 @@
     'alpha-major-aegean-el': { t: 'Alpha Bank – Μεγάλος συνεργάτης AEGEAN: εισιτήρια Bonus και κουπόνια με πόντους (έλεγχος 28/11/2026)', url: 'https://www.alpha.gr/el/idiotes/bonus/megaloi-sunergates/aegean', pub: 'Alpha Bank' },
     'alpha-half-may26': { t: 'Alpha Bank – «Το Bonus φέρνει το καλοκαίρι κοντά!»: εξαργύρωση με τους μισούς πόντους σε 14 συνεργάτες μαζί με AEGEAN, έως 31/05/2026 (έληξε)', url: 'https://www.alpha.gr/en/retail/bonus/bonus-news/bonus-summer-promo-may-26', pub: 'Alpha Bank' },
     'alpha-half-apr22': { t: 'Alpha Bank – Εξαργύρωση στην AEGEAN με τους μισούς Bonus πόντους, εισιτήρια εσωτερικού 1–15/4/2022 (έληξε)', url: 'https://www.alpha.gr/el/idiotes/Bonus/Bonus-News/aegean-prosfora-aprilios-2022', pub: 'Alpha Bank' },
+    'alpha-half-dec26': { t: 'Alpha Bank – «Δώρα και παιχνίδια με τους μισούς Bonus πόντους», 01–15/12/2026 (9 καταστήματα, όχι AEGEAN)', url: 'https://www.alpha.gr/el/idiotes/bonus/bonus-news/dora-kai-paixnidia-me-tous-misous-bonus-pontous', pub: 'Alpha Bank' },
     'alpha-ecoupons': { t: 'Alpha Bank – Bonus e-Coupons: οι προσφορές «μισών πόντων» δεν ισχύουν για κουπόνια του Bonus app', url: 'https://www.alpha.gr/en/personal/bonus/bonus-ecoupons', pub: 'Alpha Bank' },
     'alpha-mp-aegean': { t: 'Alpha Bank – Μεγάλος συνεργάτης AEGEAN (αναλογίες μετατροπής)', url: 'https://www.alpha.gr/en/retail/bonus/MajorPartners/aegean', pub: 'Alpha Bank' },
     'ae-buy-miles': { t: 'Miles+Bonus – Αγορά μιλίων', url: 'https://en.aegeanair.com/milesandbonus/how-to-earn/purchase-award-miles/', pub: 'AEGEAN' },
@@ -404,8 +407,8 @@
       'Singapore Airlines', 'All Nippon Airways', 'Emirates', 'TAP Air Portugal', 'ITA Airways', 'LOT', 'Croatia Airlines', 'Air China',
       'Air India', 'Air New Zealand', 'Asiana', 'Avianca', 'Copa Airlines', 'EgyptAir', 'Ethiopian Airlines', 'EVA Air', 'Shenzhen Airlines',
       'South African Airways', 'THAI'],
-    status: 'confirmed', check: 'reread', checked: '2026-10-22', sources: ['ae-partners', 'ae-asiana'],
-    note: 'Εμφανίζονται στην επίσημη λίστα συνεργατών. Οι κανόνες συγκέντρωσης και εξαργύρωσης ανά εταιρεία δεν έχουν προστεθεί ακόμα στο εργαλείο. Προσοχή: η Asiana φεύγει από τη Star Alliance στις 16/12/2026. Η AEGEAN γράφει ότι μίλια συγκεντρώνονται μόνο για πτήσεις Asiana που αναχώρησαν έως 15/10/2026 και ότι η εξαργύρωση ισχύει για ταξίδια που ολοκληρώνονται έως 16/12/2026 (ανακοίνωση 9/10/2026, ξαναδιαβάστηκε 9/11/2026). Για την Air China η AEGEAN ανακοίνωσε αλλαγές στη συγκέντρωση από 12/10/2026, χωρίς να διαβάστηκαν οι λεπτομέρειες: προς έλεγχο.'
+    status: 'confirmed', check: 'reread', checked: '2026-10-22', sources: ['ae-partners', 'ae-asiana', 'ae-airchina', 'ae-aircanada'],
+    note: 'Εμφανίζονται στην επίσημη λίστα συνεργατών. Οι κανόνες συγκέντρωσης και εξαργύρωσης ανά εταιρεία δεν έχουν προστεθεί ακόμα στο εργαλείο. Προσοχή: η Asiana φεύγει από τη Star Alliance στις 16/12/2026. Η AEGEAN γράφει ότι μίλια συγκεντρώνονται μόνο για πτήσεις Asiana που αναχώρησαν έως 15/10/2026 και ότι η εξαργύρωση ισχύει για ταξίδια που ολοκληρώνονται έως 16/12/2026 (ανακοίνωση 9/10/2026, ξαναδιαβάστηκε 9/11/2026). Air China (από 12/10/2026) και Air Canada (από 01/12/2026): τα μίλια εξαρτώνται από την κατηγορία ναύλου (25%–200%). Χωρίς μίλια: Air China στις κατηγορίες I, N, O, X· Air Canada στο Basic Economy. Πίνακες στις σελίδες συνεργατών της AEGEAN.'
   };
 
   /* Ροή 2: συνεργάτες μόνο Alpha Bonus (δεν υπάρχουν στη λίστα Miles+Bonus). */
@@ -484,7 +487,7 @@
   /* Εξαργύρωση πόντων Alpha Bonus ΑΠΕΥΘΕΙΑΣ σε πτήσεις AEGEAN, χωρίς μετατροπή σε μίλια (σελίδα «μεγάλος συνεργάτης AEGEAN» της Alpha, έλεγχος 28/11/2026, ΟΚ Νίκου).
      Χρήσιμο για πόντους που δεν γίνονται μίλια (π.χ. χωρίς κάρτα Aegean Bonus Visa). Οι πόντοι αφορούν απλή μετάβαση· μετ' επιστροφής διπλάσιοι. */
   const alphaAegeanRedeem = {
-    sources: ['alpha-major-aegean-el', 'alpha-half-may26', 'alpha-half-apr22', 'alpha-ecoupons', 'ae-aegean-award-el', 'ae-together'], status: 'confirmed', check: 'reread', checked: '2026-11-30',
+    sources: ['alpha-major-aegean-el', 'alpha-half-may26', 'alpha-half-apr22', 'alpha-half-dec26', 'alpha-ecoupons', 'ae-aegean-award-el', 'ae-together'], status: 'confirmed', check: 'reread', checked: '2026-11-30',
     tickets: [
       { pts: 10000, t: 'Εσωτερικού, Economy (όλο το δίκτυο)' },
       { pts: 16000, t: 'Εξωτερικού, Economy, κοντινές αποστάσεις' },
@@ -496,7 +499,7 @@
     coupons: [{ pts: 5000, eur: 10 }, { pts: 15000, eur: 30 }, { pts: 30000, eur: 60 }],
     couponDates: 'Κουπόνια από το Bonus app 01/10–31/12/2026 · κρατήσεις έως 31/12/2026 · πτήσεις έως 31/05/2027',
     notes: [
-      'Κατά διαστήματα η Alpha βγάζει εξαργύρωση με τους ΜΙΣΟΥΣ πόντους (π.χ. έως 31/05/2026 σε 14 συνεργάτες μαζί με AEGEAN· 1–15/04/2022 σε εισιτήρια εσωτερικού). Τότε π.χ. το εσωτερικό Economy θέλει 5.000 αντί για 10.000. Δεν ισχύει για κουπόνια του Bonus app. Όταν τρέχει, θα τη δεις στις Προσφορές.',
+      'Κατά διαστήματα η Alpha βγάζει εξαργύρωση με τους ΜΙΣΟΥΣ πόντους (π.χ. έως 31/05/2026 σε 14 συνεργάτες μαζί με AEGEAN· 1–15/04/2022 σε εισιτήρια εσωτερικού). Τότε π.χ. το εσωτερικό Economy θέλει 5.000 αντί για 10.000. Δεν ισχύει για κουπόνια του Bonus app. Όταν τρέχει, θα τη δεις στις Προσφορές. (Η προσφορά 01–15/12/2026 «Δώρα και παιχνίδια με τους μισούς Bonus πόντους» αφορά 9 καταστήματα παιχνιδιών και ποτών, όχι την AEGEAN.)',
       'Οι πόντοι αφορούν απλή μετάβαση· για μετ’ επιστροφής ισχύει διπλάσιος αριθμός.',
       'Περιλαμβάνεται αποσκευή έως 23 kg ανά επιβάτη. Σύγκριση: με μίλια, η πτήση εσωτερικού των 5.000 μιλίων είναι Flex ΧΩΡΙΣ βαλίτσα· με βαλίτσα (Comfort Flex) θέλει 7.500 μίλια.',
       'Φόροι, τέλη αεροδρομίων και επιβαρύνσεις ΔΕΝ περιλαμβάνονται· χρεώνονται στην κάρτα της εξαργύρωσης.',
