@@ -160,7 +160,7 @@
   /* Κάρτες Aegean Bonus Visa. Μόνο η Premium ξαναδιαβάστηκε στην επίσημη σελίδα της Alpha. Κάθε κάρτα ανήκει σε τράπεζα (bank). */
   const cards = [
     {
-      id: 'premium', bank: 'alpha', model: 'alpha', name: 'Aegean Bonus Visa Premium', status: 'confirmed', check: 'reread', checked: '2026-10-22',
+      id: 'premium', bank: 'alpha', model: 'alpha', name: 'Aegean Bonus Visa Premium', status: 'confirmed', check: 'reread', checked: '2026-12-09',
       pointsPerEuro: { 4: 4, 2: 2, 1: 1 },
       convert: { points: 4, miles: 5, multipleOf: 4 },
       annualCapPoints: 200000, capPeriod: '1 Νοε – 31 Οκτ',
@@ -168,7 +168,7 @@
       sources: ['alpha-premium']
     },
     {
-      id: 'credit', bank: 'alpha', model: 'alpha', name: 'Aegean Bonus Visa (πιστωτική)', status: 'confirmed', check: 'reread', checked: '2026-10-23',
+      id: 'credit', bank: 'alpha', model: 'alpha', name: 'Aegean Bonus Visa (πιστωτική)', status: 'confirmed', check: 'reread', checked: '2026-12-09',
       pointsPerEuro: { 4: 4, 2: 2, 1: 1 },
       convert: { points: 4, miles: 4, multipleOf: 4 },
       annualCapPoints: 100000, capPeriod: '1 Νοε – 31 Οκτ',
@@ -412,7 +412,7 @@
   /* Αεροπορικές που εμφανίζονται στην επίσημη λίστα συνεργατών Miles+Bonus (ανάγνωση 22/10/2026).
    * Οι όροι συγκέντρωσης και εξαργύρωσης διαφέρουν ανά εταιρεία και δεν έχουν προστεθεί ακόμα. */
   const airlinePartners = {
-    names: ['AEGEAN', 'Olympic Air', 'Lufthansa', 'Swiss', 'Austrian', 'Brussels Airlines', 'Turkish Airlines', 'United', 'Air Canada',
+    names: ['AEGEAN', 'Olympic Air', 'Lufthansa', 'Lufthansa City', 'Swiss', 'Austrian', 'Brussels Airlines', 'Turkish Airlines', 'United', 'Air Canada',
       'Singapore Airlines', 'All Nippon Airways', 'Emirates', 'TAP Air Portugal', 'ITA Airways', 'LOT', 'Croatia Airlines', 'Air China',
       'Air India', 'Air New Zealand', 'Asiana (φεύγει από τη Star Alliance 16/12/2026)', 'Avianca', 'Copa Airlines', 'EgyptAir', 'Ethiopian Airlines', 'EVA Air', 'Shenzhen Airlines',
       'South African Airways', 'THAI'],
@@ -510,7 +510,7 @@
     coupons: [{ pts: 5000, eur: 10 }, { pts: 15000, eur: 30 }, { pts: 30000, eur: 60 }],
     couponDates: 'Κουπόνια από το Bonus app 01/10–31/12/2026 · κρατήσεις έως 31/12/2026 · πτήσεις έως 31/05/2027',
     notes: [
-      'Κατά διαστήματα η Alpha βγάζει εξαργύρωση με τους ΜΙΣΟΥΣ πόντους (π.χ. έως 31/05/2026 σε 14 συνεργάτες μαζί με AEGEAN· 1–15/04/2022 σε εισιτήρια εσωτερικού). Τότε π.χ. το εσωτερικό Economy θέλει 5.000 αντί για 10.000. Δεν ισχύει για κουπόνια του Bonus app. Όταν τρέχει, θα τη δεις στις Προσφορές. (Η προσφορά 01–15/12/2026 «Δώρα και παιχνίδια με τους μισούς Bonus πόντους» αφορά 9 καταστήματα παιχνιδιών και ποτών, όχι την AEGEAN.)',
+      'Κατά διαστήματα η Alpha βγάζει εξαργύρωση με τους ΜΙΣΟΥΣ πόντους (η πιο πρόσφατη με την AEGEAN έληξε στις 31/05/2026). Τότε π.χ. το εσωτερικό Economy θέλει 5.000 αντί για 10.000. Δεν ισχύει για κουπόνια του Bonus app. Όταν τρέχει, θα τη δεις στις Προσφορές. (Η προσφορά 01–15/12/2026 «Δώρα και παιχνίδια με τους μισούς Bonus πόντους» αφορά 9 καταστήματα παιχνιδιών και ποτών, όχι την AEGEAN.)',
       'Οι πόντοι αφορούν απλή μετάβαση· για μετ’ επιστροφής ισχύει διπλάσιος αριθμός.',
       'Περιλαμβάνεται αποσκευή έως 23 kg ανά επιβάτη. Σύγκριση: με μίλια, η πτήση εσωτερικού των 5.000 μιλίων είναι Flex ΧΩΡΙΣ βαλίτσα· με βαλίτσα (Comfort Flex) θέλει 7.500 μίλια.',
       'Φόροι, τέλη αεροδρομίων και επιβαρύνσεις ΔΕΝ περιλαμβάνονται· χρεώνονται στην κάρτα της εξαργύρωσης.',
@@ -596,26 +596,26 @@
   /* Μετατροπές πόντων άλλων προγραμμάτων σε μίλια Miles+Bonus. */
   const conversions = [
     { id: 'alpha-premium', from: 'Alpha Bank Bonus – Aegean Bonus Visa Premium', to: 'mb', basePoints: 4, baseMiles: 5, multipleOf: 4, min: 4, max: null,
-      annualCap: '200.000 πόντοι ανά περίοδο 1 Νοε – 31 Οκτ', status: 'confirmed', check: 'reread', checked: '2026-10-22', sources: ['alpha-premium'],
+      annualCap: '200.000 πόντοι ανά περίοδο 1 Νοε – 31 Οκτ', status: 'confirmed', check: 'reread', checked: '2026-12-09', sources: ['alpha-premium'],
       note: 'Μετατροπή σε πολλαπλάσια των 4 πόντων.' },
     { id: 'alpha-credit', from: 'Alpha Bank Bonus – Aegean Bonus Visa (πιστωτική)', to: 'mb', basePoints: 4, baseMiles: 4, multipleOf: 4, min: 4, max: null,
-      annualCap: '100.000 πόντοι ανά περίοδο 1 Νοε – 31 Οκτ', status: 'confirmed', check: 'reread', checked: '2026-10-23', sources: ['alpha-credit'], note: 'Μετατροπή σε πολλαπλάσια των 4 πόντων, μόνο για πόντους των τελευταίων 12 μηνών.' },
+      annualCap: '100.000 πόντοι ανά περίοδο 1 Νοε – 31 Οκτ', status: 'confirmed', check: 'reread', checked: '2026-12-09', sources: ['alpha-credit'], note: 'Μετατροπή σε πολλαπλάσια των 4 πόντων, μόνο για πόντους των τελευταίων 12 μηνών.' },
     { id: 'alpha-debit', from: 'Alpha Bank Bonus – Aegean Bonus Visa Debit', to: 'mb', basePoints: 4, baseMiles: 2, multipleOf: 4, min: 4, max: null,
       annualCap: '50.000 πόντοι για 1/11/2026 – 31/10/2027 (το παλιό όριο 15.000 ισχύει έως 31/10/2026)', status: 'confirmed', check: 'reread', checked: '2026-11-18', sources: ['alpha-debit-gr', 'alpha-debit', 'alpha-mp-aegean'], note: 'Μετατροπή σε πολλαπλάσια των 4 πόντων.' },
     { id: 'bpme', from: 'BPme', to: 'mb', basePoints: 1, baseMiles: 1, multipleOf: 1, packages: [2000, 3000, 5000, 10000], min: 2000, max: null,
-      annualCap: 'Δεν αναφέρεται στη σελίδα για αυτή την κατεύθυνση', status: 'confirmed', check: 'reread', checked: '2026-10-22', sources: ['ae-bp'],
+      annualCap: 'Δεν αναφέρεται στη σελίδα για αυτή την κατεύθυνση', status: 'confirmed', check: 'reread', checked: '2026-12-09', sources: ['ae-bp'],
       note: 'Διαθέσιμα πακέτα 2.000 / 3.000 / 5.000 / 10.000 πόντων. Το όριο των 45.000 μιλίων/έτος αφορά τη μετατροπή μιλίων σε κουπόνι.' },
     { id: 'eko-gr', from: 'EKO Smile (Ελλάδα)', to: 'mb', basePoints: 1, baseMiles: 1, multipleOf: 1, packages: [2000, 3000, 5000, 10000], min: 2000, max: null,
-      annualCap: 'Δεν αναφέρεται στη σελίδα για αυτή την κατεύθυνση', status: 'confirmed', check: 'reread', checked: '2026-10-22', sources: ['ae-eko'],
+      annualCap: 'Δεν αναφέρεται στη σελίδα για αυτή την κατεύθυνση', status: 'confirmed', check: 'reread', checked: '2026-12-09', sources: ['ae-eko'],
       note: 'Διαθέσιμα πακέτα 2.000 / 3.000 / 5.000 / 10.000 πόντων. Το όριο των 45.000 μιλίων/έτος αφορά την αντίστροφη μετατροπή μιλίων σε πόντους EKO.' },
     { id: 'marriott', from: 'Marriott Bonvoy', to: 'mb', basePoints: 3, baseMiles: 1, multipleOf: 3, min: 3, max: null,
-      annualCap: 'Δεν αναφέρεται', status: 'confirmed', check: 'reread', checked: '2026-10-22', sources: ['ae:marriott'],
+      annualCap: 'Δεν αναφέρεται', status: 'confirmed', check: 'reread', checked: '2026-12-09', sources: ['ae:marriott'],
       note: 'Επιπλέον 5.000 μίλια για κάθε 60.000 πόντους ανά μεταφορά (δεν περιλαμβάνονται αυτόματα στον υπολογισμό· πρόσθεσέ τα ως bonus αν μεταφέρεις ακριβώς 60.000).' },
     { id: 'accor', from: 'ALL – Accor Live Limitless', to: 'mb', basePoints: 2000, baseMiles: 1000, multipleOf: 2000, min: 2000, max: null,
-      annualCap: 'Δεν αναφέρεται', status: 'confirmed', check: 'reread', checked: '2026-10-22', sources: ['ae:accor'],
+      annualCap: 'Δεν αναφέρεται', status: 'confirmed', check: 'reread', checked: '2026-12-09', sources: ['ae:accor'],
       note: 'Μετατροπή ανά 2.000 πόντους. Με αυτόματη μετατροπή από το προφίλ ALL: 2 πόντοι = 1 μίλι.' },
     { id: 'heathrow', from: 'Heathrow Rewards', to: 'mb', basePoints: 250, baseMiles: 250, multipleOf: 250, min: 250, max: 10000,
-      annualCap: 'Έως 10.000 πόντοι την ημέρα', status: 'confirmed', check: 'reread', checked: '2026-10-22', sources: ['ae:heathrow'],
+      annualCap: 'Έως 10.000 πόντοι την ημέρα', status: 'confirmed', check: 'reread', checked: '2026-12-09', sources: ['ae:heathrow'],
       note: 'Πολλαπλάσια των 250. Ίδιο όνομα στους δύο λογαριασμούς. Πίστωση έως 15 ημέρες.' }
   ];
 
@@ -861,5 +861,5 @@
       status: 'confirmed', check: 'reread', checked: '2026-12-09', sources: ['eko-news-dec26', 'eko-x2-monday'] }
   ];
 
-  return { schema: 1, rulesChecked: '2026-10-22', sources, programs, banks, cards, stacking, fuels, partners, partnerCats, hotelAreas, hotelRules, airlinePartners, alphaPartners, alphaNote, fuel, fuelPrices, awardChart, alphaAegeanRedeem, airports, destAirport, partnerDests, observedAwards, valueBands, conversions, offers, alphaRules };
+  return { schema: 1, rulesChecked: '2026-12-09', sources, programs, banks, cards, stacking, fuels, partners, partnerCats, hotelAreas, hotelRules, airlinePartners, alphaPartners, alphaNote, fuel, fuelPrices, awardChart, alphaAegeanRedeem, airports, destAirport, partnerDests, observedAwards, valueBands, conversions, offers, alphaRules };
 });
