@@ -712,7 +712,7 @@
     }
     if (!q && pCat === 'all' && pType === 'all') {
       h += `<details class="more" style="margin-top:22px"><summary>Αεροπορικές εταιρείες (${D.airlinePartners.names.length})</summary><p class="hint" style="margin-top:0">${esc(D.airlinePartners.names.join(', '))}.</p><p class="hint">${esc(D.airlinePartners.note)}</p></details>`;
-      h += `<p class="hint">Η λίστα ξαναδιαβάστηκε στις ${dmy(D.rulesChecked)} από <a href="${esc(D.sources['ae-partners'].url)}" target="_blank" rel="noopener noreferrer">τη σελίδα συνεργατών της AEGEAN</a> (97 συνεργάτες: ${D.partners.length} εδώ, ${D.airlinePartners.names.length} αεροπορικές, οι κάρτες στον υπολογιστή και bp/EKO στη μετατροπή).</p>`;
+      h += `<p class="hint">Η λίστα ξαναδιαβάστηκε στις ${dmy(D.rulesChecked)} από <a href="${esc(D.sources['ae-partners'].url)}" target="_blank" rel="noopener noreferrer">τη σελίδα συνεργατών της AEGEAN</a> (96 συνεργάτες: ${D.airlinePartners.names.length} αεροπορικές, οι κάρτες στον υπολογιστή, bp και EKO στη μετατροπή και οι υπόλοιποι εδώ, σε ${D.partners.length} γραμμές, γιατί π.χ. τα προϊόντα της Hertz και της Hellas Direct είναι χωριστά).</p>`;
     }
     $('p_out').innerHTML = h;
   }
