@@ -116,6 +116,12 @@
     'ae-terms':      { t: 'Miles+Bonus – Όροι προγράμματος', url: 'https://en.aegeanair.com/conditions-notices/milesbonus-terms-and-conditions/', pub: 'AEGEAN' },
     'fuelprices-daily': { t: 'Παρατηρητήριο Τιμών Υγρών Καυσίμων – Ημερήσιο δελτίο 03/12/2026', url: 'https://www.fuelprices.gr/files/deltia/IMERISIO_DELTIO_PANELLINIO_03_12_2026.pdf', pub: 'Υπουργείο Ανάπτυξης' },
     'eko-terms':     { t: 'EKO – Όροι EKO SMILE (16/03/2026)', url: 'https://www.eko.gr/wp-content/uploads/2026/03/Terms-and-Conditions-GR-2026.03.16.pdf', pub: 'EKO' },
+    'eko-98-100-terms': { t: 'EKO – Όροι «8 Πόντοι Smile ανά λίτρο ΕΚΟ Premium 98 και ΕΚΟ Racing 100, κάθε Τρίτη, Τετάρτη και Πέμπτη» (PDF, Μαρούσι 13/10/2026· γράφει 13/10–30/11/2026)', url: 'https://ccmsapi.ekosmile.gr/ccms-api/v1/attachments/download/6ad5fca3f574ac7308f30e23?project=portal', pub: 'EKO' },
+    'eko-app-98-100-dec26': { t: 'EKO App – «Κέρδος σε κάθε χιλιόμετρο!»: «Έως 31/12… 8 Smile πόντους ανά λίτρο» σε Racing 100 / Premium 98 (ανακοίνωση στην εφαρμογή, στιγμιότυπο 09/12/2026)', url: 'https://www.eko.gr/smile/', pub: 'EKO' },
+    'eko-avio-terms': { t: 'EKO – Όροι «8 Πόντοι Smile ανά λίτρο Diesel Avio Double Filtered, κάθε Παρασκευή» (PDF, Μαρούσι 20/11/2026): 19/11–25/12/2026', url: 'https://www.eko.gr/wp-content/uploads/2026/12/TCs_PROMO_DIESEL_AVIO-5.pdf', pub: 'EKO' },
+    'eko-news-dec26': { t: 'EKO – «Στην ΕΚΟ κάθε μέρα κερδίζεις» (Νέα eko.gr και email EKO 09/12/2026)', url: 'https://www.eko.gr/nea/', pub: 'EKO' },
+    'eko-x2-monday': { t: 'EKO – «x2 πόντοι κάθε Δευτέρα» σε 95 EKONOMY & Diesel EKONOMY', url: 'https://www.eko.gr/x2-pontoi-kathe-deftera/', pub: 'EKO' },
+    'eko-heating-terms': { t: 'EKO – Όροι προσφοράς πετρελαίου θέρμανσης ΕΚΟ 2026 (PDF): 0,5 Smile/λίτρο, 15/10/2026–30/04/2027', url: 'https://www.eko.gr/wp-content/uploads/2026/10/%CE%9F%CE%A1%CE%9F%CE%99-%CE%9A%CE%91%CE%99-%CE%A0%CE%A1%CE%9F%CE%A5%CE%A0%CE%9F%CE%98%CE%95%CE%A3%CE%95%CE%99%CE%A3-%CE%A0%CE%95%CE%A4%CE%A1%CE%95%CE%9B%CE%91%CE%99%CE%9F%CE%A5-%CE%98%CE%95%CE%A1%CE%9C%CE%91%CE%9D%CE%A3%CE%97%CE%A3-%CE%95%CE%9A%CE%9F-2026.pdf', pub: 'EKO' },
     'alpha-major':   { t: 'Alpha Bank Bonus – Μεγάλοι συνεργάτες (4 πόντοι/€)', url: 'https://www.alpha.gr/en/personal/bonus/MajorPartners', pub: 'Alpha Bank' },
     'alpha-partners': { t: 'Alpha Bank Bonus – Συνεργάτες (2 πόντοι/€)', url: 'https://www.alpha.gr/en/personal/bonus/partners', pub: 'Alpha Bank' },
     'ae-revolut':    { t: 'Miles+Bonus – Revolut', url: AE + 'payment-cards/revolut/', pub: 'AEGEAN' },
@@ -469,15 +475,17 @@
 
   const eko = {
     id: 'eko', name: 'EKO (πρατήρια Ελλάδας)', program: 'eko', conv: 'eko-gr',
-    grades: [['95', 'EKO Unleaded 95'], ['diesel', 'Diesel EKONOMY'], ['lpg', 'LPG Autogas'], ['98', 'EKO Premium 98'], ['avio', 'Diesel Avio'], ['100', 'EKO Racing 100']], defGrade: '95',
-    pointsPerLitre: { '95': 1, diesel: 1, lpg: 1, '98': 2, avio: 2, '100': 3 },
-    priceKey: { '95': 'u95', diesel: 'diesel', lpg: 'lpg', '100': 'u100', '98': 'u98', avio: 'pdiesel' },
+    grades: [['95', 'EKO Unleaded 95'], ['diesel', 'Diesel EKONOMY'], ['lpg', 'LPG Autogas'], ['98', 'EKO Premium 98'], ['avio', 'Diesel Avio'], ['100', 'EKO Racing 100'], ['heating', 'Πετρέλαιο θέρμανσης']], defGrade: '95',
+    pointsPerLitre: { '95': 1, diesel: 1, lpg: 1, '98': 2, avio: 2, '100': 3, heating: 0.5 },
+    priceKey: { '95': 'u95', diesel: 'diesel', lpg: 'lpg', '100': 'u100', '98': 'u98', avio: 'pdiesel', heating: 'heating' },
     shop: { pointsPerEuro: 2, status: 'confirmed', source: 'eko-terms',
             cond: 'Μόνο σε ειδικά προσδιορισμένα προϊόντα, σε πρατήρια με σχετική σήμανση (όροι EKO SMILE, άρθρο 4.1). Οι όροι δεν απαριθμούν τα προϊόντα· ρώτα στο ταμείο.' },
-    wholeLitresOnly: true, pointsStatus: 'confirmed', pointsSource: 'eko-terms', promo: null,
-    limits: 'Έως 2 συναλλαγές την ημέρα και 8 τον μήνα. Επίσης 2 πόντοι/€ σε επιλεγμένα προϊόντα καταστήματος και 0,5 πόντος/kWh στη φόρτιση (όροι EKO SMILE).',
+    wholeLitresOnly: true, pointsStatus: 'confirmed', pointsSource: 'eko-terms',
+    promo: { pointsPerLitre: 8, applies: ['98', '100'], days: 'Τρίτη, Τετάρτη και Πέμπτη', start: '2026-10-13', end: '2026-12-31', status: 'confirmed', sources: ['eko-app-98-100-dec26', 'eko-98-100-terms', 'eko-news-dec26'], checked: '2026-12-09',
+             note: 'Προσφορά EKO: 8 πόντοι Smile ανά λίτρο σε EKO Premium 98 και EKO Racing 100, κάθε Τρίτη, Τετάρτη και Πέμπτη, με την κάρτα EKO Smile (φυσική ή ψηφιακή) τη στιγμή της συναλλαγής. Αντί για τους κανονικούς 2 ή 3. Οι όροι (PDF 13/10/2026) έγραφαν 13/10–30/11/2026· η EKO την παρέτεινε «έως 31/12» με ανακοίνωση στο EKO App (στιγμιότυπο 09/12/2026) και στο email της 09/12. Οι όροι προβλέπουν ότι οι αλλαγές ανακοινώνονται στο eko.gr/smile και στο EKO App. Το κείμενο της ανακοίνωσης στο App γράφει «σε κάθε συναλλαγή», η εικόνα της, το email και οι όροι γράφουν Τρίτη–Πέμπτη: κρατάμε το Τρίτη–Πέμπτη. Δεν συνδυάζεται με άλλη προσφορά για το ίδιο προϊόν.' },
+    limits: 'Έως 2 συναλλαγές την ημέρα και 8 τον μήνα. Επίσης 2 πόντοι/€ σε επιλεγμένα προϊόντα καταστήματος και 0,5 πόντος/kWh στη φόρτιση (όροι EKO SMILE). Πετρέλαιο θέρμανσης: 0,5 πόντος ανά λίτρο, έως 1.000 λίτρα (500 πόντοι) και έως 3 συναλλαγές για όλη την περίοδο 15/10/2026–30/04/2027.',
     alphaTier: 1, alphaTierStatus: 'confirmed', alphaTierBasis: 'not-in-list', alphaTierChecked: '2026-10-23',
-    sources: ['ae:eko-fuel', 'eko-terms'], check: 'reread', checked: '2026-10-22'
+    sources: ['ae:eko-fuel', 'eko-terms', 'eko-heating-terms'], check: 'reread', checked: '2026-12-09'
   };
   sources['ae:eko-fuel'] = { t: 'Miles+Bonus – EKO', url: AE + 'fuels/eko/', pub: 'AEGEAN' };
   const fuels = [fuel, eko];
@@ -646,7 +654,7 @@
       desc: 'Κάθε Τρίτη, διπλάσιοι πόντοι BPme ανά λίτρο σε bp Diesel (με τον βασικό κανόνα 1 πόντος/λίτρο, δηλαδή 2· οι όροι δεν γράφουν τον βασικό αριθμό). Κάθε Πέμπτη, 8 πόντοι BPme ανά λίτρο σε bp Ultimate Diesel, αντί για 2. Οι πόντοι BPme μετατρέπονται σε μίλια Miles+Bonus σε πακέτα· δεν είναι άμεσα μίλια.',
       start: '2026-11-24', end: '2026-12-31', endNote: '24/11 – 31/12/2026, μόνο Τρίτη (Diesel) και Πέμπτη (Ultimate Diesel)',
       action: 'Ανεφοδιασμός σε συμμετέχον πρατήριο bp, με την κάρτα BPme (ψηφιακή ή φυσική).',
-      limits: 'Οι όροι της προσφοράς δεν ορίζουν όριο συναλλαγών ή λίτρων. Δεν συνδυάζεται με άλλες προσφορές για το ίδιο προϊόν. Η ΕΚΟ μπορεί να εξαιρέσει πρατήρια ή να αλλάξει/διακόψει την προσφορά.',
+      limits: 'Οι όροι της προσφοράς δεν ορίζουν όριο συναλλαγών ή λίτρων. Δεν συνδυάζεται με άλλες προσφορές για το ίδιο προϊόν. Η bp μπορεί να εξαιρέσει πρατήρια ή να αλλάξει/διακόψει την προσφορά.',
       status: 'confirmed', check: 'reread', checked: '2026-11-27', sources: ['bp-diesel-promo-terms', 'bp-diesel-promo'] },
     /* Προστέθηκε 28/11/2026 (ΟΚ Νίκου), από τη σελίδα «μεγάλος συνεργάτης AEGEAN» της Alpha. Εξαργύρωση πόντων Alpha, όχι μίλια. */
     { id: 'alpha-aegean-coupons-26', title: 'Κουπόνια AEGEAN με πόντους Bonus: 5.000 πόντοι = 10 €', partner: 'AEGEAN · Alpha Bank Bonus', kind: 'redeem_deal',
@@ -827,7 +835,28 @@
       action: 'Στον λογαριασμό Miles+Bonus: «Μετατροπή μιλίων» → «Convert Miles to EKO Smile».',
       limits: 'Έως 45.000 μίλια τον χρόνο, ισοδύναμα με κουπόνια αξίας €150.',
       miles: 2100, voucherEur: 10,
-      status: 'confirmed', check: 'reread', checked: '2026-10-22', sources: ['ae-eko-promo'] }
+      status: 'confirmed', check: 'reread', checked: '2026-10-22', sources: ['ae-eko-promo'] },
+    { id: 'eko-98-100-tue-thu-dec26', title: 'EKO: 8 πόντοι Smile ανά λίτρο σε 98 και 100, κάθε Τρίτη, Τετάρτη και Πέμπτη', partner: 'EKO', kind: 'fuel_points', calc: 'fuel:eko',
+      short: 'Τρίτη, Τετάρτη και Πέμπτη, έως 31/12/2026: 8 πόντοι Smile/λίτρο σε EKO Premium 98 και EKO Racing 100 (αντί για 2 ή 3). 1 πόντος Smile = 1 μίλι, σε πακέτα από 2.000.',
+      desc: 'Κάθε Τρίτη, Τετάρτη και Πέμπτη, με την κάρτα EKO Smile (φυσική ή ψηφιακή στο EKO App), παίρνεις 8 πόντους Smile ανά λίτρο σε EKO Premium 98 ή EKO Racing 100, αντί για 2 ή 3. Οι πόντοι Smile γίνονται μίλια Miles+Bonus 1 προς 1, σε πακέτα 2.000 / 3.000 / 5.000 / 10.000 (από το EKO App ή τον λογαριασμό Miles+Bonus). Π.χ. 50 λίτρα 98 = 400 πόντοι Smile αντί για 100.',
+      start: '2026-10-13', end: '2026-12-31', endNote: 'Τρίτη, Τετάρτη και Πέμπτη, έως 31/12/2026 (παράταση με ανακοίνωση στο EKO App· οι όροι PDF έγραφαν έως 30/11)',
+      action: 'Ανεφοδιασμός σε συμμετέχον πρατήριο EKO, Τρίτη, Τετάρτη ή Πέμπτη, δείχνοντας την κάρτα EKO Smile (ή το EKO App) τη στιγμή της πληρωμής.',
+      limits: 'Έως 2 συναλλαγές την ημέρα και 8 τον μήνα (όροι EKO Smile). Δεν συνδυάζεται με άλλη προσφορά για το ίδιο προϊόν και την ίδια συναλλαγή. Η EKO μπορεί να εξαιρέσει πρατήρια ή να αλλάξει/διακόψει την προσφορά. Οι όροι δεν ορίζουν όριο λίτρων.',
+      status: 'confirmed', check: 'reread', checked: '2026-12-09', sources: ['eko-app-98-100-dec26', 'eko-98-100-terms', 'eko-news-dec26'] },
+    { id: 'eko-avio-fri-dec26', title: 'EKO: 8 πόντοι Smile ανά λίτρο σε Diesel Avio, κάθε Παρασκευή', partner: 'EKO', kind: 'fuel_points',
+      short: 'Κάθε Παρασκευή, έως 25/12/2026: 8 πόντοι Smile/λίτρο σε Diesel Avio Double Filtered (αντί για 2), έως 250 λίτρα την ημέρα.',
+      desc: 'Κάθε Παρασκευή, με την κάρτα EKO Smile (φυσική ή ψηφιακή), παίρνεις 8 πόντους Smile ανά λίτρο σε Diesel Avio Double Filtered, αντί για 2. Μέγιστο 250 λίτρα την ημέρα· πάνω από αυτά, 2 πόντοι ανά λίτρο. Οι πόντοι Smile γίνονται μίλια Miles+Bonus 1 προς 1, σε πακέτα από 2.000. Π.χ. 50 λίτρα = 400 πόντοι Smile αντί για 100.',
+      start: '2026-11-19', end: '2026-12-25', endNote: 'Κάθε Παρασκευή, 19/11–25/12/2026',
+      action: 'Ανεφοδιασμός με Diesel Avio σε συμμετέχον πρατήριο EKO, Παρασκευή, δείχνοντας την κάρτα EKO Smile (ή το EKO App).',
+      limits: 'Έως 250 λίτρα με 8 πόντους την ημέρα (τα επιπλέον με 2). Έως 2 συναλλαγές την ημέρα και 8 τον μήνα (όροι EKO Smile). Δεν συνδυάζεται με άλλη προσφορά για το ίδιο προϊόν. Η EKO μπορεί να εξαιρέσει πρατήρια ή να αλλάξει/διακόψει την προσφορά.',
+      status: 'confirmed', check: 'reread', checked: '2026-12-09', sources: ['eko-avio-terms', 'eko-news-dec26'] },
+    { id: 'eko-x2-monday', title: 'EKO: διπλάσιοι πόντοι Smile κάθε Δευτέρα σε 95 και Diesel EKONOMY', partner: 'EKO', kind: 'fuel_points',
+      short: 'Κάθε Δευτέρα: x2 πόντοι Smile σε 95 EKONOMY και Diesel EKONOMY, δηλαδή 2 ανά λίτρο αντί για 1. Η EKO δεν αναφέρει ημερομηνία λήξης.',
+      desc: 'Κάθε Δευτέρα, με την κάρτα EKO Smile, οι πόντοι Smile σε 95 EKONOMY και Diesel EKONOMY είναι διπλάσιοι: 2 ανά λίτρο αντί για 1 (με τον βασικό κανόνα των όρων EKO Smile). Οι πόντοι Smile γίνονται μίλια Miles+Bonus 1 προς 1, σε πακέτα από 2.000.',
+      start: null, end: null, endNote: 'Κάθε Δευτέρα· η EKO δεν αναφέρει ημερομηνία λήξης (email και Νέα eko.gr, 09/12/2026). Ελέγχεται κάθε εβδομάδα.',
+      action: 'Ανεφοδιασμός με 95 EKONOMY ή Diesel EKONOMY σε πρατήριο EKO, Δευτέρα, δείχνοντας την κάρτα EKO Smile (ή το EKO App).',
+      limits: 'Δεν βρέθηκαν ξεχωριστοί όροι (PDF) για τη Δευτέρα. Ισχύουν τα όρια EKO Smile: έως 2 συναλλαγές την ημέρα και 8 τον μήνα.',
+      status: 'confirmed', check: 'reread', checked: '2026-12-09', sources: ['eko-news-dec26', 'eko-x2-monday'] }
   ];
 
   return { schema: 1, rulesChecked: '2026-10-22', sources, programs, banks, cards, stacking, fuels, partners, partnerCats, hotelAreas, hotelRules, airlinePartners, alphaPartners, alphaNote, fuel, fuelPrices, awardChart, alphaAegeanRedeem, airports, destAirport, partnerDests, observedAwards, valueBands, conversions, offers, alphaRules };
