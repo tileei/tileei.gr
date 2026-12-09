@@ -104,7 +104,7 @@
     'heating-avg-2911': { t: 'Μέση πανελλαδική τιμή πετρελαίου θέρμανσης 1,361 €/λτ, δελτίο Παρατηρητηρίου Τιμών 29/11/2026 (όπως το μεταφέρει το insider.gr· το δελτίο δεν διαβάστηκε απευθείας)', url: 'https://www.insider.gr/oikonomia/434866/kaysima-me-epidotisi-kai-fthinotero-petrelaio-thermansis-paradeigmata-kostoys', pub: 'insider.gr' },
     'ae-baggage': { t: 'AEGEAN – Αποσκευές: Light/Flex 0 βαλίτσες, Comfort Flex 1 × 23 kg (έλεγχος 28/11/2026)', url: 'https://en.aegeanair.com/travel-information/baggage/baggage-info', pub: 'AEGEAN' },
     'ae-overview':   { t: 'Miles+Bonus – Επισκόπηση προγράμματος', url: 'https://en.aegeanair.com/milesandbonus/', pub: 'AEGEAN' },
-    'ae-enroll':     { t: 'Miles+Bonus – Εγγραφή μέλους', url: 'https://en.aegeanair.com/milesandbonus/member/enroll/', pub: 'AEGEAN' },
+    'ae-enroll':     { t: 'Miles+Bonus – Εγγραφή μέλους', url: 'https://el.aegeanair.com/milesandbonus/member/enroll/', pub: 'AEGEAN' },
     'ae-miles':      { t: 'Miles+Bonus – Τα μίλια με μια ματιά', url: 'https://en.aegeanair.com/milesandbonus/about-the-program/miles/', pub: 'AEGEAN' },
     'ae-spend':      { t: 'Miles+Bonus – Πώς εξαργυρώνεις', url: 'https://en.aegeanair.com/milesandbonus/how-to-spend/', pub: 'AEGEAN' },
     'ae-tiers':      { t: 'Miles+Bonus – Βαθμίδες & Προνόμια (Blue, Silver, Gold, Platinum από 05/11/2026)', url: 'https://en.aegeanair.com/milesandbonus/about-the-program/', pub: 'AEGEAN' },
