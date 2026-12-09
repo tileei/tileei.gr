@@ -519,7 +519,7 @@
         ? `<div class="card"><span class="flow-tag t-alpha">Με τα έξοδά σου</span><div class="big">~${fmt(r.perMonth, 0)} <small>μίλια τον μήνα</small></div><ul class="plain">${lines.join('')}</ul>` +
           `<div class="goalwhen">Φτάνεις τον στόχο σε <b>περίπου ${fmt(r.months, 0)} ${r.months === 1 ? 'μήνα' : 'μήνες'}</b>, δηλαδή κάπου τον ${esc(when(r.months).replace(/ος /, "ο "))}.</div>` +
           (r.capped ? `<div class="notice">Ξεπερνάς το ετήσιο όριο μετατροπής της κάρτας (${fmt(card.annualCapPoints, 0)} πόντοι). Μετράμε μόνο όσα επιτρέπει το όριο.</div>` : '') +
-          `<div class="meta">${confBadge('provisional')}<span>Περίπου: εξαρτάται από το πού θα ξοδέψεις. Τα καύσιμα με μέση τιμή 95 (${dmy(D.fuelPrices.date)}).</span></div></div>`
+          `<div class="meta"><span class="badge b-warn">Εκτίμηση</span><span>Περίπου: εξαρτάται από το πού θα ξοδέψεις. Τα καύσιμα με μέση τιμή 95 (${dmy(D.fuelPrices.date)}).</span></div></div>`
         : `<div class="card">${r.otherProgram ? `<p>Η κάρτα σου μαζεύει ${esc(D.programs[r.otherProgram].name)}, όχι μίλια Miles+Bonus.</p>` : ''}<p class="hint">Γράψε πόσα ξοδεύεις τον μήνα για να δεις σε πόσο καιρό φτάνεις τον στόχο.</p></div>`;
       // Συμβουλές
       const tips = [];
@@ -711,7 +711,7 @@
         chips(a4) + `<p class="hint">${esc(D.alphaNote)} Πηγή: ${srcLinks(['alpha-major', 'alpha-partners'])}</p></section>`;
     }
     if (!q && pCat === 'all' && pType === 'all') {
-      h += `<details class="more" style="margin-top:22px"><summary>Αεροπορικές εταιρείες (${D.airlinePartners.names.length})</summary><p class="hint" style="margin-top:0">${esc(D.airlinePartners.names.join(', '))}.</p><p class="hint">${esc(D.airlinePartners.note)}</p></details>`;
+      h += `<details class="more" style="margin-top:22px"><summary>Αεροπορικές εταιρείες (${D.airlinePartners.names.length})</summary><p class="hint" style="margin-top:0">${esc(D.airlinePartners.names.join(', '))}.</p><p class="hint">${esc(D.airlinePartners.note)} <a href="${esc(D.sources['ae-partners'].url)}" target="_blank" rel="noopener noreferrer">Λίστα συνεργατών AEGEAN</a></p></details>`;
       h += `<p class="hint">Η λίστα ξαναδιαβάστηκε στις ${dmy(D.rulesChecked)} από <a href="${esc(D.sources['ae-partners'].url)}" target="_blank" rel="noopener noreferrer">τη σελίδα συνεργατών της AEGEAN</a> (96 συνεργάτες: ${D.airlinePartners.names.length} αεροπορικές, οι κάρτες στον υπολογιστή, bp και EKO στη μετατροπή και οι υπόλοιποι εδώ, σε ${D.partners.length} γραμμές, γιατί π.χ. τα προϊόντα της Hertz και της Hellas Direct είναι χωριστά).</p>`;
     }
     $('p_out').innerHTML = h;
@@ -765,7 +765,7 @@
       tbl('Τιμές καυσίμων', priceRows) +
       (offRows.length ? tbl('Προσφορές σε ισχύ', offRows) : '') +
       tbl('Πώς κρίνουμε αν συμφέρει μια εξαργύρωση', valRows) +
-      `<div class="card"><h2>Συνεργάτες</h2><p>${fmt(nConf, 0)} συνεργάτες Miles+Bonus με επιβεβαιωμένο κανόνα, ο καθένας με τη δική του επίσημη σελίδα και ημερομηνία ελέγχου. Τους βλέπεις στη σελίδα <a href="#partners">Συνεργάτες</a>.</p></div>` +
+      `<div class="card"><h2>Συνεργάτες</h2><p>${fmt(nConf, 0)} συνεργάτες Miles+Bonus με επιβεβαιωμένο κανόνα${D.partners.length > nConf ? ` και ${fmt(D.partners.length - nConf, 0)} ακόμα (${esc(D.partners.filter((p) => p.status !== 'confirmed').map((p) => p.name.split(' (')[0]).join(', '))}) με «Προσωρινό», γιατί η AEGEAN δεν γράφει καθαρά τους όρους· σύνολο ${fmt(D.partners.length, 0)}` : ''}. Ο καθένας με τη δική του επίσημη σελίδα και ημερομηνία ελέγχου. Τους βλέπεις στη σελίδα <a href="#partners">Συνεργάτες</a>.</p></div>` +
       '<div class="notice">Οι υπολογισμοί είναι <b>ενδεικτικοί</b>. Ισχύουν πάντα οι επίσημοι όροι κάθε προγράμματος. Το «ΤΙ ΛΕΕΙ; ΠΕΤΑΜΕ!» είναι ανεξάρτητο και δεν συνδέεται με την AEGEAN, την Alpha Bank ή τους συνεργάτες τους.</div>';
   }
 
