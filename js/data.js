@@ -412,7 +412,7 @@
   const airlinePartners = {
     names: ['AEGEAN', 'Olympic Air', 'Lufthansa', 'Swiss', 'Austrian', 'Brussels Airlines', 'Turkish Airlines', 'United', 'Air Canada',
       'Singapore Airlines', 'All Nippon Airways', 'Emirates', 'TAP Air Portugal', 'ITA Airways', 'LOT', 'Croatia Airlines', 'Air China',
-      'Air India', 'Air New Zealand', 'Asiana', 'Avianca', 'Copa Airlines', 'EgyptAir', 'Ethiopian Airlines', 'EVA Air', 'Shenzhen Airlines',
+      'Air India', 'Air New Zealand', 'Asiana (φεύγει από τη Star Alliance 16/12/2026)', 'Avianca', 'Copa Airlines', 'EgyptAir', 'Ethiopian Airlines', 'EVA Air', 'Shenzhen Airlines',
       'South African Airways', 'THAI'],
     status: 'confirmed', check: 'reread', checked: '2026-10-22', sources: ['ae-partners', 'ae-asiana', 'ae-airchina', 'ae-aircanada'],
     note: 'Εμφανίζονται στην επίσημη λίστα συνεργατών. Οι κανόνες συγκέντρωσης και εξαργύρωσης ανά εταιρεία δεν έχουν προστεθεί ακόμα στο εργαλείο. Προσοχή: η Asiana φεύγει από τη Star Alliance στις 16/12/2026. Η AEGEAN γράφει ότι μίλια συγκεντρώνονται μόνο για πτήσεις Asiana που αναχώρησαν έως 15/10/2026 και ότι η εξαργύρωση ισχύει για ταξίδια που ολοκληρώνονται έως 16/12/2026 (ανακοίνωση 9/10/2026, ξαναδιαβάστηκε 9/11/2026). Air China (από 12/10/2026) και Air Canada (από 01/12/2026): τα μίλια εξαρτώνται από την κατηγορία ναύλου (25%–200%). Χωρίς μίλια: Air China στις κατηγορίες I, N, O, X· Air Canada στο Basic Economy. Πίνακες στις σελίδες συνεργατών της AEGEAN (έλεγχος 07/12/2026).'
