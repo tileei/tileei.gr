@@ -179,7 +179,7 @@
       sources: ['alpha-credit']
     },
     {
-      id: 'debit', bank: 'alpha', model: 'alpha', name: 'Aegean Bonus Visa Debit', status: 'confirmed', check: 'reread', checked: '2026-11-18',
+      id: 'debit', bank: 'alpha', model: 'alpha', name: 'Aegean Bonus Visa Debit', status: 'confirmed', check: 'reread', checked: '2026-12-09',
       pointsPerEuro: { 4: 4, 2: 2, 1: 0.5 },
       convert: { points: 4, miles: 2, multipleOf: 4 },
       annualCapPoints: 50000, capPeriod: '1/11/2026 – 31/10/2027',
@@ -604,7 +604,7 @@
     { id: 'alpha-credit', from: 'Alpha Bank Bonus – Aegean Bonus Visa (πιστωτική)', to: 'mb', basePoints: 4, baseMiles: 4, multipleOf: 4, min: 4, max: null,
       annualCap: '100.000 πόντοι ανά περίοδο 1 Νοε – 31 Οκτ', status: 'confirmed', check: 'reread', checked: '2026-12-09', sources: ['alpha-credit'], note: 'Μετατροπή σε πολλαπλάσια των 4 πόντων, μόνο για πόντους των τελευταίων 12 μηνών.' },
     { id: 'alpha-debit', from: 'Alpha Bank Bonus – Aegean Bonus Visa Debit', to: 'mb', basePoints: 4, baseMiles: 2, multipleOf: 4, min: 4, max: null,
-      annualCap: '50.000 πόντοι για 1/11/2026 – 31/10/2027 (το παλιό όριο 15.000 ισχύει έως 31/10/2026)', status: 'confirmed', check: 'reread', checked: '2026-11-18', sources: ['alpha-debit-gr', 'alpha-debit', 'alpha-mp-aegean'], note: 'Μετατροπή σε πολλαπλάσια των 4 πόντων.' },
+      annualCap: '50.000 πόντοι για 1/11/2026 – 31/10/2027 (το παλιό όριο 15.000 ισχύει έως 31/10/2026)', status: 'confirmed', check: 'reread', checked: '2026-12-09', sources: ['alpha-debit-gr', 'alpha-debit', 'alpha-mp-aegean'], note: 'Μετατροπή σε πολλαπλάσια των 4 πόντων.' },
     { id: 'bpme', from: 'BPme', to: 'mb', basePoints: 1, baseMiles: 1, multipleOf: 1, packages: [2000, 3000, 5000, 10000], min: 2000, max: null,
       annualCap: 'Δεν αναφέρεται στη σελίδα για αυτή την κατεύθυνση', status: 'confirmed', check: 'reread', checked: '2026-12-09', sources: ['ae-bp'],
       note: 'Διαθέσιμα πακέτα 2.000 / 3.000 / 5.000 / 10.000 πόντων. Το όριο των 45.000 μιλίων/έτος αφορά τη μετατροπή μιλίων σε κουπόνι.' },
