@@ -618,7 +618,8 @@
   }
   const sortKey = (p) => { const e = p.earn; return e.type === 'per_eur' ? 1e6 + e.rate : e.type === 'per_night' ? 5e5 + e.miles : e.type === 'per_stay' ? 4e5 + Math.max(...e.tiers.map((t) => t.miles)) : { convert: 3, per_action: 2, benefit: 1 }[e.type] || 0; };
   function alphaLine(p) {
-    if (p.alphaTier && p.alphaTierStatus === 'confirmed') return `${p.alphaTier} πόντοι/€ <small>(συνεργάτης Bonus)</small>`;
+    if (p.alphaTier && p.alphaTierStatus === 'confirmed' && p.alphaTierBasis !== 'not-in-list') return `${p.alphaTier} πόντοι/€ <small>(συνεργάτης Bonus)</small>`;
+    if (p.alphaTier === 1 && p.alphaTierStatus === 'confirmed') return '1 πόντος/€ <small>(δεν είναι συνεργάτης Bonus· χρεωστική: 1 ανά 2 €)</small>';
     return '1 πόντος/€ <small>(δεν βρέθηκε στη λίστα Bonus)</small>';
   }
   function pcard(p) {
