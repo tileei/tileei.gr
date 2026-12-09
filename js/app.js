@@ -706,7 +706,7 @@
 
     const a4 = D.alphaPartners.filter((p) => p.tier === 4 && (!q || p.name.toLowerCase().includes(q)));
     if (a4.length && pType === 'all' && pCat === 'all') {
-      h += `<section class="pgroup alpha-only"><div class="pg-head"><h2>Μεγάλοι συνεργάτες Alpha Bonus <span class="n">${a4.length}</span></h2></div><p class="hint" style="margin-top:0">Δεν είναι συνεργάτες Miles+Bonus (εκτός από τα εισιτήρια AEGEAN). Με κάρτα Aegean Bonus Visa δίνουν 4 πόντους Bonus/€, που γίνονται μίλια με τη μετατροπή της κάρτας.</p>` +
+      h += `<section class="pgroup alpha-only"><div class="pg-head"><h2>Μεγάλοι συνεργάτες Alpha Bonus <span class="n">${a4.length}</span></h2></div><p class="hint" style="margin-top:0">Δεν είναι συνεργάτες Miles+Bonus (εκτός από τα εισιτήρια AEGEAN). Με κάρτα Aegean Bonus Visa δίνουν 4 πόντους Bonus/€, που γίνονται μίλια με τη μετατροπή της κάρτας. Η Alpha έχει συνολικά 11 μεγάλους συνεργάτες: οι υπόλοιποι 3 (attica, bp, Hertz) είναι και συνεργάτες Miles+Bonus, γι’ αυτό εμφανίζονται στη λίστα Miles+Bonus πιο πάνω.</p>` +
         chips(a4) + `<p class="hint">${esc(D.alphaNote)} Πηγή: ${srcLinks(['alpha-major', 'alpha-partners'])}</p></section>`;
     }
     if (!q && pCat === 'all' && pType === 'all') {
