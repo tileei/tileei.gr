@@ -107,6 +107,8 @@
     'ae-enroll':     { t: 'Miles+Bonus – Εγγραφή μέλους', url: 'https://en.aegeanair.com/milesandbonus/member/enroll/', pub: 'AEGEAN' },
     'ae-miles':      { t: 'Miles+Bonus – Τα μίλια με μια ματιά', url: 'https://en.aegeanair.com/milesandbonus/about-the-program/miles/', pub: 'AEGEAN' },
     'ae-spend':      { t: 'Miles+Bonus – Πώς εξαργυρώνεις', url: 'https://en.aegeanair.com/milesandbonus/how-to-spend/', pub: 'AEGEAN' },
+    'ae-tiers':      { t: 'Miles+Bonus – Βαθμίδες & Προνόμια (Blue, Silver, Gold, Platinum από 05/11/2026)', url: 'https://en.aegeanair.com/milesandbonus/about-the-program/', pub: 'AEGEAN' },
+    'ae-abv-limits': { t: 'AEGEAN – Ετήσια όρια μετατροπής πόντων Bonus σε μίλια από 01/11/2026 (Premium 200.000 · πιστωτική 100.000 · χρεωστική 50.000, ανακοίνωση 30/09/2026)', url: 'https://en.aegeanair.com/milesandbonus/news/2026/abv_conversion_points/', pub: 'AEGEAN' },
     'ae-genairation':  { t: 'AEGEAN genAIRation – Επισκόπηση', url: 'https://el.aegeanair.com/genairation/', pub: 'AEGEAN' },
     'ae-genair-benefits': { t: 'AEGEAN genAIRation – Οφέλη', url: 'https://el.aegeanair.com/genairation/benefits/', pub: 'AEGEAN' },
     'ae-genair-15':   { t: 'genAIRation – 15% έκπτωση στις πτήσεις', url: 'https://el.aegeanair.com/genairation/15_discount/', pub: 'AEGEAN' },
