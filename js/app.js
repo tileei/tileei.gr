@@ -8,6 +8,8 @@
   const fmt = (x, d = 2) => (x == null || !Number.isFinite(x) ? '—' : x.toLocaleString('el-GR', { maximumFractionDigits: d }));
   const eur = (x) => (x == null || !Number.isFinite(x) ? '—' : x.toLocaleString('el-GR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '\u00a0€');
   const dmy = (iso) => (iso ? iso.split('-').reverse().join('/') : '—');
+  const until = (o, cap) => (o && o.end ? (cap ? 'Έως ' : 'έως ') + dmy(o.end) : (cap ? 'Χωρίς ημερομηνία λήξης' : 'χωρίς ημερομηνία λήξης'));
+  const onlyDates = (t) => /^[\d\/\s–\-.]+$/.test(t || '');
   const today = () => new Date().toLocaleDateString('sv-SE');
   const safeUrl = (u) => (/^https?:\/\//i.test(String(u || '')) ? String(u) : '');
   const val = (id) => $(id).value;
@@ -537,7 +539,7 @@
       if (wel) tips.push(`<li><b>Μπόνους νέας κάρτας.</b> ${esc(wel.title)} (αίτηση έως ${dmy(wel.end)}). Θα κάλυπτε το ${Math.min(100, Math.round(wel.miles / r.gap * 100))}% από όσα σου λείπουν. Η κάρτα έχει συνδρομή και επιτόκιο: αξίζει μόνο αν την εξοφλείς ολόκληρη κάθε μήνα. Δες τους όρους της Alpha πριν αποφασίσεις.</li>`);
       if (tips.length) h += `<div class="card"><h3>💡 Πώς να φτάσεις πιο γρήγορα</h3><ul class="plain tips">${tips.join('')}</ul></div>`;
       const lo = liveOffers().filter((x) => x.o.kind !== 'redeem_deal');
-      if (lo.length) h += `<div class="card"><h3>🔥 Προσφορές που βοηθούν να μαζέψεις μίλια</h3><ul class="plain">${lo.map((x) => `<li>${esc(x.o.title)} <small>(${x.st === 'recurring' ? 'έρχεται κατά διαστήματα' : 'έως ' + dmy(x.o.end)})</small></li>`).join('')}</ul><a href="#offers">Δες λεπτομέρειες →</a></div>`;
+      if (lo.length) h += `<div class="card"><h3>🔥 Προσφορές που βοηθούν να μαζέψεις μίλια</h3><ul class="plain">${lo.map((x) => `<li>${esc(x.o.title)} <small>(${x.st === 'recurring' ? 'έρχεται κατά διαστήματα' : until(x.o)})</small></li>`).join('')}</ul><a href="#offers">Δες λεπτομέρειες →</a></div>`;
     }
     h += '<p class="hint">Τους φόρους του εισιτηρίου θα τους δεις στην AEGEAN όταν κάνεις την κράτηση.</p>';
     $('g_out').innerHTML = h;
@@ -557,7 +559,7 @@
       `<div class="meta"><span>${esc(o.partner || '')}</span>${mine ? '<span class="badge b-off">Δική σου καταχώρηση</span>' : ''}</div>` +
       (o.desc ? `<div class="formula">${esc(o.desc)}</div>` : '') + (o.bonus ? `<div class="formula">Bonus / έκπτωση: ${esc(o.bonus)}</div>` : '') +
       (o.recurring ? `<div class="formula">${esc(o.recurringNote)}</div>` : '') +
-      `<dl class="kv"><dt>${o.recurring ? 'Τελευταία φορά' : 'Ισχύει'}</dt><dd>${o.start ? dmy(o.start) + ' – ' : 'έως '}${dmy(o.end)}${o.endNote && !o.recurring ? ' (' + esc(o.endNote) + ')' : ''}</dd>` +
+      `<dl class="kv"><dt>${o.recurring ? 'Τελευταία φορά' : 'Ισχύει'}</dt><dd>${!o.end ? 'Χωρίς ημερομηνία λήξης' : (o.start ? dmy(o.start) + ' – ' : 'έως ') + dmy(o.end)}${o.endNote && !o.recurring && !onlyDates(o.endNote) ? ' (' + esc(o.endNote) + ')' : ''}</dd>` +
       (o.action ? `<dt>Τι πρέπει να κάνεις</dt><dd>${esc(o.action)}</dd>` : '') + (o.limits ? `<dt>Όρια</dt><dd>${esc(o.limits)}</dd>` : '') +
       (v ? `<dt>Αξία ανά 1.000 μίλια</dt><dd>${eur(v.valuePer1000)} (κουπόνι μόνο για υπηρεσίες EKO)</dd>` : '') + '</dl>' +
       `<div class="meta">${o.checked ? checkedLine(o) : ''}${src}${mine ? `<button class="linkbtn" data-delo="${esc(o.id)}">Διαγραφή</button>` : ''}</div></div>`;
@@ -741,7 +743,7 @@
     const FP = D.fuelPrices;
     const priceRows = Object.keys(FP.prices).map((k) => row(esc(FP.labels[k]), `${fmt(FP.prices[k], 3)} €/λίτρο (μέσος όρος χώρας, ${dmy(FP.date)})`, { status: 'confirmed', checked: FP.checked }, FP.sources))
       .concat(Object.keys(FP.estimates).map((k) => { const e = C.fuelPrice(k, FP); return row(esc(e.label), `~${fmt(e.price, 3)} €/λίτρο · <b>εκτίμησή μας</b>: ${esc(e.text)}`, { status: 'estimate', checked: FP.checked }, FP.sources); }));
-    const offRows = D.offers.map((o) => ({ o, s: C.offerStatus(o, today()) })).filter((x) => x.s !== 'expired').map((x) => row(esc(x.o.title), x.s === 'recurring' ? 'Κατά διαστήματα' : `Έως ${dmy(x.o.end)}`, x.o));
+    const offRows = D.offers.map((o) => ({ o, s: C.offerStatus(o, today()) })).filter((x) => x.s !== 'expired').map((x) => row(esc(x.o.title), x.s === 'recurring' ? 'Κατά διαστήματα' : until(x.o, true), x.o));
     const VB = D.valueBands;
     const valRows = [row('Αγορά μιλίων από την AEGEAN', `${eur(VB.buyPrice)} ανά 1.000 μίλια → όριο «Εξαιρετική»`, { status: 'confirmed', checked: VB.checked }, [VB.buySource]),
       row('Μίλια για πρόσθετες υπηρεσίες', `200 μίλια = 1 € (${eur(VB.servicesPrice)} / 1.000) → όριο «Χαμηλή»`, { status: 'confirmed', checked: VB.checked }, [VB.servicesSource]),
@@ -824,7 +826,7 @@
   function renderHome() {
     renderHeroMap();
     const lo = liveOffers();
-    $('h_offers').innerHTML = lo.length ? lo.map((x) => `<a class="hoffer" href="#offers"><span class="badge ${x.st === 'recurring' ? 'b-warn' : 'b-ok'}">${x.st === 'recurring' ? 'Κατά διαστήματα' : 'Έως ' + dmy(x.o.end)}</span><b>${esc(x.o.title)}</b><small>${esc(x.o.partner || '')}</small></a>`).join('')
+    $('h_offers').innerHTML = lo.length ? lo.map((x) => `<a class="hoffer" href="#offers"><span class="badge ${x.st === 'recurring' ? 'b-warn' : 'b-ok'}">${x.st === 'recurring' ? 'Κατά διαστήματα' : until(x.o, true)}</span><b>${esc(x.o.title)}</b><small>${esc(x.o.partner || '')}</small></a>`).join('')
       : '<div class="empty">Δεν υπάρχει ενεργή επιβεβαιωμένη προσφορά αυτή τη στιγμή.</div>';
     const AL = D.airlinePartners;
     $('h_airlines').innerHTML = AL.names.map((n, i) => `<span class="al${i < 2 ? ' main' : ''}">${esc(n)}</span>`).join('');
