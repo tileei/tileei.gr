@@ -99,7 +99,8 @@ a.linkbtn.go { color: var(--brand); font-weight: 700; }
 
 /* 26/11/2026: οι προσφορές πριν τον υπολογιστή */
 .sec.sec-top { margin-top:-34px; position:relative; z-index:2; }
-.hoffers + .qcard { margin-top:14px; }
+.hoffers + .qcard, .hoff-hint + .qcard { margin-top:14px; }
+.hoff-hint { color:#9fb3cf; }
 
 /* Αεροπλάνο μπροστά από τη Γη (03/12/2026, ΟΚ Νίκου) */
 .aplane { z-index:3; }

@@ -128,14 +128,14 @@
   const PCATS = D.partnerCats.map((c) => ({ id: c.name, name: c.name, list: D.partners.filter((p) => p.cat === c.name && isCalc(p)), alpha: D.alphaPartners.filter((p) => p.tier === 2 && p.cat === c.name) }))
     .filter((c) => c.list.length || c.alpha.length)
     .concat([{ id: '__aegean', name: 'Εισιτήρια AEGEAN / Olympic Air' }, { id: '__fuel', name: `Καύσιμα (${D.fuels.map((f) => f.name.split(' ')[0]).join(', ')})` },
-      { id: '__alpha4', name: `Alpha Bonus · μεγάλοι συνεργάτες, 4 πόντοι/€ (${D.alphaPartners.filter((p) => p.tier === 4).length})` }]);
+      { id: '__alpha4', name: `4 πόντοι/€ · μεγάλοι συνεργάτες Alpha (${D.alphaPartners.filter((p) => p.tier === 4).length})` }]);
   const alphaRec = (key) => D.alphaPartners.find((p) => 'a:' + p.id === key);
   const catOfKey = (key) => (key === 'a:aegean' ? '__aegean' : key.startsWith('fuel:') ? '__fuel' : key.startsWith('a:') ? ((alphaRec(key) || {}).tier === 2 ? alphaRec(key).cat : '__alpha4') : (D.partners.find((p) => 'p:' + p.id === key) || {}).cat);
   function fillPCats(sel) { sel.innerHTML = ''; PCATS.forEach((c) => sel.add(new Option(c.list ? `${c.name} (${c.list.length + c.alpha.length})` : c.name, c.id))); }
   function fillPartners(catSel, pSel, keep) {
     const c = PCATS.find((x) => x.id === catSel.value) || PCATS[0];
     pSel.innerHTML = '';
-    if (c.id === '__fuel') D.fuels.forEach((f) => pSel.add(new Option(`${f.name} · πόντοι ${D.programs[f.program].name} ανά λίτρο`, 'fuel:' + f.id)));
+    if (c.id === '__fuel') D.fuels.forEach((f) => pSel.add(new Option(`${f.name.split(' (')[0]} · πόντοι ${D.programs[f.program].name}/λίτρο`, 'fuel:' + f.id)));
     else if (c.id === '__aegean') pSel.add(new Option('AEGEAN / Olympic Air · αγορά εισιτηρίου με την κάρτα', 'a:aegean'));
     else if (c.id === '__alpha4') D.alphaPartners.filter((p) => p.tier === 4).forEach((p) => pSel.add(new Option(`${p.name} · 4 πόντοι Bonus/€`, 'a:' + p.id)));
     else {
@@ -686,7 +686,10 @@
     const aList = isH && pArea !== 'all' ? [] : aInCat;
 
     let h = `<p class="pcount">${list.length} Miles+Bonus${aList.length ? ` · ${aList.length} μόνο Alpha Bonus` : ''}${pCat === 'all' ? '' : ' · ' + esc(pCat)}${isH && pArea !== 'all' ? ' · ' + esc(pArea) : ''}</p>`;
-    if (!list.length && !aList.length) h += '<div class="empty">Κανένας συνεργάτης με αυτά τα φίλτρα.</div>';
+    const a4q = D.alphaPartners.filter((p) => p.tier === 4 && (!q || p.name.toLowerCase().includes(q)));
+    if (!list.length && !aList.length) h += q && a4q.length && pType === 'all' && pCat === 'all'
+      ? '<div class="empty">Δεν είναι συνεργάτης Miles+Bonus, άρα δεν δίνει μίλια απευθείας. Θα τον βρεις πιο κάτω, στους <b>μεγάλους συνεργάτες Alpha Bonus</b> ↓</div>'
+      : '<div class="empty">Κανένας συνεργάτης με αυτά τα φίλτρα.</div>';
     else if (pCat === 'all') {
       /* Επισκόπηση: κάθε κατηγορία με λίγους συνεργάτες και «Δες όλους». Με αναζήτηση εμφανίζονται όλα τα αποτελέσματα. */
       h += cats.map((c) => [c, list.filter((p) => p.cat === c), aList.filter((p) => p.cat === c)]).filter(([, l, al]) => l.length || al.length).map(([c, l, al]) => {
@@ -829,6 +832,11 @@
     const lo = liveOffers();
     $('h_offers').innerHTML = lo.length ? lo.map((x) => `<a class="hoffer" href="#offers"><span class="badge ${x.st === 'recurring' ? 'b-warn' : 'b-ok'}">${x.st === 'recurring' ? 'Κατά διαστήματα' : until(x.o, true)}</span><b>${esc(x.o.title)}</b><small>${esc(x.o.partner || '')}</small></a>`).join('')
       : '<div class="empty">Δεν υπάρχει ενεργή επιβεβαιωμένη προσφορά αυτή τη στιγμή.</div>';
+    { const hs = $('h_offers'), hh = $('h_offers_hint');
+      if (hh) { const upd = () => { const c = hs.querySelector('.hoffer'); if (!c || lo.length < 2) { hh.textContent = ''; return; }
+        const step = c.getBoundingClientRect().width + 10, i = Math.min(lo.length, Math.round(hs.scrollLeft / step) + 1);
+        hh.textContent = i >= lo.length ? `${lo.length} από ${lo.length}` : `${i} από ${lo.length} · σύρε για τις υπόλοιπες →`; };
+        hs.addEventListener('scroll', upd, { passive: true }); upd(); } }
     const AL = D.airlinePartners;
     $('h_airlines').innerHTML = AL.names.map((n, i) => `<span class="al${i < 2 ? ' main' : ''}">${esc(n)}</span>`).join('');
     $('h_airlines_note').innerHTML = `${esc(AL.note)} Έλεγχος ${dmy(AL.checked)} · Πηγή: ${srcLinks(AL.sources)}`;
