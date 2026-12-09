@@ -512,7 +512,7 @@
       const pk = fuel ? D.conversions.find((c) => c.id === fuel.conv) : null;
       const prog = fuel ? D.programs[fuel.program] : null;
       const lines = [];
-      if (card && (card.model || 'alpha') === 'alpha') lines.push(`<li>Κάρτα: ~${fmt(r.cardPoints, 0)} πόντοι Bonus → <b>~${fmt(r.cardMiles, 0)} μίλια</b></li>`);
+      if (card && (card.model || 'alpha') === 'alpha') { const ppe = card.pointsPerEuro, ft = fuel && fuel.alphaTierStatus === 'confirmed' && fuel.alphaTier != null ? fuel.alphaTier : 1, fe = +val('g_fuel') || 0; const parts = []; if (spend - big > 0) parts.push(`${fmt(spend - big, 0)} € × ${fmt(ppe[1])} (άλλες αγορές)`); if (big > 0) parts.push(`${fmt(big, 0)} € × ${fmt(ppe[4])} (μεγάλοι συνεργάτες)`); if (fe > 0) parts.push(`${fmt(fe, 0)} € × ${fmt(ppe[ft])} (καύσιμα${fuel ? ' ' + esc(fuel.name.split(' (')[0]) : ''})`); lines.push(`<li>Κάρτα: ~${fmt(r.cardPoints, 0)} πόντοι Bonus → <b>~${fmt(r.cardMiles, 0)} μίλια</b>${parts.length ? `<br><small>${parts.join(' + ')}</small>` : ''}</li>`); }
       else if (card && card.model === 'direct' && !r.otherProgram) lines.push(`<li>Κάρτα: <b>~${fmt(r.cardMiles, 0)} μίλια</b></li>`);
       if (r.fuelPts) lines.push(`<li>Καύσιμα: ~${fmt(r.litres, 0)} λίτρα 95 → <b>~${fmt(r.fuelPts, 0)} ${esc(prog.unit)}</b> (γίνονται μίλια 1:1 σε πακέτα από ${fmt(pk.packages[0], 0)})</li>`);
       h += r.perMonth > 0
@@ -855,7 +855,7 @@
       `Με την Aegean Bonus Visa Premium οι αγορές σου δίνουν πόντους Alpha Bonus: ${pr.pointsPerEuro[4]} πόντοι ανά € στους μεγάλους συνεργάτες, ${pr.pointsPerEuro[2]} σε άλλους συνεργάτες και ${pr.pointsPerEuro[1]} παντού αλλού.`,
       `Οι πόντοι γίνονται μίλια Miles+Bonus με αναλογία ${pr.convert.points} πόντοι = ${pr.convert.miles} μίλια, σε πολλαπλάσια των ${pr.convert.multipleOf}. Παράδειγμα: 400 πόντοι δίνουν 500 μίλια.`,
       `Το ετήσιο όριο είναι ${fmt(pr.annualCapPoints, 0)} πόντοι (${pr.capPeriod}) και οι πόντοι πρέπει να μετατραπούν εντός 12 μηνών από τη συγκέντρωση.`,
-      'Η πιστωτική και η Debit έχουν άλλες αναλογίες που είναι ακόμη «προς έλεγχο» στη βάση.'] },
+      `Με άλλη κάρτα αλλάζει η αναλογία: στην πιστωτική ${D.cards.find((c) => c.id === 'credit').convert.points} πόντοι = ${D.cards.find((c) => c.id === 'credit').convert.miles} μίλια και στη χρεωστική ${D.cards.find((c) => c.id === 'debit').convert.points} πόντοι = ${D.cards.find((c) => c.id === 'debit').convert.miles} μίλια.`] },
     { title: 'bp και EKO: από πόντους καυσίμων σε μίλια', src: ['ae-bp', 'ae-eko', 'bp-terms', 'eko-terms'], body: [
       `Οι πόντοι BPme και EKO Smile γίνονται μίλια 1:1, σε πακέτα ${bpc.packages.map((x) => fmt(x, 0)).join(' / ')} πόντων.`,
       `Στο bp παίρνεις ${D.fuel.pointsPerLitre['95']}, ${D.fuel.pointsPerLitre['98']} ή ${D.fuel.pointsPerLitre['100']} πόντους ανά λίτρο στα 95, 98 και 100 οκτάνια, μόνο για ολόκληρα λίτρα. Με 25 L στο 98 παίρνεις 50 πόντους, άρα το μικρότερο πακέτο των 2.000 πόντων θέλει 1.000 L στο 98.`,
