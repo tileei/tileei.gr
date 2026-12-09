@@ -14,8 +14,8 @@
 <meta name="theme-color" content="#0b1a30">
 <meta name="apple-mobile-web-app-title" content="Τι Λέει; Πετάμε!">
 <link rel="preload" href="assets/fonts/source-sans-3.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=su2">
-<link rel="stylesheet" href="css/neo.css?v=neo10">
+<link rel="stylesheet" href="css/styles.css?v=su3">
+<link rel="stylesheet" href="css/neo.css?v=neo11">
 <meta name="description" content="Υπολόγισε πόσα μίλια AEGEAN Miles+Bonus κερδίζεις από αγορές, κάρτες Alpha Bonus και καύσιμα, μετέτρεψε πόντους σε μίλια και δες αν συμφέρει μια εξαργύρωση. Κανόνες με επίσημη πηγή.">
 <meta property="og:title" content="ΤΙ ΛΕΕΙ; ΠΕΤΑΜΕ! – Τα μίλια σου γίνονται ταξίδια">
 <meta property="og:description" content="Υπολόγισε πόσα μίλια AEGEAN Miles+Bonus κερδίζεις από αγορές, κάρτες Alpha Bonus και καύσιμα, μετέτρεψε πόντους σε μίλια και δες αν συμφέρει μια εξαργύρωση. Κανόνες με επίσημη πηγή.">
@@ -68,6 +68,7 @@
 
     <h2 class="sec sec-top">Τρέχουσες προσφορές <a class="more-link" href="#offers">Όλες οι προσφορές →</a></h2>
     <div class="hoffers" id="h_offers"></div>
+    <p class="hoff-hint" id="h_offers_hint" aria-live="polite"></p>
 
     <div class="qcard">
       <div class="qtabs" role="tablist" aria-label="Γρήγορος υπολογισμός">
@@ -203,8 +204,8 @@
       <details class="more" id="c_odet"><summary>Έχεις άλλη προσφορά; (προαιρετικό)</summary>
         <div class="field"><label for="c_otype">Τι δίνει η προσφορά;</label><select autocomplete="off" id="c_otype">
           <option value="">Καμία προσφορά</option>
-          <option value="ppe">Πόντους Alpha Bonus ανά 1 € (π.χ. «1€ = 100 πόντοι»)</option>
-          <option value="mult">Πολλαπλάσια μίλια Miles+Bonus από τον συνεργάτη (π.χ. «διπλά μίλια» = 2)</option>
+          <option value="ppe">Πόντοι Alpha ανά 1 € (π.χ. 1€ = 100)</option>
+          <option value="mult">Πολλαπλάσια μίλια (π.χ. διπλά = 2)</option>
         </select></div>
         <div class="field" id="c_oval_box" hidden><label for="c_oval" id="c_oval_lbl">Τιμή</label><input autocomplete="off" id="c_oval" type="number" inputmode="decimal" min="1" step="1"></div>
         <p class="hint">Βάλ’ τη μόνο αν οι όροι της προσφοράς καλύπτουν αυτή την αγορά. Το αποτέλεσμα δείχνεται χωριστά και δεν μπαίνει στο επιβεβαιωμένο σύνολο.</p>
@@ -422,7 +423,7 @@
 <script src="js/data.js"></script>
 <script src="js/globe.js?v=d2dc1403"></script>
 <script src="js/calc.js?v=heat2"></script>
-<script src="js/app.js?v=rc4"></script>
+<script src="js/app.js?v=rc5"></script>
 <script>
 // Ανώνυμα στατιστικά (GoatCounter, χωρίς cookies). Μετρά και τις αλλαγές καρτέλας.
 window.goatcounter = { no_onload: true };

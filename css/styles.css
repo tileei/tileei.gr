@@ -644,3 +644,12 @@ th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line
 .su-ask-b { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .su-ask-b button { min-height: 46px; border-radius: 10px; font: inherit; font-weight: 700; cursor: pointer; border: 1px solid currentColor; background: transparent; color: inherit; padding: 8px; }
 #lvl + .signup { margin-top: 12px; }
+
+/* Κινητό (έλεγχος 09/12/2026): στοιχεία προσφοράς σε μία στήλη, ένδειξη κύλισης προσφορών */
+@media (max-width: 600px) {
+  dl.kv { grid-template-columns: 1fr; gap: 0; }
+  dl.kv dt { margin-top: 8px; font-size: 0.85rem; }
+  dl.kv dt:first-child { margin-top: 0; }
+  dl.kv dd { text-align: left; }
+}
+.hoff-hint { margin: 2px 0 0; font-size: 0.85rem; color: var(--muted); text-align: right; min-height: 1.2em; }
