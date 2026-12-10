@@ -952,7 +952,8 @@
     convert: 'Μην χάνεις καμία προσφορά μιλίων ✈️',
     calc: 'Θες να μαθαίνεις όταν ένας συνεργάτης δίνει διπλά μίλια;',
     value: 'Θες να μαθαίνεις πότε συμφέρει να εξαργυρώσεις;',
-    goal: 'Θες βοήθεια να φτάσεις πιο γρήγορα στον στόχο σου;'
+    goal: 'Θες βοήθεια να φτάσεις πιο γρήγορα στον στόχο σου;',
+    dwro: 'Θες να μαθαίνεις πρώτος τα νέα μας; 📩'
   };
   const SU_YP = 'Μέσα, ολόκληρο κεφάλαιο για το genAIRation: πώς γράφεσαι σε 4 βήματα, τα οφέλη (−15% στις πτήσεις, δωρεάν βαλίτσα) και πώς παίρνεις σίγουρα την έκπτωση. Μετά, ένα email την εβδομάδα με προσφορές μιλίων, μόνο από επίσημες πηγές.';
   const SU_KEY = 'tlp.signup.v1';
@@ -964,15 +965,15 @@
     document.body.appendChild(f); f.submit(); f.remove();
   }
   document.querySelectorAll('.signup').forEach((box) => {
-    const ctx = box.dataset.ctx, id = box.id, home = ['home', 'start', 'youth'].includes(ctx);
-    box.innerHTML = `${home ? '' : `<button type="button" class="su-x" aria-label="Κλείσιμο">✕</button>`}
+    const ctx = box.dataset.ctx, id = box.id, home = ['home', 'start', 'youth'].includes(ctx), dwro = ctx === 'dwro';
+    box.innerHTML = `${home || dwro ? '' : `<button type="button" class="su-x" aria-label="Κλείσιμο">✕</button>`}
       <h2 class="su-h">${SU_TITLE[ctx]}</h2>
-      <p class="su-p">${ctx === 'youth' ? SU_YP : home ? 'Επιβεβαιώνεις το email σου και παίρνεις τον οδηγό σε PDF (9 σελίδες, με πραγματικά παραδείγματα και κεφάλαιο για 18–25, φίλους και οικογένειες). Μετά, ένα email την εβδομάδα με νέες προσφορές και αλλαγές κανόνων, μόνο από επίσημες πηγές.' : 'Ένα email την εβδομάδα με νέες προσφορές και αλλαγές κανόνων, μόνο από επίσημες πηγές.'}</p>
+      <p class="su-p">${ctx === 'youth' ? SU_YP : dwro ? 'Newsletter κάθε Κυριακή με προσφορές μιλίων, μόνο από επίσημες πηγές. Η εγγραφή δεν είναι όρος συμμετοχής και δεν δίνει επιπλέον συμμετοχή.' : home ? 'Επιβεβαιώνεις το email σου και παίρνεις τον οδηγό σε PDF (9 σελίδες, με πραγματικά παραδείγματα και κεφάλαιο για 18–25, φίλους και οικογένειες). Μετά, ένα email την εβδομάδα με νέες προσφορές και αλλαγές κανόνων, μόνο από επίσημες πηγές.' : 'Ένα email την εβδομάδα με νέες προσφορές και αλλαγές κανόνων, μόνο από επίσημες πηγές.'}</p>
       <form class="su-form" novalidate>
         <div class="su-row"><label class="sr-only" for="${id}_e">Το email σου</label>
           <input id="${id}_e" type="email" inputmode="email" autocomplete="email" required placeholder="Το email σου">
           <button type="submit" class="primary">${home ? 'Γράψου και πάρε τον οδηγό' : 'Θέλω'}</button></div>
-        <label class="check su-al"><input type="checkbox" id="${id}_al"><span>🔔 Θέλω και <b>προσωπικές ειδοποιήσεις</b> για προσφορές που ταιριάζουν στην κάρτα μου, όταν ανοίξουν <span class="muted">(δεν υπάρχουν ακόμα· έτσι μας δείχνεις ότι αξίζει να τις φτιάξουμε)</span></span></label>
+        <label class="check su-al"${dwro ? ' hidden' : ''}><input type="checkbox" id="${id}_al"><span>🔔 Θέλω και <b>προσωπικές ειδοποιήσεις</b> για προσφορές που ταιριάζουν στην κάρτα μου, όταν ανοίξουν <span class="muted">(δεν υπάρχουν ακόμα· έτσι μας δείχνεις ότι αξίζει να τις φτιάξουμε)</span></span></label>
         <p class="su-err" role="alert" hidden>Γράψε ένα σωστό email.</p>
         <div class="su-ask" hidden><p>🔔 Θέλεις να σου στείλουμε και <b>προσωπικές ειδοποιήσεις</b> για προσφορές της κάρτας σου, όταν ανοίξουν;</p><div class="su-ask-b"><button type="button" class="su-yes">Ναι, πρόσθεσέ τις</button><button type="button" class="su-no">Όχι, μόνο το newsletter</button></div></div>
       </form>
@@ -1001,7 +1002,7 @@
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { err.hidden = false; email.focus(); return; }
       err.hidden = true;
       /* Αν δεν τσέκαρε τις ειδοποιήσεις, ρωτάμε μία φορά, με δύο ισότιμα κουμπιά (καμία προεπιλογή). */
-      if (!$(id + '_al').checked && ask.hidden) { ask.hidden = false; ask.querySelector('.su-yes').focus(); return; }
+      if (!dwro && !$(id + '_al').checked && ask.hidden) { ask.hidden = false; ask.querySelector('.su-yes').focus(); return; }
       send(v, $(id + '_al').checked);
     });
     ask.querySelector('.su-yes').addEventListener('click', () => { $(id + '_al').checked = true; send(email.value.trim(), true); });
@@ -1013,7 +1014,7 @@
   function suSync() {
     if (/^#welcome/.test(location.hash)) store.set(SU_KEY, { done: true });
     const st = store.get(SU_KEY, {});
-    if (st.done) ['su_home', 'su_start', 'su_youth'].forEach((k) => { const b = $(k); if (b && b.querySelector('form') && !b.querySelector('form').hidden) b.hidden = true; });
+    if (st.done) ['su_home', 'su_start', 'su_youth', 'su_dwro'].forEach((k) => { const b = $(k); if (b && b.querySelector('form') && !b.querySelector('form').hidden) b.hidden = true; });
   }
   suSync();
   renderLevel();
