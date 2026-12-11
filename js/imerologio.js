@@ -33,7 +33,7 @@
     grid.innerHTML = DOORS.map(function (o, i) {
       var n = i + 13, open = o.d <= T, isT = o.d === T;
       if (open) openN++;
-      if (!open) return '<li class="im-door im-locked"><span class="im-n">' + n + '</span><span class="im-lock" aria-hidden="true">🔒</span><span class="im-when">Ανοίγει ' + esc(lbl(o.d)) + '</span></li>';
+      if (!open) return '<li class="im-door im-locked"><span class="im-n">' + n + '</span><span class="im-lock" aria-hidden="true">🔒</span><span class="im-handle" aria-hidden="true"></span><span class="im-when">Ανοίγει ' + esc(lbl(o.d)) + '</span></li>';
       return '<li class="im-door im-open' + (isT ? ' im-today' : '') + '"' + (isT ? ' id="imer_today"' : '') + '><span class="im-n">' + n + '</span>' +
         (isT ? '<span class="im-badge">Σήμερα</span>' : '') +
         '<span class="im-ic" aria-hidden="true">' + o.ic + '</span><h3>' + esc(o.t) + '</h3><p>' + esc(o.x) + '</p>' + (o.w ? '<p class="im-warn">' + esc(o.w) + '</p>' : '') +

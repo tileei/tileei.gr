@@ -113,7 +113,7 @@ a.linkbtn.go { color: var(--brand); font-weight: 700; }
   .aplane { right:max(150px, calc((100vw - 1120px)/2 + 110px)); }
 }
 
-/* 12 μέρες μιλίων (13–24/12/2026) */
+/* 12 μέρες μιλίων (13–24/12/2026) — πορτάκια σαν πόρτες αεροπλάνου */
 .imer-home { display:flex; align-items:center; gap:14px; margin:18px 0 6px; padding:14px 16px; border-radius:16px; background:#f7f1e6; border:1.5px solid #e08a3c; color:#0b1a30; text-decoration:none; }
 .imer-home[hidden] { display:none; }
 .ih-ic { font-size:1.8rem; }
@@ -121,22 +121,26 @@ a.linkbtn.go { color: var(--brand); font-weight: 700; }
 .ih-txt b { font:500 1.15rem/1.2 Georgia,serif; }
 .ih-sub { font:500 .92rem/1.35 'Source Sans 3',system-ui,sans-serif; color:#5b4a36; }
 .ih-go { font-size:1.3rem; color:#0b1a30; }
-.im-grid { list-style:none; margin:18px 0 10px; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-.im-door { position:relative; border-radius:16px; padding:14px 14px 16px; min-height:120px; display:flex; flex-direction:column; gap:6px; }
-.im-n { font:500 1.9rem/1 Georgia,serif; color:#e08a3c; }
-.im-locked { background:#0f2036; border:1px dashed #2f4a6e; color:#8fa2bd; align-items:flex-start; justify-content:space-between; }
-.im-locked .im-n { color:#4f6a8f; }
-.im-lock { position:absolute; top:14px; right:14px; font-size:1rem; opacity:.7; }
-.im-when { font:600 .82rem/1.3 'Source Sans 3',system-ui,sans-serif; }
-.im-open { background:#f7f1e6; border:1.5px solid #e08a3c; color:#0b1a30; grid-column:1 / -1; }
-.im-open .im-n { color:#b5631f; }
-.im-ic { position:absolute; top:12px; right:14px; font-size:1.5rem; }
-.im-open h3 { margin:0; font:500 1.15rem/1.25 Georgia,serif; color:#0b1a30; padding-right:36px; }
+.im-grid { list-style:none; margin:18px 0 10px; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.im-door { position:relative; display:flex; flex-direction:column; gap:6px; }
+/* Κλειστή πόρτα: καμπίνα με στρογγυλεμένες γωνίες, φινιστρίνι, χερούλι, ραφή */
+.im-locked { min-height:178px; border-radius:30px 30px 18px 18px; background:linear-gradient(180deg,#1a3150 0%,#12253f 60%,#0f2036 100%); border:1px solid #33507a; box-shadow:inset 0 0 0 6px #0f2036, inset 0 0 0 7px #2a4263; align-items:center; justify-content:flex-start; padding:20px 12px 14px; color:#8fa2bd; }
+.im-locked .im-n { display:grid; place-items:center; width:62px; height:78px; border-radius:50%; background:radial-gradient(ellipse at 35% 30%,#2c4b74 0%,#16304f 70%); border:4px solid #3a5a86; box-shadow:inset 0 2px 6px rgba(0,0,0,.5); font:500 1.6rem/1 Georgia,serif; color:#9fb4d1; }
+.im-handle { width:46%; height:9px; margin-top:14px; border-radius:6px; background:linear-gradient(180deg,#52709a,#2f4a6e); box-shadow:0 2px 0 rgba(0,0,0,.35); }
+.im-lock { position:absolute; top:16px; right:18px; font-size:.85rem; opacity:.6; }
+.im-when { margin-top:auto; text-align:center; font:600 .8rem/1.3 'Source Sans 3',system-ui,sans-serif; }
+/* Ανοιχτή πόρτα: κρεμ «καμπίνα» με φινιστρίνι-νούμερο */
+.im-open { grid-column:1 / -1; background:#f7f1e6; border:1.5px solid #e08a3c; border-radius:30px 30px 18px 18px; color:#0b1a30; padding:16px 16px 18px 92px; min-height:120px; }
+.im-open .im-n { position:absolute; left:16px; top:16px; display:grid; place-items:center; width:58px; height:72px; border-radius:50%; background:radial-gradient(ellipse at 35% 30%,#fff7ea 0%,#efe2cb 75%); border:4px solid #e08a3c; font:500 1.5rem/1 Georgia,serif; color:#b5631f; }
+.im-ic { position:absolute; top:14px; right:16px; font-size:1.4rem; }
+.im-open h3 { margin:0; font:500 1.15rem/1.25 Georgia,serif; color:#0b1a30; padding-right:34px; }
 .im-open p { margin:0; font:400 .95rem/1.45 'Source Sans 3',system-ui,sans-serif; color:#3b3024; }
-.im-go { align-self:flex-start; margin-top:4px; font:700 .95rem/1 'Source Sans 3',system-ui,sans-serif; color:#0b1a30; background:#e08a3c; padding:11px 14px; border-radius:10px; text-decoration:none; }
-.im-today { box-shadow:0 0 0 3px rgba(224,138,60,.35), 0 14px 30px rgba(0,0,0,.35); }
-.im-badge { position:absolute; top:-10px; left:14px; background:#0b1a30; color:#f7c58f; border:1px solid #e08a3c; font:700 .72rem/1 'Source Sans 3',system-ui,sans-serif; letter-spacing:.06em; text-transform:uppercase; padding:5px 8px; border-radius:999px; }
 .im-open p.im-warn { font-size:.85rem; color:#5b4a36; border-top:1px solid #e6d9c2; padding-top:6px; }
+.im-go { align-self:flex-start; margin-top:4px; font:700 .95rem/1 'Source Sans 3',system-ui,sans-serif; color:#0b1a30; background:#e08a3c; padding:11px 14px; border-radius:10px; text-decoration:none; }
+.im-today { box-shadow:0 0 0 3px rgba(224,138,60,.35), 0 14px 30px rgba(0,0,0,.35); animation:im-open .5s ease-out; transform-origin:left center; }
+@keyframes im-open { from { opacity:0; transform:perspective(800px) rotateY(-18deg); } to { opacity:1; transform:none; } }
+@media (prefers-reduced-motion: reduce) { .im-today { animation:none; } }
+.im-badge { position:absolute; top:-10px; left:96px; background:#0b1a30; color:#f7c58f; border:1px solid #e08a3c; font:700 .72rem/1 'Source Sans 3',system-ui,sans-serif; letter-spacing:.06em; text-transform:uppercase; padding:5px 8px; border-radius:999px; }
 .im-note { font-size:.85rem; color:#a9b7cc; margin:6px 0 18px; }
 @media (min-width:860px) {
   .im-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
