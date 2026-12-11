@@ -136,6 +136,7 @@ a.linkbtn.go { color: var(--brand); font-weight: 700; }
 .im-go { align-self:flex-start; margin-top:4px; font:700 .95rem/1 'Source Sans 3',system-ui,sans-serif; color:#0b1a30; background:#e08a3c; padding:11px 14px; border-radius:10px; text-decoration:none; }
 .im-today { box-shadow:0 0 0 3px rgba(224,138,60,.35), 0 14px 30px rgba(0,0,0,.35); }
 .im-badge { position:absolute; top:-10px; left:14px; background:#0b1a30; color:#f7c58f; border:1px solid #e08a3c; font:700 .72rem/1 'Source Sans 3',system-ui,sans-serif; letter-spacing:.06em; text-transform:uppercase; padding:5px 8px; border-radius:999px; }
+.im-open p.im-warn { font-size:.85rem; color:#5b4a36; border-top:1px solid #e6d9c2; padding-top:6px; }
 .im-note { font-size:.85rem; color:#a9b7cc; margin:6px 0 18px; }
 @media (min-width:860px) {
   .im-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
