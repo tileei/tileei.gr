@@ -393,7 +393,7 @@
     }
     h += `<div class="card"><h3>Όροι και περιορισμοί</h3><ul class="plain"><li>Αναλογία: ${fmt(c.basePoints, 0)} ${c.basePoints === 1 ? 'πόντος' : 'πόντοι'} = ${fmt(c.baseMiles, 0)} ${c.baseMiles === 1 ? 'μίλι' : 'μίλια'}</li>` +
       (c.packages ? `<li>Πακέτα: ${c.packages.map((x) => fmt(x, 0)).join(' / ')} πόντοι</li>` : `<li>Πολλαπλάσια των ${c.multipleOf} πόντων</li>`) +
-      `<li>Ετήσιο όριο: ${esc(c.annualCap)}</li><li>${esc(c.note)}</li></ul>` +
+      `<li>Όριο: ${esc(c.annualCap)}</li><li>${esc(c.note)}</li></ul>` +
       `<div class="meta">${statusBadge(c.status)}${checkedLine(c)}</div><div class="meta"><span>Πηγή: ${srcLinks(c.sources)}</span></div></div>`;
     const R = D.alphaAegeanRedeem, P = Math.max(0, Math.floor(Number(val('v_points')) || 0));
     if (R) {
@@ -502,7 +502,7 @@
     const fuel = val('g_fbrand') ? D.fuels.find((f) => f.id === val('g_fbrand')) : null;
     const spend = +val('g_spend') || 0, big = Math.min(+val('g_big') || 0, spend);
     const p95 = C.fuelPrice('u95', D.fuelPrices).price;
-    const args = { have: val('g_have'), need: val('g_need'), card, spendOther: spend - big, spendBig: big, fuelEur: val('g_fuel'), fuel, fuelPricePerL: p95 };
+    const args = { have: val('g_have'), need: val('g_need'), card, spendOther: spend - big, spendBig: big, fuelEur: val('g_fuel'), fuel, fuelPricePerL: p95, fuelCapYear: fuel ? (D.conversions.find((c) => c.id === fuel.conv) || {}).annualCapPoints : null };
     const r = C.goalPlan(args);
     if (!r.ok) { $('g_out').innerHTML = `<div class="notice err">${esc(r.error)}</div>`; return; }
     const when = (m) => { const d = new Date(); d.setMonth(d.getMonth() + m); return d.toLocaleDateString('el-GR', { month: 'long', year: 'numeric' }); };
@@ -518,6 +518,7 @@
       h += r.perMonth > 0
         ? `<div class="card"><span class="flow-tag t-alpha">Με τα έξοδά σου</span><div class="big">~${fmt(r.perMonth, 0)} <small>μίλια τον μήνα</small></div><ul class="plain">${lines.join('')}</ul>` +
           `<div class="goalwhen">Φτάνεις τον στόχο σε <b>περίπου ${fmt(r.months, 0)} ${r.months === 1 ? 'μήνα' : 'μήνες'}</b>, δηλαδή κάπου τον ${esc(when(r.months).replace(/ος /, "ο "))}.</div>` +
+          (r.fuelCapped ? `<div class="notice">Οι πόντοι καυσίμων ξεπερνούν το ετήσιο όριο μετατροπής (${fmt(pk.annualCapPoints, 0)} πόντοι τον χρόνο). Μετράμε έως ~${fmt(r.fuelMiles, 0)} μίλια τον μήνα.</div>` : '') +
           (r.capped ? `<div class="notice">Ξεπερνάς το ετήσιο όριο μετατροπής της κάρτας (${fmt(card.annualCapPoints, 0)} πόντοι). Μετράμε μόνο όσα επιτρέπει το όριο.</div>` : '') +
           `<div class="meta"><span class="badge b-warn">Εκτίμηση</span><span>Περίπου: εξαρτάται από το πού θα ξοδέψεις. Τα καύσιμα με μέση τιμή 95 (${dmy(D.fuelPrices.date)}).</span></div></div>`
         : `<div class="card">${r.otherProgram ? `<p>Η κάρτα σου μαζεύει ${esc(D.programs[r.otherProgram].name)}, όχι μίλια Miles+Bonus.</p>` : ''}<p class="hint">Γράψε πόσα ξοδεύεις τον μήνα για να δεις σε πόσο καιρό φτάνεις τον στόχο.</p></div>`;
@@ -864,11 +865,12 @@
       `Οι πόντοι γίνονται μίλια Miles+Bonus με αναλογία ${pr.convert.points} πόντοι = ${pr.convert.miles} μίλια, σε πολλαπλάσια των ${pr.convert.multipleOf}. Παράδειγμα: 400 πόντοι δίνουν 500 μίλια.`,
       `Το ετήσιο όριο είναι ${fmt(pr.annualCapPoints, 0)} πόντοι (${pr.capPeriod}) και οι πόντοι πρέπει να μετατραπούν εντός 12 μηνών από τη συγκέντρωση.`,
       `Με άλλη κάρτα αλλάζει η αναλογία: στην πιστωτική ${D.cards.find((c) => c.id === 'credit').convert.points} πόντοι = ${D.cards.find((c) => c.id === 'credit').convert.miles} μίλια και στη χρεωστική ${D.cards.find((c) => c.id === 'debit').convert.points} πόντοι = ${D.cards.find((c) => c.id === 'debit').convert.miles} μίλια.`] },
-    { title: 'bp και EKO: από πόντους καυσίμων σε μίλια', src: ['ae-bp', 'ae-eko', 'bp-terms', 'eko-terms'], body: [
+    { title: 'bp και EKO: από πόντους καυσίμων σε μίλια', src: ['ae-bp', 'ae-eko', 'bp-terms', 'eko-terms', 'bp-aegean-terms', 'eko-aegean-terms'], body: [
       `Οι πόντοι BPme και EKO Smile γίνονται μίλια 1:1, σε πακέτα ${bpc.packages.map((x) => fmt(x, 0)).join(' / ')} πόντων.`,
       `Στο bp παίρνεις ${D.fuel.pointsPerLitre['95']}, ${D.fuel.pointsPerLitre['98']} ή ${D.fuel.pointsPerLitre['100']} πόντους ανά λίτρο στα 95, 98 και 100 οκτάνια, μόνο για ολόκληρα λίτρα. Με 25 L στο 98 παίρνεις 50 πόντους, άρα το μικρότερο πακέτο των 2.000 πόντων θέλει 1.000 L στο 98.`,
       'Στο EKO παίρνεις 1 πόντο Smile ανά λίτρο σε Unleaded 95, Diesel EKONOMY και υγραέριο, 2 σε Premium 98 και Diesel Avio, 3 στο Racing 100, πάλι μόνο για ολόκληρα λίτρα και έως 2 συναλλαγές την ημέρα.',
-      'Το όριο των 45.000 μιλίων τον χρόνο που αναφέρεται στις σελίδες αφορά την αντίστροφη κατεύθυνση: μίλια που γίνονται κουπόνι ή πόντοι EKO.'] },
+      `Μπορείς να μετατρέψεις έως ${fmt(bpc.annualCapPoints || 10000, 0)} πόντους τον χρόνο σε κάθε πρόγραμμα (όροι bp και EKO). Πάνω από αυτό, οι πόντοι δεν γίνονται μίλια μέσα στο ίδιο έτος.`,
+      'Το όριο των 45.000 μιλίων τον χρόνο που αναφέρεται στις σελίδες της AEGEAN αφορά την αντίστροφη κατεύθυνση: μίλια που γίνονται κουπόνι ή πόντοι EKO.'] },
     { title: 'Πώς να κρίνεις αν μια εξαργύρωση συμφέρει', src: ['ae-eko-promo'], body: [
       'Η αξία ανά 1.000 μίλια είναι: (τιμή με χρήματα − φόροι και τέλη που πληρώνεις με μίλια) ÷ μίλια × 1.000. Αν το αποτέλεσμα είναι αρνητικό, τα μίλια δεν εξοικονομούν χρήματα.',
       `Παράδειγμα από πραγματική προσφορά: στην προσφορά EKO του Οκτωβρίου 2026, ${fmt(eko.miles, 0)} μίλια δίνουν κουπόνι ${fmt(eko.voucherEur, 0)} €, δηλαδή ${eur(ekoV.valuePer1000)} ανά 1.000 μίλια, με χρήση μόνο σε υπηρεσίες EKO.`,
