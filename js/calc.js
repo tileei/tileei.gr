@@ -66,7 +66,7 @@
   function convertPoints({ points, basePoints, baseMiles, multipleOf = 1, packages = null, bonusPct = 0, min = 0, max = null, status = 'confirmed' }) {
     const p = num(points), bp = num(basePoints), bm = num(baseMiles), b = num(bonusPct) || 0;
     if (bad(p, bp, bm, b) || bp === 0) return fail('Συμπλήρωσε πόντους και αναλογία.');
-    if (p < min) return { ok: false, belowMin: true, error: `Κάτω από το ελάχιστο όριο (${min} πόντοι).` };
+    if (p < min) return { ok: false, belowMin: true, error: `Κάτω από το ελάχιστο όριο (${min.toLocaleString("el-GR")} πόντοι).` };
     let usable;
     if (packages) {
       const fit = packages.filter((k) => k <= p);
@@ -268,7 +268,7 @@
   }
 
   /* Πλάνο στόχου: μίλια τον μήνα από την κάρτα και τα καύσιμα → μήνες μέχρι τον στόχο. Πάντα «περίπου». */
-  function goalPlan({ have, need, card, spendOther, spendBig, fuelEur, fuel, fuelPricePerL }) {
+  function goalPlan({ have, need, card, spendOther, spendBig, fuelEur, fuel, fuelPricePerL, fuelCapYear }) {
     const h = num(have), n = num(need);
     if (bad(h, n) || n === 0) return fail('Συμπλήρωσε πόσα μίλια έχεις και πόσα χρειάζεσαι.');
     const so = num(spendOther) || 0, sb = num(spendBig) || 0, fe = num(fuelEur) || 0;
@@ -290,10 +290,14 @@
     if (capped) cardMiles = capMilesMonth;
     let fuelPts = 0, litres = 0;
     if (fuel && fe > 0 && fuelPricePerL > 0) { litres = Math.floor(fe / fuelPricePerL); fuelPts = litres * fuel.pointsPerLitre['95']; }
-    const perMonth = cardMiles + fuelPts;
+    /* Ετήσιο όριο μετατροπής πόντων καυσίμων (π.χ. BPme/EKO 10.000 τον χρόνο): μετράμε έως 1/12 του ορίου τον μήνα. */
+    const fcy = num(fuelCapYear), fuelCapMonth = fcy > 0 ? fcy / 12 : null;
+    const fuelCapped = fuelCapMonth != null && fuelPts > fuelCapMonth;
+    const fuelMiles = fuelCapped ? fuelCapMonth : fuelPts;
+    const perMonth = cardMiles + fuelMiles;
     const months = gap > 0 && perMonth > 0 ? Math.ceil(gap / perMonth) : null;
     return { ok: true, gap, reached: gap === 0, progressPct: Math.min(100, Math.round((h / n) * 100)),
-      cardPoints: Math.round(cardPoints), cardMiles: Math.round(cardMiles), fuelPts, litres, perMonth: Math.round(perMonth), months, capped, fuelTierKnown, otherProgram, confidence: 'provisional' };
+      cardPoints: Math.round(cardPoints), cardMiles: Math.round(cardMiles), fuelPts, fuelMiles: Math.round(fuelMiles), fuelCapped, litres, perMonth: Math.round(perMonth), months, capped, fuelTierKnown, otherProgram, confidence: 'provisional' };
   }
 
   function valueVerdict(valuePer1000, vb) {
