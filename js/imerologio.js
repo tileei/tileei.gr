@@ -35,7 +35,7 @@
       if (open) openN++;
       if (!open) return '<li class="im-door im-locked"><span class="im-pic"><img src="/assets/imer/porta-kleisti.webp" width="480" height="640" alt="" loading="lazy" decoding="async"><span class="im-n">' + n + '</span><img class="im-logo" src="/assets/logo-neo.svg" alt="" width="60" height="60" loading="lazy"></span><span class="im-when">Ανοίγει ' + esc(lbl(o.d)) + '</span></li>';
       return '<li class="im-door im-open' + (isT ? ' im-today' : '') + '"' + (isT ? ' id="imer_today"' : '') + '>' +
-        '<span class="im-pic"><img src="/assets/imer/porta-anoixti.webp" width="480" height="640" alt="" loading="lazy" decoding="async"><span class="im-n">' + n + '</span></span>' +
+        '<span class="im-pic"><img src="/assets/imer/porta-anoixti.webp?v=2" width="480" height="640" alt="" loading="lazy" decoding="async"><span class="im-n">' + n + '</span></span>' +
         '<div class="im-body">' + (isT ? '<span class="im-badge">Σήμερα</span>' : '') +
         '<h3><span aria-hidden="true">' + o.ic + '</span> ' + esc(o.t) + '</h3><p>' + esc(o.x) + '</p>' + (o.w ? '<p class="im-warn">' + esc(o.w) + '</p>' : '') +
         '<a class="im-go" href="' + esc(ref(o.h)) + '"' + (o.ext ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + esc(o.a) + ' →</a></div></li>';
