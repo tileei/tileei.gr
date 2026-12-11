@@ -16,6 +16,7 @@
 <link rel="preload" href="assets/fonts/source-sans-3.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="css/styles.css?v=su3">
 <link rel="stylesheet" href="css/neo.css?v=neo11">
+<link rel="stylesheet" href="css/redesign.css?v=rd1">
 <meta name="description" content="Δωρεάν υπολογιστής μιλίων AEGEAN Miles+Bonus: μετατροπή πόντων Alpha Bonus σε μίλια, αξία μιλίων και ενεργές προσφορές, με επίσημες πηγές.">
 <meta property="og:title" content="ΤΙ ΛΕΕΙ; ΠΕΤΑΜΕ! – Τα μίλια σου γίνονται ταξίδια">
 <meta property="og:description" content="Υπολόγισε πόσα μίλια AEGEAN Miles+Bonus κερδίζεις από αγορές, κάρτες Alpha Bonus και καύσιμα, μετέτρεψε πόντους σε μίλια και δες αν συμφέρει μια εξαργύρωση. Κανόνες με επίσημη πηγή.">
@@ -85,26 +86,14 @@
       <div class="hero-in">
         <div class="hero-txt">
           <h1 class="hero-h">Τα μίλια σου γίνονται ταξίδια.</h1>
-          <p class="sub">Υπολόγισε πόσα μίλια κερδίζεις, μετέτρεψε πόντους σε μίλια και δες πόσο αξίζουν. Κάθε κανόνας έχει πηγή και ημερομηνία ελέγχου.</p>
-          <!-- «Πόσο καλά ξέρεις τα μίλια;»: το περιεχόμενο το φτιάχνει το app.js -->
-          <div class="lvl" id="lvl"></div>
-        </div>
-        <div class="stage" aria-hidden="true">
-          <div class="globe-wrap">
-            <canvas class="globe" id="globe"></canvas>
-            <span class="gpin" id="gpin"></span>
-          </div>
+          <p class="sub">Υπολόγισε πόσα μίλια κερδίζεις, μετέτρεψε πόντους σε μίλια και δες πόσο αξίζουν.</p>
         </div>
       </div>
       <figure class="aplane" aria-hidden="true">
         <svg class="aplane-trail" viewBox="0 0 600 200" preserveAspectRatio="none"><path d="M0 190 C180 170 360 120 600 20" fill="none" stroke="#e08a3c" stroke-width="2" stroke-dasharray="6 9" stroke-linecap="round" opacity=".55"/></svg>
-        <img src="assets/plane-ai-640.webp" srcset="assets/plane-ai-640.webp 640w, assets/plane-ai-1100.webp 1100w" sizes="(min-width: 860px) 46vw, 54vw" width="640" height="300" alt="" loading="eager" decoding="async">
       </figure>
     </div>
 
-    <h2 class="sec sec-top">Τρέχουσες προσφορές <a class="more-link" href="#offers">Όλες οι προσφορές →</a></h2>
-    <div class="hoffers" id="h_offers"></div>
-    <p class="hoff-hint" id="h_offers_hint" aria-live="polite"></p>
 
     <div class="qcard">
       <div class="qtabs" role="tablist" aria-label="Γρήγορος υπολογισμός">
@@ -133,6 +122,23 @@
         <button type="submit" class="primary">Υπολογισμός</button>
       </form>
     </div>
+    <p class="rd-trust">✓ Κάθε κανόνας έχει επίσημη πηγή και ημερομηνία ελέγχου</p>
+
+    <nav class="rd-boxes" aria-label="Γρήγορη πρόσβαση">
+      <a class="rd-box" href="#guides"><span class="rd-ic" aria-hidden="true">📘</span><b>Οδηγοί</b><span>Απλές απαντήσεις: πόντοι σε μίλια, Miles+Cash, βαθμίδες.</span></a>
+      <a class="rd-box" href="#offers"><span class="rd-ic" aria-hidden="true">✈️</span><b>Προσφορές</b><span>Ό,τι ισχύει τώρα για μίλια, με ημερομηνία λήξης.</span></a>
+      <a class="rd-box" href="#dwro"><span class="rd-ic" aria-hidden="true">🎁</span><b>Διαγωνισμός</b><span>2 AEGEAN Gift Cards: όροι και πώς συμμετέχεις.</span></a>
+    </nav>
+
+    <h2 class="sec">Τρέχουσες προσφορές <a class="more-link" href="#offers">Όλες οι προσφορές →</a></h2>
+    <div class="hoffers" id="h_offers"></div>
+    <p class="hoff-hint" id="h_offers_hint" aria-live="polite"></p>
+
+    <div class="rd-lvl">
+      <!-- «Πόσο καλά ξέρεις τα μίλια;»: το περιεχόμενο το φτιάχνει το app.js -->
+      <div class="lvl" id="lvl"></div>
+    </div>
+
 
     <!-- Εγγραφή newsletter (+ προαιρετικά ειδοποιήσεις): το περιεχόμενο το φτιάχνει το app.js -->
     <div class="signup" data-ctx="home" id="su_home"></div>

@@ -1,0 +1,41 @@
+/* ΠΡΟΕΠΙΣΚΟΠΗΣΗ ανασχεδιασμού πάνω μέρους αρχικής (ιδέα Muse 11/12/2026). Μόνο εμφάνιση· ίδια ids/λογική. */
+#home .hero-band { padding:34px max(18px, env(safe-area-inset-left,0px)) 86px; text-align:left; }
+#home .hero-h { font:500 2.35rem/1.12 Georgia,'Times New Roman',serif; letter-spacing:-.01em; max-width:14ch; margin:0 0 14px; }
+#home .hero-band .sub { font:400 1.05rem/1.55 'Source Sans 3',system-ui,sans-serif; color:#c9d3e2; max-width:34ch; margin:0; }
+#home .aplane { position:absolute; left:0; right:0; top:auto; bottom:6px; width:100%; height:56px; transform:none; margin:0; pointer-events:none; z-index:1; }
+#home .aplane-trail { position:absolute; left:0; bottom:0; top:0; width:100%; height:100%; }
+#home .aplane-trail path { opacity:.85; stroke-width:1.6; }
+
+/* Κάρτα υπολογιστή: κρεμ, λεπτό χάλκινο περίγραμμα */
+#home .qcard { background:#f7f1e6; border:1.5px solid #e08a3c; border-radius:20px; box-shadow:0 18px 40px rgba(0,0,0,.35); margin:-58px 14px 0; padding:18px 16px 20px; position:relative; z-index:3; color:#0b1a30; }
+#home .qtabs { background:#ece3d3; border-radius:12px; padding:4px; gap:4px; border:0; }
+#home .qtabs button { color:#5b4a36; border-radius:9px; font:600 .92rem/1.1 'Source Sans 3',system-ui,sans-serif; border:0; background:transparent; }
+#home .qtabs button[aria-selected="true"] { background:#0b1a30; color:#f7f1e6; }
+#home .qform label { color:#5b4a36; font:600 .85rem/1.2 'Source Sans 3',system-ui,sans-serif; }
+#home .qform select, #home .qform input { background:#fffdf8; color:#0b1a30; border:1px solid #d9c9ad; border-radius:10px; min-height:46px; }
+#home .qform select:focus, #home .qform input:focus { outline:2px solid #0b1a30; outline-offset:1px; border-color:#0b1a30; }
+#home .qform .primary { background:#e08a3c; color:#0b1a30; font:700 1.05rem/1 'Source Sans 3',system-ui,sans-serif; border-radius:12px; min-height:52px; width:100%; letter-spacing:.01em; }
+
+.rd-trust { margin:12px 18px 0; font:500 .85rem/1.4 'Source Sans 3',system-ui,sans-serif; color:#a9b7cc; text-align:center; }
+
+/* 3 κουτιά */
+.rd-boxes { display:grid; grid-template-columns:1fr; gap:12px; margin:30px 14px 8px; }
+.rd-box { display:grid; grid-template-columns:auto 1fr; column-gap:14px; align-items:center; padding:16px 18px; border-radius:16px; background:#10223a; border:1px solid #243a5b; color:#f3eee6; text-decoration:none; }
+.rd-box .rd-ic { grid-row:span 2; font-size:1.6rem; }
+.rd-box b { font:500 1.2rem/1.2 Georgia,serif; color:#f7f1e6; }
+.rd-box span:last-child { font:400 .92rem/1.4 'Source Sans 3',system-ui,sans-serif; color:#b4c1d4; }
+.rd-box:hover, .rd-box:focus-visible { border-color:#e08a3c; }
+.rd-lvl { margin:8px 14px 0; }
+
+@media (min-width:860px) {
+  #home .hero-band { padding-bottom:96px; min-height:0; }
+  #home .hero-in { min-height:0 !important; }
+  #home .hero-h { font-size:3.2rem; max-width:none; }
+  #home .hero-band .sub { max-width:52ch; }
+  #home .aplane { height:70px; }
+  #home .qcard { max-width:760px; margin:-64px auto 0; padding:24px 26px 26px; }
+  .rd-boxes { grid-template-columns:repeat(3,1fr); max-width:980px; margin:40px auto 10px; }
+  .rd-box { grid-template-columns:1fr; row-gap:6px; align-content:start; align-items:start; }
+  .rd-box .rd-ic { grid-row:auto; }
+  .rd-trust { max-width:760px; margin:14px auto 0; }
+}
