@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="Τι Λέει; Πετάμε!">
 <link rel="preload" href="assets/fonts/source-sans-3.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="css/styles.css?v=su3">
-<link rel="stylesheet" href="css/neo.css?v=neo11">
+<link rel="stylesheet" href="css/neo.css?v=neo16">
 <meta name="description" content="Δωρεάν υπολογιστής μιλίων AEGEAN Miles+Bonus: μετατροπή πόντων Alpha Bonus σε μίλια, αξία μιλίων και ενεργές προσφορές, με επίσημες πηγές.">
 <meta property="og:title" content="ΤΙ ΛΕΕΙ; ΠΕΤΑΜΕ! – Τα μίλια σου γίνονται ταξίδια">
 <meta property="og:description" content="Υπολόγισε πόσα μίλια AEGEAN Miles+Bonus κερδίζεις από αγορές, κάρτες Alpha Bonus και καύσιμα, μετέτρεψε πόντους σε μίλια και δες αν συμφέρει μια εξαργύρωση. Κανόνες με επίσημη πηγή.">
@@ -50,10 +50,11 @@
    "logo": "https://tileei.gr/assets/icons/icon-512.png",
    "email": "tileei.news@gmail.com",
    "sameAs": [
-    "https://www.facebook.com/122094613329530454",
+    "https://www.facebook.com/1403254156207399",
     "https://www.instagram.com/tileei.petame/",
     "https://www.threads.com/@tileei.petame",
-    "https://www.tiktok.com/@tileei.petame"
+    "https://www.tiktok.com/@tileei.petame",
+    "https://www.youtube.com/@tileei-petame"
    ]
   }
  ]
@@ -133,6 +134,12 @@
         <button type="submit" class="primary">Υπολογισμός</button>
       </form>
     </div>
+
+    <a class="imer-home" id="imer_home" href="#imerologio" hidden>
+      <span class="ih-ic" aria-hidden="true">🎄</span>
+      <span class="ih-txt"><b>12 μέρες μιλίων</b><span class="ih-sub"></span></span>
+      <span class="ih-go" aria-hidden="true">→</span>
+    </a>
 
     <!-- Εγγραφή newsletter (+ προαιρετικά ειδοποιήσεις): το περιεχόμενο το φτιάχνει το app.js -->
     <div class="signup" data-ctx="home" id="su_home"></div>
@@ -457,6 +464,15 @@
       </article>
     </div>
   </section>
+  <!-- 12 ΜΕΡΕΣ ΜΙΛΙΩΝ (13–24/12/2026): περιεχόμενο από js/imerologio.js -->
+  <section id="imerologio" class="panel" data-title="12 μέρες μιλίων">
+    <h1>🎄 12 μέρες μιλίων</h1>
+    <p class="lede" id="imer_lede">Κάθε μέρα, ως τις 24/12, ανοίγει ένα πορτάκι με ένα tip ή μια προσφορά για τα μίλιά σου.</p>
+    <ol class="im-grid" id="imer_grid"></ol>
+    <p class="im-note">Χωρίς δώρα και χωρίς εγγραφή: μόνο χρήσιμα tips. Τα στοιχεία είναι από επίσημες πηγές (έλεγχος 11/12/2026) και κάθε πορτάκι ελέγχεται ξανά την ημέρα που ανοίγει. Οι προσφορές ισχύουν με τους όρους των συνεργατών. Οι εικόνες των πορτών έγιναν με τεχνητή νοημοσύνη (AI).</p>
+    <div class="signup" data-ctx="imer" id="su_imer"></div>
+  </section>
+
   <section id="privacy" class="panel" data-title="Απόρρητο">
     <h1>Πολιτική απορρήτου</h1>
     <p class="lede">Σε απλά ελληνικά: τι στοιχεία σου μαζεύουμε, γιατί, πού πηγαίνουν και πώς τα σβήνεις. Ισχύει από 24/10/2026.</p>
@@ -500,7 +516,8 @@
 <script src="js/data.js?v=991fa7f"></script>
 <script src="js/globe.js?v=d2dc1403"></script>
 <script src="js/calc.js?v=aud1"></script>
-<script src="js/app.js?v=aud1"></script>
+<script src="js/app.js?v=imer2"></script>
+<script src="js/imerologio.js?v=im8"></script>
 <script>
 // Ανώνυμα στατιστικά (GoatCounter, χωρίς cookies). Μετρά και τις αλλαγές καρτέλας.
 window.goatcounter = { no_onload: true };

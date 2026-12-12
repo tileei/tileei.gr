@@ -112,3 +112,38 @@ a.linkbtn.go { color: var(--brand); font-weight: 700; }
 @media (min-width: 860px) {
   .aplane { right:max(150px, calc((100vw - 1120px)/2 + 110px)); }
 }
+
+/* 12 μέρες μιλίων (13–24/12/2026) — πορτάκια σαν πόρτες αεροπλάνου */
+.imer-home { display:flex; align-items:center; gap:14px; margin:18px 0 6px; padding:14px 16px; border-radius:16px; background:#f7f1e6; border:1.5px solid #e08a3c; color:#0b1a30; text-decoration:none; }
+.imer-home[hidden] { display:none; }
+.ih-ic { font-size:1.8rem; }
+.ih-txt { display:flex; flex-direction:column; gap:2px; flex:1; }
+.ih-txt b { font:500 1.15rem/1.2 Georgia,serif; }
+.ih-sub { font:500 .92rem/1.35 'Source Sans 3',system-ui,sans-serif; color:#5b4a36; }
+.ih-go { font-size:1.3rem; color:#0b1a30; }
+.im-grid { list-style:none; margin:18px 0 10px; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 14px; }
+.im-door { position:relative; }
+.im-pic { position:relative; display:block; aspect-ratio:3/4; border-radius:14px; overflow:hidden; background:#0b1a30; }
+.im-pic img { display:block; width:100%; height:100%; object-fit:cover; }
+.im-pic .im-n { position:absolute; left:49.8%; top:30.2%; transform:translate(-50%,-50%); font:500 clamp(1.4rem,7vw,2.1rem)/1 Georgia,serif; color:#f7f1e6; text-shadow:0 1px 6px rgba(0,0,0,.6); }
+.im-pic .im-logo { position:absolute; left:50%; top:83.5%; width:26%; height:auto; transform:translate(-50%,-50%); opacity:.92; }
+.im-when { display:block; margin-top:8px; text-align:center; font:600 .82rem/1.3 'Source Sans 3',system-ui,sans-serif; color:#a9b7cc; }
+.im-open { grid-column:1 / -1; display:grid; grid-template-columns:104px minmax(0,1fr); gap:14px; align-items:start; background:#f7f1e6; border:1.5px solid #e08a3c; border-radius:18px; padding:14px; color:#0b1a30; }
+.im-open .im-pic { border-radius:10px; }
+.im-open .im-pic .im-n { left:47.3%; top:31.2%; font-size:1.05rem; }
+.im-body { display:flex; flex-direction:column; gap:6px; position:relative; }
+.im-open h3 { margin:0; font:500 1.12rem/1.25 Georgia,serif; color:#0b1a30; }
+.im-open p { margin:0; font:400 .95rem/1.45 'Source Sans 3',system-ui,sans-serif; color:#3b3024; }
+.im-open p.im-exp { font:700 .85rem/1.3 'Source Sans 3',system-ui,sans-serif; color:#8a3b12; }
+.im-open p.im-warn { font-size:.85rem; color:#5b4a36; border-top:1px solid #e6d9c2; padding-top:6px; }
+.im-go { align-self:flex-start; margin-top:4px; font:700 .95rem/1 'Source Sans 3',system-ui,sans-serif; color:#0b1a30; background:#e08a3c; padding:11px 14px; border-radius:10px; text-decoration:none; }
+.im-today { box-shadow:0 0 0 3px rgba(224,138,60,.35), 0 14px 30px rgba(0,0,0,.35); }
+.im-today .im-pic img { animation:im-swing .7s ease-out; transform-origin:right center; }
+@keyframes im-swing { from { transform:perspective(600px) rotateY(28deg); filter:brightness(.6); } to { transform:none; filter:none; } }
+@media (prefers-reduced-motion: reduce) { .im-today .im-pic img { animation:none; } }
+.im-badge { align-self:flex-start; background:#0b1a30; color:#f7c58f; border:1px solid #e08a3c; font:700 .72rem/1 'Source Sans 3',system-ui,sans-serif; letter-spacing:.06em; text-transform:uppercase; padding:5px 8px; border-radius:999px; }
+.im-note { font-size:.85rem; color:#a9b7cc; margin:6px 0 18px; }
+@media (min-width:860px) {
+  .im-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .im-open { grid-column:span 2; grid-template-columns:130px minmax(0,1fr); }
+}
