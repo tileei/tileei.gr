@@ -147,3 +147,8 @@ a.linkbtn.go { color: var(--brand); font-weight: 700; }
   .im-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
   .im-open { grid-column:span 2; grid-template-columns:130px minmax(0,1fr); }
 }
+/* Κάρτα διαγωνισμού στην αρχική (12/12/2026 – 07/01/2027) */
+.dwro-home { margin-bottom:10px; }
+.dwro-home + .imer-home { margin-top:0; }
+.imer-home .ih-txt .ih-when { display:block; margin-top:6px; font-size:.86rem; font-weight:700; color:#0b1a30; }
+.imer-home .ih-txt .ih-more { display:block; margin-top:6px; font-weight:700; color:#c26a1e; }
