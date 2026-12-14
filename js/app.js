@@ -539,7 +539,7 @@
       const wel = D.offers.filter((o) => o.kind === 'card_welcome' && C.offerStatus(o, today()) === 'active' && (!card || card.id !== o.cardId)).sort((a, b) => b.miles - a.miles)[0];
       if (wel) tips.push(`<li><b>Μπόνους νέας κάρτας.</b> ${esc(wel.title)} (αίτηση έως ${dmy(wel.end)}). Θα κάλυπτε το ${Math.min(100, Math.round(wel.miles / r.gap * 100))}% από όσα σου λείπουν. Η κάρτα έχει συνδρομή και επιτόκιο: αξίζει μόνο αν την εξοφλείς ολόκληρη κάθε μήνα. Δες τους όρους της Alpha πριν αποφασίσεις.</li>`);
       if (tips.length) h += `<div class="card"><h3>💡 Πώς να φτάσεις πιο γρήγορα</h3><ul class="plain tips">${tips.join('')}</ul></div>`;
-      const lo = liveOffers().filter((x) => x.o.kind !== 'redeem_deal');
+      const lo = liveOffers().filter((x) => !['redeem_deal', 'alpha_draw'].includes(x.o.kind));
       if (lo.length) h += `<div class="card"><h3>🔥 Προσφορές που βοηθούν να μαζέψεις μίλια</h3><ul class="plain">${lo.map((x) => `<li>${esc(x.o.title)} <small>(${x.st === 'recurring' ? 'έρχεται κατά διαστήματα' : until(x.o)})</small></li>`).join('')}</ul><a href="#offers">Δες λεπτομέρειες →</a></div>`;
     }
     h += '<p class="hint">Τους φόρους του εισιτηρίου θα τους δεις στην AEGEAN όταν κάνεις την κράτηση.</p>';
