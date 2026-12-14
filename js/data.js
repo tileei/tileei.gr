@@ -61,6 +61,7 @@
     'alpha-samsung-phone-80-dec26': { t: 'Alpha Bank – 1€=80 Bonus πόντοι με αγορά Samsung smartphone στον Κωτσόβολο, 01.12–15.12.2026 (έλεγχος 02/12/2026)', url: 'https://www.alpha.gr/el/idiotes/bonus/bonus-news/ena-euro-ison-ogdonta-bonus-pontoi-me-agora-samsung-smartphone-ston-kotsovolo', pub: 'Alpha Bank' },
     'alpha-hp-laptop-100-dec26': { t: 'Alpha Bank – 1€=100 Bonus πόντοι με laptop HP στον Κωτσόβολο, 07.12–20.12.2026 (έλεγχος 08/12/2026)', url: 'https://www.alpha.gr/el/idiotes/bonus/bonus-news/ena-euro-ison-ekato-bonus-pontoi-me-laptop-hp-ston-kotsovolo', pub: 'Alpha Bank' },
     'alpha-bonus-app-kotsovolos-samsung-80': { t: 'Alpha Bonus app – Κωτσόβολος 1€ = 80 Bonus πόντοι με νέο Samsung smartphone, 01/12–15/12/2026 (στιγμιότυπο Νίκου 01/12/2026, 08:54)', url: 'https://alphab.gr/3VkQRHV', pub: 'Alpha Bank' },
+    'alpha-xmas-draws-dec26': { t: 'Alpha Bank – Τα Χριστούγεννα γεμίζουν εκπλήξεις και Bonus, 11.12–31.12.2026 (έλεγχος 14/12/2026)', url: 'https://www.alpha.gr/el/idiotes/bonus/bonus-news/ta-xristougenna-gemizoun-ekplikseis-kai-bonus', pub: 'Alpha Bank' },
     'alpha-bp-heating-dec26': { t: 'Alpha Bank – Κερδίστε με αγορές bp πετρελαίου θέρμανσης: επιπλέον 10.000 Bonus πόντοι για αγορά από 500€, 01.12–14.12.2026 (έλεγχος 01/12/2026)', url: 'https://www.alpha.gr/el/idiotes/bonus/bonus-news/kerdiste-me-agores-bp-petrelaiou-thermansis', pub: 'Alpha Bank' },
     'alpha-bonus-app-bp-heating-10000': { t: 'Alpha Bonus app – bp πετρέλαιο θέρμανσης: επιπλέον 10.000 Bonus πόντοι, 01/12–14/12/2026 (στιγμιότυπο Νίκου 01/12/2026, 08:55)', url: 'https://alphab.gr/4kJ0Lh5', pub: 'Alpha Bank' },
     'alpha-kotsovolos-laptop-80': { t: 'Alpha Bank – 1€=80 Bonus πόντοι σε όλα τα laptop στον Κωτσόβολο (σελίδα alpha.gr και εφαρμογή Bonus, έλεγχος 26/11/2026)', url: 'https://www.alpha.gr/el/idiotes/bonus/bonus-news/ena-euro-ison-ogdonta-bonus-pontoi-se-ola-ta-laptop-ston-kotsovolo', pub: 'Alpha Bank' },
@@ -269,9 +270,9 @@
     P({ id: 'attica-selections', checked: '2026-12-09', name: 'Attica Selections', cat: 'Εμπορικά', earn: eur(2), page: 'shopping/attica-selections/', place: 'Navarino Dunes, Sani Resort, Αεροδρόμιο Αθηνών',
       channels: 'Μόνο στα 3 καταστήματα, με επίδειξη αριθμού μέλους πριν τη συναλλαγή.', cond: 'Navarino Dunes και Sani λειτουργούν Μάρτιο–Οκτώβριο.',
       redeem: '300 μίλια = 1€ (ελάχιστο 1.500 μίλια, έως 50% της αξίας)' }),
-    P({ id: 'ikea', checked: '2026-12-09', name: 'IKEA', cat: 'Εμπορικά', earn: eur(1), page: 'shopping/ikea/', src: ['ikea', 'alpha-partners'], ...A2,
+    P({ id: 'ikea', checked: '2026-12-14', name: 'IKEA', cat: 'Εμπορικά', earn: eur(1), page: 'shopping/ikea/', src: ['ikea', 'alpha-partners'], ...A2,
       channels: 'Καταστήματα και e-shop της IKEA.', excl: 'Εξαιρούνται πληρωμές τιμολογίων, υπηρεσίες και τα self check-out των εστιατορίων IKEA.',
-      redeem: '300 μίλια = 1€ (ελάχιστο 1.500 μίλια· όχι για όλη την αξία της αγοράς)' }),
+      redeem: '300 μίλια = 1€ (ελάχιστο 1.500 μίλια· έως την αξία της απόδειξης)' }),
     P({ id: 'marks', checked: '2026-12-14', name: 'Marks & Spencer', cat: 'Εμπορικά', earn: eur(3), page: 'shopping/marksandspencer/',
       channels: 'Καταστήματα στην Ελλάδα, με επίδειξη αριθμού μέλους πριν τη συναλλαγή.', redeem: '300 μίλια = 1€' }),
     P({ id: 'samsonite', checked: '2026-12-14', name: 'Samsonite', cat: 'Εμπορικά', earn: eur(5), page: 'shopping/samsonite/', place: 'Αθήνα, Θεσσαλονίκη, Πειραιάς, Λάρισα',
@@ -873,7 +874,15 @@
       start: null, end: null, endNote: 'Κάθε Δευτέρα· η EKO δεν αναφέρει ημερομηνία λήξης (email και Νέα eko.gr, 09/12/2026). Ελέγχεται κάθε εβδομάδα.',
       action: 'Ανεφοδιασμός με 95 EKONOMY ή Diesel EKONOMY σε πρατήριο EKO, Δευτέρα, δείχνοντας την κάρτα EKO Smile (ή το EKO App).',
       limits: 'Δεν βρέθηκαν ξεχωριστοί όροι (PDF) για τη Δευτέρα. Ισχύουν τα όρια EKO Smile: έως 2 συναλλαγές την ημέρα και 8 τον μήνα.',
-      status: 'confirmed', check: 'reread', checked: '2026-12-09', sources: ['eko-news-dec26', 'eko-x2-monday'] }
+      status: 'confirmed', check: 'reread', checked: '2026-12-09', sources: ['eko-news-dec26', 'eko-x2-monday'] },
+    /* Προστέθηκε 14/12/2026 (πρωινός έλεγχος). Κλήρωση, όχι σίγουροι πόντοι: kind 'alpha_draw', εκτός υπολογιστή, στόχου και συνόλων. */
+    { id: 'alpha-xmas-draws-dec26', title: 'Alpha Bonus: κληρώσεις Χριστουγέννων με πόντους Bonus', partner: 'Alpha Bank Bonus', kind: 'alpha_draw',
+      short: 'Κάθε αγορά σε συνεργάτες Bonus με κάρτα Bonus μπαίνει σε κλήρωση: 20 × 200.000 πόντοι την ημέρα (11/12–30/12) και 1 × 2.000.000 πόντοι στις 31/12/2026.',
+      desc: 'Κλήρωση, όχι σίγουροι πόντοι. Κάθε αγορά με κάρτα Bonus της Alpha σε συνεργάτες του προγράμματος Bonus συμμετέχει. Κάθε μέρα από 11/12 έως 30/12 κληρώνονται 20 συναλλαγές με 200.000 πόντους Bonus η καθεμία, και στις 31/12 μία συναλλαγή με 2.000.000 πόντους. Είναι πόντοι Alpha Bonus, όχι μίλια Miles+Bonus· με κάρτα Aegean Bonus μετατρέπονται σε μίλια με τον κανόνα της κάρτας και μέσα στο ετήσιο όριο μετατροπής.',
+      start: '2026-12-11', end: '2026-12-31', endNote: '11/12–31/12/2026',
+      action: 'Αγορά σε συνεργάτη Bonus με οποιαδήποτε κάρτα Bonus της Alpha. Δεν χρειάζεται δήλωση συμμετοχής σύμφωνα με τη σελίδα.',
+      limits: 'Δεν ισχύει για ακυρωμένες συναλλαγές. Δεν συνδυάζεται με άλλες προσφορές συλλογής πόντων και οι πόντοι δεν πολλαπλασιάζονται. Οι πόντοι πιστώνονται στην κάρτα της νικήτριας συναλλαγής. Η σελίδα δεν αναφέρει ελάχιστο ποσό ούτε αν περισσότερες αγορές δίνουν περισσότερες συμμετοχές· για αυτά ισχύουν οι όροι (PDF) της Alpha.',
+      status: 'confirmed', check: 'reread', checked: '2026-12-14', sources: ['alpha-xmas-draws-dec26'] }
   ];
 
   return { schema: 1, rulesChecked: '2026-12-09', sources, programs, banks, cards, stacking, fuels, partners, partnerCats, hotelAreas, hotelRules, airlinePartners, alphaPartners, alphaNote, fuel, fuelPrices, awardChart, alphaAegeanRedeem, airports, destAirport, partnerDests, observedAwards, valueBands, conversions, offers, alphaRules };
