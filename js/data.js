@@ -61,6 +61,7 @@
     'alpha-samsung-phone-80-dec26': { t: 'Alpha Bank – 1€=80 Bonus πόντοι με αγορά Samsung smartphone στον Κωτσόβολο, 01.12–15.12.2026 (έλεγχος 02/12/2026)', url: 'https://www.alpha.gr/el/idiotes/bonus/bonus-news/ena-euro-ison-ogdonta-bonus-pontoi-me-agora-samsung-smartphone-ston-kotsovolo', pub: 'Alpha Bank' },
     'alpha-hp-laptop-100-dec26': { t: 'Alpha Bank – 1€=100 Bonus πόντοι με laptop HP στον Κωτσόβολο, 07.12–20.12.2026 (έλεγχος 08/12/2026)', url: 'https://www.alpha.gr/el/idiotes/bonus/bonus-news/ena-euro-ison-ekato-bonus-pontoi-me-laptop-hp-ston-kotsovolo', pub: 'Alpha Bank' },
     'alpha-bonus-app-kotsovolos-samsung-80': { t: 'Alpha Bonus app – Κωτσόβολος 1€ = 80 Bonus πόντοι με νέο Samsung smartphone, 01/12–15/12/2026 (στιγμιότυπο Νίκου 01/12/2026, 08:54)', url: 'https://alphab.gr/3VkQRHV', pub: 'Alpha Bank' },
+    'ae-redeem20-dec26': { t: 'Miles+Bonus – 20% όφελος στην εξαργύρωση μιλίων για πτήσεις! (14/12/2026)', url: 'https://el.aegeanair.com/milesandbonus/news/2026/miles_redemption_dec26/', pub: 'AEGEAN' },
     'alpha-xmas-draws-dec26': { t: 'Alpha Bank – Τα Χριστούγεννα γεμίζουν εκπλήξεις και Bonus, 11.12–31.12.2026 (έλεγχος 14/12/2026)', url: 'https://www.alpha.gr/el/idiotes/bonus/bonus-news/ta-xristougenna-gemizoun-ekplikseis-kai-bonus', pub: 'Alpha Bank' },
     'alpha-bp-heating-dec26': { t: 'Alpha Bank – Κερδίστε με αγορές bp πετρελαίου θέρμανσης: επιπλέον 10.000 Bonus πόντοι για αγορά από 500€, 01.12–14.12.2026 (έλεγχος 01/12/2026)', url: 'https://www.alpha.gr/el/idiotes/bonus/bonus-news/kerdiste-me-agores-bp-petrelaiou-thermansis', pub: 'Alpha Bank' },
     'alpha-bonus-app-bp-heating-10000': { t: 'Alpha Bonus app – bp πετρέλαιο θέρμανσης: επιπλέον 10.000 Bonus πόντοι, 01/12–14/12/2026 (στιγμιότυπο Νίκου 01/12/2026, 08:55)', url: 'https://alphab.gr/4kJ0Lh5', pub: 'Alpha Bank' },
@@ -882,7 +883,15 @@
       start: '2026-12-11', end: '2026-12-31', endNote: '11/12–31/12/2026',
       action: 'Αγορά σε συνεργάτη Bonus με οποιαδήποτε κάρτα Bonus της Alpha. Δεν χρειάζεται δήλωση συμμετοχής σύμφωνα με τη σελίδα.',
       limits: 'Δεν ισχύει για ακυρωμένες συναλλαγές. Δεν συνδυάζεται με άλλες προσφορές συλλογής πόντων και οι πόντοι δεν πολλαπλασιάζονται. Οι πόντοι πιστώνονται στην κάρτα της νικήτριας συναλλαγής. Η σελίδα δεν αναφέρει ελάχιστο ποσό ούτε αν περισσότερες αγορές δίνουν περισσότερες συμμετοχές· για αυτά ισχύουν οι όροι (PDF) της Alpha.',
-      status: 'confirmed', check: 'reread', checked: '2026-12-14', sources: ['alpha-xmas-draws-dec26'] }
+      status: 'confirmed', check: 'reread', checked: '2026-12-14', sources: ['alpha-xmas-draws-dec26'] },
+    /* Προστέθηκε 14/12/2026 (link Νίκου). Έκπτωση στα μίλια εξαργύρωσης: redeem_deal, εκτός υπολογιστών. */
+    { id: 'ae-redeem20-dec26', title: 'AEGEAN: 20% λιγότερα μίλια σε εισιτήρια με μίλια, έως 22/12', partner: 'AEGEAN Miles+Bonus', kind: 'redeem_deal',
+      short: 'Εισιτήρια με μίλια σε πτήσεις AEGEAN και Olympic Air, εντός Ελλάδας (από 4.000 μίλια) και από/προς Ελλάδα (από 5.600). Έκδοση από 14/12 10:00 έως 22/12 23:59.',
+      desc: 'Έκπτωση 20% στα μίλια που χρειάζεται ένα εισιτήριο με εξαργύρωση μιλίων Miles+Bonus, για εκδόσεις και επανεκδόσεις από 14/12/2026 (10:00) έως 22/12/2026 (23:59). Ημερομηνίες ταξιδιού οποιεσδήποτε, ανάλογα με τη διαθεσιμότητα (πάνω από 290.000 θέσεις). Ισχύει για απλή μετάβαση και για επιστροφή.',
+      start: '2026-12-14', end: '2026-12-22', endNote: '14/12 10:00 – 22/12/2026 23:59',
+      action: 'Σύνδεση στο aegeanair.com → Εξαργύρωση μιλίων → «Αεροπορικό εισιτήριο», ή στην εφαρμογή AEGEAN → Miles+Bonus → «Γρήγορη πρόσβαση» → «Εξαργύρωση εισιτηρίου».',
+      limits: 'Δεν ισχύει με Miles+Cash. Μόνο πτήσεις του δικτύου AEGEAN και Olympic Air. Η σελίδα δεν αναφέρει πτήσεις συνεργατών, κλάση ή περιορισμό μελών. Η σελίδα δεν αναφέρει φόρους και τέλη. Δεν αναφέρεται κράτηση από κατάστημα ή τηλεφωνικά.',
+      status: 'confirmed', check: 'reread', checked: '2026-12-14', sources: ['ae-redeem20-dec26'] }
   ];
 
   return { schema: 1, rulesChecked: '2026-12-09', sources, programs, banks, cards, stacking, fuels, partners, partnerCats, hotelAreas, hotelRules, airlinePartners, alphaPartners, alphaNote, fuel, fuelPrices, awardChart, alphaAegeanRedeem, airports, destAirport, partnerDests, observedAwards, valueBands, conversions, offers, alphaRules };
