@@ -124,7 +124,7 @@
     'ae-genair-wifi': { t: 'genAIRation – Wi-Fi στην πτήση', url: 'https://el.aegeanair.com/genairation/wifi_on_board/', pub: 'AEGEAN' },
     'ae-genair-fav':  { t: 'genAIRation – Αγαπημένος προορισμός', url: 'https://el.aegeanair.com/genairation/favourite-destination/', pub: 'AEGEAN' },
     'ae-terms':      { t: 'Miles+Bonus – Όροι προγράμματος', url: 'https://en.aegeanair.com/conditions-notices/milesbonus-terms-and-conditions/', pub: 'AEGEAN' },
-    'fuelprices-daily': { t: 'Παρατηρητήριο Τιμών Υγρών Καυσίμων – Ημερήσιο δελτίο 03/12/2026', url: 'https://www.fuelprices.gr/files/deltia/IMERISIO_DELTIO_PANELLINIO_03_12_2026.pdf', pub: 'Υπουργείο Ανάπτυξης' },
+    'fuelprices-daily': { t: 'Παρατηρητήριο Τιμών Υγρών Καυσίμων – Ημερήσιο δελτίο 10/12/2026', url: 'https://www.fuelprices.gr/files/deltia/IMERISIO_DELTIO_PANELLINIO_10_12_2026.pdf', pub: 'Υπουργείο Ανάπτυξης' },
     'eko-terms':     { t: 'EKO – Όροι EKO SMILE (16/03/2026)', url: 'https://www.eko.gr/wp-content/uploads/2026/03/Terms-and-Conditions-GR-2026.03.16.pdf', pub: 'EKO' },
     'eko-98-100-terms': { t: 'EKO – Όροι «8 Πόντοι Smile ανά λίτρο ΕΚΟ Premium 98 και ΕΚΟ Racing 100, κάθε Τρίτη, Τετάρτη και Πέμπτη» (PDF, Μαρούσι 13/10/2026· γράφει 13/10–30/11/2026)', url: 'https://ccmsapi.ekosmile.gr/ccms-api/v1/attachments/download/6ad5fca3f574ac7308f30e23?project=portal', pub: 'EKO' },
     'eko-app-98-100-dec26': { t: 'EKO App – «Κέρδος σε κάθε χιλιόμετρο!»: «Έως 31/12… 8 Smile πόντους ανά λίτρο» σε Racing 100 / Premium 98 (ανακοίνωση στην εφαρμογή, στιγμιότυπο 09/12/2026)', url: 'https://www.eko.gr/smile/', pub: 'EKO' },
@@ -256,15 +256,15 @@
 
   const partners = [
     /* Ενοικίαση αυτοκινήτου */
-    P({ id: 'hertz-fd', checked: '2026-12-09', redeem: '300 μίλια = 1€ (ελάχιστο 1.500 μίλια, μόνο στην Ελλάδα)', name: 'Hertz – ημερήσια ενοικίαση (Fly & Drive)', cat: 'Ενοικίαση αυτοκινήτου', earn: eur(10), page: 'rent-a-car/hertz/', src: ['alpha-major'], ...A4,
+    P({ id: 'hertz-fd', checked: '2026-12-14', redeem: '300 μίλια = 1€ (ελάχιστο 1.500 μίλια, μόνο στην Ελλάδα)', name: 'Hertz – ημερήσια ενοικίαση (Fly & Drive)', cat: 'Ενοικίαση αυτοκινήτου', earn: eur(10), page: 'rent-a-car/hertz/', src: ['alpha-major'], ...A4,
       channels: 'Δήλωση αριθμού μέλους κατά την κράτηση ή παραλαβή· στο hertz.com με τον κωδικό CDP της βαθμίδας.', cond: 'Ισχύει για κρατήσεις που ολοκληρώθηκαν από 19/01/2026.' }),
-    P({ id: 'hertz-monthly', checked: '2026-12-09', redeem: '300 μίλια = 1€ (ελάχιστο 1.500 μίλια, μόνο στην Ελλάδα)', name: 'Hertz – FlexDrive / μηνιαία (30+ ημέρες)', cat: 'Ενοικίαση αυτοκινήτου', earn: eur(3), page: 'rent-a-car/hertz/', src: ['alpha-major'], ...A4, region: 'Ελλάδα, Κύπρος',
+    P({ id: 'hertz-monthly', checked: '2026-12-14', redeem: '300 μίλια = 1€ (ελάχιστο 1.500 μίλια, μόνο στην Ελλάδα)', name: 'Hertz – FlexDrive / μηνιαία (30+ ημέρες)', cat: 'Ενοικίαση αυτοκινήτου', earn: eur(3), page: 'rent-a-car/hertz/', src: ['alpha-major'], ...A4, region: 'Ελλάδα, Κύπρος',
       channels: 'Δήλωση ταυτότητας στην έναρξη της ενοικίασης.', cond: 'Ελλάδα και Κύπρος· συγκέντρωση μόνο σε εγχώριους προορισμούς της AEGEAN.' }),
-    P({ id: 'hertz-leasing', checked: '2026-12-09', name: 'Autohellas Hertz Leasing', cat: 'Ενοικίαση αυτοκινήτου', earn: eur(1.5, 'ευρώ (μηνιαίο μίσθωμα χωρίς ΦΠΑ)'), page: 'rent-a-car/hertz/', src: ['alpha-major'], ...A4,
+    P({ id: 'hertz-leasing', checked: '2026-12-14', name: 'Autohellas Hertz Leasing', cat: 'Ενοικίαση αυτοκινήτου', earn: eur(1.5, 'ευρώ (μηνιαίο μίσθωμα χωρίς ΦΠΑ)'), page: 'rent-a-car/hertz/', src: ['alpha-major'], ...A4,
       channels: 'Συμβόλαια με σήμανση Miles+Bonus.', cond: 'Μόνο νέες συμβάσεις από 18/05/2022· τα μίλια πιστώνονται μετά την πλήρη εξόφληση του μηνιαίου τιμολογίου.' }),
 
     /* Εμπορικά */
-    P({ id: 'attica', checked: '2026-12-09', redeem: '300 μίλια = 1€ (ελάχιστο 1.500 μίλια, έως 50% της αξίας)', name: 'attica', cat: 'Εμπορικά', earn: eur(2), page: 'shopping/attica-department-stores/', src: ['alpha-major'], ...A4, alphaCond: 'Οι 4 πόντοι Alpha ισχύουν μόνο στα φυσικά καταστήματα attica (City Link, Golden Hall, Τσιμισκή, Mediterranean Cosmos).', alphaSrc: 'alpha-attica',
+    P({ id: 'attica', checked: '2026-12-14', redeem: '300 μίλια = 1€ (ελάχιστο 1.500 μίλια, έως 50% της αξίας)', name: 'attica', cat: 'Εμπορικά', earn: eur(2), page: 'shopping/attica-department-stores/', src: ['alpha-major'], ...A4, alphaCond: 'Οι 4 πόντοι Alpha ισχύουν μόνο στα φυσικά καταστήματα attica (City Link, Golden Hall, Τσιμισκή, Mediterranean Cosmos).', alphaSrc: 'alpha-attica',
       channels: 'Επίδειξη αριθμού μέλους σε κάθε συναλλαγή στο κατάστημα ή εισαγωγή του στο atticadps.gr.' }),
     P({ id: 'attica-selections', checked: '2026-12-09', name: 'Attica Selections', cat: 'Εμπορικά', earn: eur(2), page: 'shopping/attica-selections/', place: 'Navarino Dunes, Sani Resort, Αεροδρόμιο Αθηνών',
       channels: 'Μόνο στα 3 καταστήματα, με επίδειξη αριθμού μέλους πριν τη συναλλαγή.', cond: 'Navarino Dunes και Sani λειτουργούν Μάρτιο–Οκτώβριο.',
@@ -272,9 +272,9 @@
     P({ id: 'ikea', checked: '2026-12-09', name: 'IKEA', cat: 'Εμπορικά', earn: eur(1), page: 'shopping/ikea/', src: ['ikea', 'alpha-partners'], ...A2,
       channels: 'Καταστήματα και e-shop της IKEA.', excl: 'Εξαιρούνται πληρωμές τιμολογίων, υπηρεσίες και τα self check-out των εστιατορίων IKEA.',
       redeem: '300 μίλια = 1€ (ελάχιστο 1.500 μίλια· όχι για όλη την αξία της αγοράς)' }),
-    P({ id: 'marks', checked: '2026-12-09', name: 'Marks & Spencer', cat: 'Εμπορικά', earn: eur(3), page: 'shopping/marksandspencer/',
+    P({ id: 'marks', checked: '2026-12-14', name: 'Marks & Spencer', cat: 'Εμπορικά', earn: eur(3), page: 'shopping/marksandspencer/',
       channels: 'Καταστήματα στην Ελλάδα, με επίδειξη αριθμού μέλους πριν τη συναλλαγή.', redeem: '300 μίλια = 1€' }),
-    P({ id: 'samsonite', checked: '2026-12-09', name: 'Samsonite', cat: 'Εμπορικά', earn: eur(5), page: 'shopping/samsonite/', place: 'Αθήνα, Θεσσαλονίκη, Πειραιάς, Λάρισα',
+    P({ id: 'samsonite', checked: '2026-12-14', name: 'Samsonite', cat: 'Εμπορικά', earn: eur(5), page: 'shopping/samsonite/', place: 'Αθήνα, Θεσσαλονίκη, Πειραιάς, Λάρισα',
       channels: 'Συμμετέχοντα καταστήματα στην Ελλάδα, με επίδειξη αριθμού μέλους πριν τη συναλλαγή.', redeem: '300 μίλια = 1€' }),
     P({ id: 'dutyfree', checked: '2026-12-09', name: 'Hellenic Duty Free Shops', cat: 'Εμπορικά', earn: eur(2), page: 'shopping/hellenic-duty-free-shops/',
       channels: 'Στο ταμείο με κάρτα μέλους ή κάρτα επιβίβασης· και Reserve & Collect (shopdutyfree.com) έως 6 ώρες πριν την αναχώρηση.',
@@ -588,8 +588,8 @@
   /* Πανελλαδικές μέσες τιμές λιανικής (€/λίτρο, με ΦΠΑ), ημερήσιο δελτίο του Παρατηρητηρίου Τιμών Υγρών Καυσίμων.
    * Το δελτίο δεν δίνει τιμές για 98 οκτανίων ή premium diesel· εκεί ο χρήστης βάζει την τιμή της αντλίας. */
   const fuelPrices = {
-    date: '2026-12-03', sources: ['fuelprices-daily'], checked: '2026-12-07',
-    prices: { u95: 1.880, u100: 2.183, diesel: 1.917, lpg: 1.217 },
+    date: '2026-12-10', sources: ['fuelprices-daily'], checked: '2026-12-14',
+    prices: { u95: 1.882, u100: 2.181, diesel: 1.885, lpg: 1.245 },
     labels: { u95: 'Αμόλυβδη 95', u100: 'Αμόλυβδη 100', diesel: 'Diesel κίνησης', lpg: 'Υγραέριο κίνησης' },
     /* Εκτιμήσεις ΔΙΚΕΣ ΜΑΣ (όχι επίσημες) για καύσιμα που δεν έχει το δελτίο. Απόφαση Νίκου 23/10/2026.
        98: μέσος όρος 95 και 100. Ενισχυμένο diesel: diesel + η μισή διαφορά 95→100. Πάντα «εκτίμηση», ο χρήστης τη διορθώνει. */
