@@ -1,0 +1,54 @@
+name: IndexNow ping
+# Μετά από κάθε αλλαγή σε σελίδες (.html, sitemap) στο main, ειδοποιεί Bing/IndexNow.
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', 'sitemap.xml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Βρες αλλαγμένες σελίδες
+        id: urls
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            FILES=$(git ls-files '*.html')
+          else
+            FILES=$(git diff --name-only HEAD~1 HEAD -- '*.html' 'sitemap.xml' || true)
+          fi
+          python3 - "$FILES" > urls.json <<'PY'
+          import sys, json
+          files = [f for f in sys.argv[1].split() if f.endswith('.html') and not f.startswith('social/')]
+          urls = set()
+          for f in files:
+              if f == 'index.html': urls.add('https://tileei.gr/')
+              elif f.endswith('/index.html'): urls.add('https://tileei.gr/' + f[:-len('index.html')])
+              else: urls.add('https://tileei.gr/' + f)
+          print(json.dumps(sorted(urls)))
+          PY
+          cat urls.json
+      - name: Περίμενε να ανέβει το GitHub Pages
+        run: sleep 90
+      - name: Ping IndexNow
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request
+          urls = json.load(open('urls.json'))
+          if not urls:
+              print('Καμία σελίδα για ping'); raise SystemExit(0)
+          body = json.dumps({"host": "tileei.gr", "key": "60fa263e9ab240b05c0d4f285057851d",
+                             "keyLocation": "https://tileei.gr/60fa263e9ab240b05c0d4f285057851d.txt",
+                             "urlList": urls[:10000]}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
+                                       headers={"Content-Type": "application/json; charset=utf-8"})
+          try:
+              r = urllib.request.urlopen(req, timeout=30); print('IndexNow:', r.status, len(urls), 'URL')
+          except urllib.error.HTTPError as e:
+              print('IndexNow HTTP', e.code, e.read()[:300]); raise SystemExit(1)
+          PY
