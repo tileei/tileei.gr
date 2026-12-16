@@ -24,7 +24,7 @@ jobs:
           fi
           python3 - "$FILES" > urls.json <<'PY'
           import sys, json
-          files = [f for f in sys.argv[1].split() if f.endswith('.html') and not f.startswith('social/')]
+          files = [f for f in sys.argv[1].split() if f.endswith('.html') and not f.startswith(('social/', 'assets/')) and f != '404.html']
           urls = set()
           for f in files:
               if f == 'index.html': urls.add('https://tileei.gr/')
