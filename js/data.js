@@ -129,7 +129,7 @@
     'ae-genair-wifi': { t: 'genAIRation – Wi-Fi στην πτήση', url: 'https://el.aegeanair.com/genairation/wifi_on_board/', pub: 'AEGEAN' },
     'ae-genair-fav':  { t: 'genAIRation – Αγαπημένος προορισμός', url: 'https://el.aegeanair.com/genairation/favourite-destination/', pub: 'AEGEAN' },
     'ae-terms':      { t: 'Miles+Bonus – Όροι προγράμματος', url: 'https://en.aegeanair.com/conditions-notices/milesbonus-terms-and-conditions/', pub: 'AEGEAN' },
-    'fuelprices-daily': { t: 'Παρατηρητήριο Τιμών Υγρών Καυσίμων – Ημερήσιο δελτίο 17/12/2026', url: 'https://www.fuelprices.gr/files/deltia/IMERISIO_DELTIO_PANELLINIO_17_12_2026.pdf', pub: 'Υπουργείο Ανάπτυξης' },
+    'fuelprices-daily': { t: 'Παρατηρητήριο Τιμών Υγρών Καυσίμων – Ημερήσιο δελτίο 23/12/2026', url: 'https://www.fuelprices.gr/files/deltia/IMERISIO_DELTIO_PANELLINIO_23_12_2026.pdf', pub: 'Υπουργείο Ανάπτυξης' },
     'eko-terms':     { t: 'EKO – Όροι EKO SMILE (16/03/2026)', url: 'https://www.eko.gr/wp-content/uploads/2026/03/Terms-and-Conditions-GR-2026.03.16.pdf', pub: 'EKO' },
     'eko-98-100-terms': { t: 'EKO – Όροι «8 Πόντοι Smile ανά λίτρο ΕΚΟ Premium 98 και ΕΚΟ Racing 100, κάθε Τρίτη, Τετάρτη και Πέμπτη» (PDF, Μαρούσι 13/10/2026· γράφει 13/10–30/11/2026)', url: 'https://ccmsapi.ekosmile.gr/ccms-api/v1/attachments/download/6ad5fca3f574ac7308f30e23?project=portal', pub: 'EKO' },
     'eko-app-98-100-dec26': { t: 'EKO App – «Κέρδος σε κάθε χιλιόμετρο!»: «Έως 31/12… 8 Smile πόντους ανά λίτρο» σε Racing 100 / Premium 98 (ανακοίνωση στην εφαρμογή, στιγμιότυπο 09/12/2026)', url: 'https://www.eko.gr/smile/', pub: 'EKO' },
@@ -295,7 +295,7 @@
       excl: 'Αυθημερόν και διεθνείς αποστολές: μίλια ναι, έκπτωση όχι.', redeem: '200 μίλια = 1€ (online)' }),
     P({ id: 'gofas', checked: '2026-12-21', name: 'Gofas Jewellery', cat: 'Εμπορικά', earn: eur(1), page: 'shopping/gofas-jewellery/', place: 'Αθήνα, Αεροδρόμιο, Θεσσαλονίκη, Μύκονος',
       channels: 'Καταστήματα, με την κάρτα πριν τη συναλλαγή.', excl: 'Προσφορές, εκπτώσεις και tax-free αγορές δεν δίνουν μίλια.', redeem: '200 μίλια = 1€' }),
-    P({ id: 'cellier', checked: '2026-12-09', name: 'Cellier', cat: 'Εμπορικά', earn: eur(4), page: 'shopping/cellier/', src: ['alpha-partners'], ...A2, place: 'e-shop και καταστήματα Αττικής',
+    P({ id: 'cellier', checked: '2026-12-28', name: 'Cellier', cat: 'Εμπορικά', earn: eur(4), page: 'shopping/cellier/', src: ['alpha-partners'], ...A2, place: 'e-shop και καταστήματα Αττικής',
       channels: 'Στο cellier.gr με αριθμό μέλους και κωδικό· στα καταστήματα με την κάρτα.', excl: 'Όχι μίλια σε προϊόντα με έκπτωση και σε μεταφορικά.', redeem: '200 μίλια = 1€ (όχι για μεταφορικά)' }),
     P({ id: 'antetokounbros', checked: '2026-12-09', name: 'ANTETOKOUNBROS', cat: 'Εμπορικά', earn: eur(5), page: 'shopping/antetokounbros/', place: 'Αεροδρόμιο Αθηνών, Ερμού',
       channels: 'Καταστήματα, με αριθμό μέλους πριν την πληρωμή.', redeem: '300 μίλια = 1€' }),
@@ -305,9 +305,9 @@
     /* Καφές και φαγητό */
     P({ id: 'coffeeisland', checked: '2026-12-09', name: 'Coffee Island', cat: 'Καφές και φαγητό', earn: eur(2), src: ['coffeeisland'],
       channels: 'Μόνο εφαρμογή και coffeeisland.gr, με σύνδεση λογαριασμού Miles+Bonus.', cond: 'Δεν αναφέρονται τα φυσικά καταστήματα.', redeem: '200 μίλια = 1€' }),
-    P({ id: 'wolt', checked: '2026-12-09', name: 'Wolt (συνδρομητές Wolt+)', cat: 'Καφές και φαγητό', earn: eur(1), page: 'lifestyle/wolt/', region: 'Ελλάδα, Κύπρος',
+    P({ id: 'wolt', checked: '2026-12-28', name: 'Wolt (συνδρομητές Wolt+)', cat: 'Καφές και φαγητό', earn: eur(1), page: 'lifestyle/wolt/', region: 'Ελλάδα, Κύπρος',
       channels: 'Παραγγελίες σε wolt.com ή εφαρμογή, με αριθμό μέλους στο «Loyalty Cards».', cond: 'Μόνο με ενεργό Wolt+ και όταν εφαρμόζονται τα οφέλη Wolt+ στο checkout. 3 μήνες Wolt+ δωρεάν μέσω «My Coupons» (8 μήνες για μέλη genAIRation). Λογαριασμός Wolt Ελλάδας ή Κύπρου.' }),
-    P({ id: 'ergon', checked: '2026-12-09', name: 'Ergon Deli / εστιατόρια', cat: 'Καφές και φαγητό', earn: eur(1), page: 'lifestyle/ergon-deli-restaurants/', place: 'Αθήνα, Θεσσαλονίκη, Χαλκιδική, Αεροδρόμιο',
+    P({ id: 'ergon', checked: '2026-12-28', name: 'Ergon Deli / εστιατόρια', cat: 'Καφές και φαγητό', earn: eur(1), page: 'lifestyle/ergon-deli-restaurants/', place: 'Αθήνα, Θεσσαλονίκη, Χαλκιδική, Αεροδρόμιο',
       channels: 'Με την κάρτα πριν τη συναλλαγή.', excl: 'Συναλλαγές με προσφορές δεν δίνουν μίλια.', redeem: '200 μίλια = 1€ (με ταυτότητα)' }),
     P({ id: 'balthazar', checked: '2026-12-09', name: 'Balthazar', cat: 'Καφές και φαγητό', earn: eur(5), page: 'lifestyle/balthazar/', place: 'Αθήνα',
       channels: 'Με την κάρτα κατά την παραγγελία.', redeem: '200 μίλια = 1€' }),
@@ -315,7 +315,7 @@
       page: 'lifestyle/athenee/', place: 'Αθήνα', channels: 'Με την κάρτα πριν την παραγγελία.' }),
 
     /* Στάθμευση, ασφάλειες, ενέργεια, ψυχαγωγία, αεροδρόμια */
-    P({ id: 'parking', checked: '2026-12-09', name: 'Στάθμευση Αεροδρομίου Αθηνών', cat: 'Στάθμευση', earn: eur(2), page: 'parking/aia/',
+    P({ id: 'parking', checked: '2026-12-28', name: 'Στάθμευση Αεροδρομίου Αθηνών', cat: 'Στάθμευση', earn: eur(2), page: 'parking/aia/',
       channels: 'Κράτηση στην επίσημη σελίδα στάθμευσης του ΑΙΑ με αριθμό μέλους.', cond: 'Χωρίς αριθμό μέλους στην κράτηση δεν διεκδικούνται μίλια εκ των υστέρων. Πίστωση έως 7 εργάσιμες.',
       redeem: '300 μίλια = 1€ (ελάχιστο 1.500 μίλια)' }),
     P({ id: 'hellas-new', checked: '2026-12-09', name: 'Hellas Direct – ασφάλεια αυτοκινήτου ή κατοικίας (πρώτο συμβόλαιο)', cat: 'Ασφάλειες', earn: eur(10), page: 'insurance-program/hellas-direct/', region: 'Ελλάδα (κατοικία και Κύπρος)',
@@ -593,8 +593,8 @@
   /* Πανελλαδικές μέσες τιμές λιανικής (€/λίτρο, με ΦΠΑ), ημερήσιο δελτίο του Παρατηρητηρίου Τιμών Υγρών Καυσίμων.
    * Το δελτίο δεν δίνει τιμές για 98 οκτανίων ή premium diesel· εκεί ο χρήστης βάζει την τιμή της αντλίας. */
   const fuelPrices = {
-    date: '2026-12-17', sources: ['fuelprices-daily'], checked: '2026-12-21',
-    prices: { u95: 1.881, u100: 2.174, diesel: 1.813, lpg: 1.281 },
+    date: '2026-12-23', sources: ['fuelprices-daily'], checked: '2026-12-28',
+    prices: { u95: 1.890, u100: 2.181, diesel: 1.798, lpg: 1.293 },
     labels: { u95: 'Αμόλυβδη 95', u100: 'Αμόλυβδη 100', diesel: 'Diesel κίνησης', lpg: 'Υγραέριο κίνησης' },
     /* Εκτιμήσεις ΔΙΚΕΣ ΜΑΣ (όχι επίσημες) για καύσιμα που δεν έχει το δελτίο. Απόφαση Νίκου 23/10/2026.
        98: μέσος όρος 95 και 100. Ενισχυμένο diesel: diesel + η μισή διαφορά 95→100. Πάντα «εκτίμηση», ο χρήστης τη διορθώνει. */
