@@ -103,6 +103,7 @@
     'alpha-half-apr22': { t: 'Alpha Bank – Εξαργύρωση στην AEGEAN με τους μισούς Bonus πόντους, εισιτήρια εσωτερικού 1–15/4/2022 (έληξε)', url: 'https://www.alpha.gr/el/idiotes/Bonus/Bonus-News/aegean-prosfora-aprilios-2022', pub: 'Alpha Bank' },
     'alpha-half-dec26': { t: 'Alpha Bank – «Δώρα και παιχνίδια με τους μισούς Bonus πόντους», 01–15/12/2026 (9 καταστήματα, όχι AEGEAN)', url: 'https://www.alpha.gr/el/idiotes/bonus/bonus-news/dora-kai-paixnidia-me-tous-misous-bonus-pontous', pub: 'Alpha Bank' },
     'alpha-ecoupons': { t: 'Alpha Bank – Bonus e-Coupons: οι προσφορές «μισών πόντων» δεν ισχύουν για κουπόνια του Bonus app', url: 'https://www.alpha.gr/en/personal/bonus/bonus-ecoupons', pub: 'Alpha Bank' },
+    'ae-abv':        { t: 'Miles+Bonus – Aegean Bonus Visa (αναλογίες μετατροπής ανά κάρτα)', url: AE + 'payment-cards/aegean-bonus-visa/', pub: 'AEGEAN' },
     'alpha-mp-aegean': { t: 'Alpha Bank – Μεγάλος συνεργάτης AEGEAN (αναλογίες μετατροπής)', url: 'https://www.alpha.gr/en/retail/bonus/MajorPartners/aegean', pub: 'Alpha Bank' },
     'ae-buy-miles': { t: 'Miles+Bonus – Αγορά μιλίων', url: 'https://en.aegeanair.com/milesandbonus/how-to-earn/purchase-award-miles/', pub: 'AEGEAN' },
     'ae-search-2026-10-23': { t: 'Αναζήτηση εξαργύρωσης στην εφαρμογή AEGEAN (στιγμιότυπα 23/10/2026)', url: 'https://el.aegeanair.com/', pub: 'AEGEAN' },
@@ -189,12 +190,12 @@
       sources: ['alpha-credit']
     },
     {
-      id: 'debit', bank: 'alpha', model: 'alpha', name: 'Aegean Bonus Visa Debit', status: 'confirmed', check: 'reread', checked: '2026-12-09',
+      id: 'debit', bank: 'alpha', model: 'alpha', name: 'Aegean Bonus Visa Debit', status: 'confirmed', check: 'reread', checked: '2026-12-30',
       pointsPerEuro: { 4: 4, 2: 2, 1: 0.5 },
       convert: { points: 4, miles: 2, multipleOf: 4 },
       annualCapPoints: 50000, capPeriod: '1/11/2026 – 31/10/2027',
       notes: 'Στις υπόλοιπες αγορές δίνει 1 πόντο ανά 2 €. Όσοι είχαν το παλιό όριο των 15.000 πόντων το κρατούν έως 31/10/2026. Συνδρομή 20 €/χρόνο, 0% προμήθεια σε ξένο νόμισμα. 3.000 μίλια καλωσορίσματος με την πρώτη ενεργοποίηση. Η σελίδα της Alpha δεν αναφέρει κουπόνια AEGEAN για τη χρεωστική (έλεγχος 28/11/2026).',
-      sources: ['alpha-debit-gr', 'alpha-debit', 'alpha-mp-aegean']
+      sources: ['alpha-debit-gr', 'alpha-debit', 'alpha-mp-aegean', 'ae-abv']
     },
     /* model 'direct': η κάρτα δίνει απευθείας μίλια ανά € σε ένα πρόγραμμα (earn.program). */
     {
@@ -614,7 +615,7 @@
     { id: 'alpha-credit', from: 'Alpha Bank Bonus – Aegean Bonus Visa (πιστωτική)', to: 'mb', basePoints: 4, baseMiles: 4, multipleOf: 4, min: 4, max: null,
       annualCap: '100.000 πόντοι ανά περίοδο 1 Νοε – 31 Οκτ', status: 'confirmed', check: 'reread', checked: '2026-12-09', sources: ['alpha-credit'], note: 'Μετατροπή σε πολλαπλάσια των 4 πόντων, μόνο για πόντους των τελευταίων 12 μηνών.' },
     { id: 'alpha-debit', from: 'Alpha Bank Bonus – Aegean Bonus Visa Debit', to: 'mb', basePoints: 4, baseMiles: 2, multipleOf: 4, min: 4, max: null,
-      annualCap: '50.000 πόντοι για 1/11/2026 – 31/10/2027 (το παλιό όριο 15.000 ισχύει έως 31/10/2026)', status: 'confirmed', check: 'reread', checked: '2026-12-09', sources: ['alpha-debit-gr', 'alpha-debit', 'alpha-mp-aegean'], note: 'Μετατροπή σε πολλαπλάσια των 4 πόντων.' },
+      annualCap: '50.000 πόντοι για 1/11/2026 – 31/10/2027 (το παλιό όριο 15.000 ισχύει έως 31/10/2026)', status: 'confirmed', check: 'reread', checked: '2026-12-30', sources: ['alpha-debit-gr', 'alpha-debit', 'alpha-mp-aegean', 'ae-abv'], note: 'Μετατροπή σε πολλαπλάσια των 4 πόντων.' },
     { id: 'bpme', from: 'BPme', to: 'mb', basePoints: 1, baseMiles: 1, multipleOf: 1, packages: [2000, 3000, 5000, 10000], min: 2000, max: null,
       annualCap: 'Έως 10.000 πόντοι BPme τον χρόνο (ημερολογιακό έτος)', annualCapPoints: 10000, status: 'confirmed', check: 'reread', checked: '2026-12-11', sources: ['ae-bp', 'bp-aegean-terms', 'bp-aegean'],
       note: 'Όσοι πόντοι περισσεύουν πάνω από τις 10.000 τον χρόνο δεν γίνονται μίλια. Το όριο των 45.000 μιλίων/έτος αφορά τη μετατροπή μιλίων σε κουπόνι.' },
